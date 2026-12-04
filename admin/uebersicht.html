@@ -68,6 +68,11 @@
   .zeile{display:grid; grid-template-columns:96px minmax(150px,1fr) repeat(var(--spalten,4), minmax(170px,210px)); gap:10px; align-items:center;
     background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; margin-bottom:8px;}
   .zeile.kopfzeile{background:transparent; border:0; padding:0 8px; margin-bottom:4px; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;}
+  .kopfzeile .sortieren{all:unset; cursor:pointer; text-transform:inherit; letter-spacing:inherit; font:inherit; color:inherit; border-bottom:1px dashed currentColor;}
+  .kopfzeile .sortieren:hover, .kopfzeile .sortieren.an{color:var(--accent); font-weight:700;}
+  .filter select{padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--text); font:inherit; font-size:14px;}
+  .filter .pdf{border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; font-size:14px; font-weight:600;}
+  .filter .pdf:disabled{opacity:.6; cursor:default;}
   .bild{width:96px; height:72px; object-fit:cover; border-radius:4px; background:var(--line); display:block;}
   .bild.lz{width:40px; height:110px; object-fit:cover; margin:0 auto;}
   .titel b{display:block;}
@@ -137,12 +142,20 @@
     <p class="hinweis">Hier änderst du Stückzahl und interne Nummer aller Motive auf einmal. Nummern je Produktart:
       <b>L</b>1, L2 … für Lesezeichen, <b>M</b>1, M2 … für Postkarten, <b>K</b>1, K2 … für Klappkarten.
       Nach einem Markt: Zahl ins Feld <b>±</b> tippen und auf <b>−</b> (verkauft) oder <b>+</b> (nachgeliefert) – die Seite rechnet selbst.
+      Sortieren nach Nummer: auf die Spaltenüberschrift klicken (Lesezeichen, Postkarte, Klappkarte).
+      <b>Inventarliste als PDF</b> nimmt die gewählte Produktart (bei „Alle Produkte“ alle, jede auf eigener Seite).
       Geänderte Felder werden gelb. Unten auf <b>Speichern</b> – nach 1–2 Minuten ist es auf der Webseite.</p>
     <div class="filter">
       <div class="gruppe" id="art-filter"></div>
       <input type="search" id="suche" placeholder="Suchen: Tier, Nummer, ID …" aria-label="Motive durchsuchen">
       <label><input type="checkbox" id="nur-vorraetig"> nur mit Produkt vorrätig</label>
-      <label><input type="checkbox" id="nach-nummer"> nach Nummer sortieren</label>
+      <label>Sortieren: <select id="sortierung">
+        <option value="">wie im Admin</option>
+        <option value="lesezeichen">nach Lesezeichen-Nr. (L)</option>
+        <option value="postkarte">nach Postkarten-Nr. (M)</option>
+        <option value="klappkarte">nach Klappkarten-Nr. (K)</option>
+      </select></label>
+      <button type="button" class="pdf" id="pdf-knopf" title="Inventarliste je Produktart als PDF herunterladen">Inventarliste als PDF</button>
     </div>
     <div id="tabelle"><p class="leer">Lade Motive …</p></div>
   </section>
@@ -356,15 +369,20 @@
       var heu = [t.art, t.zusatz, m.id, m.code].concat(ARTEN.map(function (a) { return wert(m, a.id, 'nummer'); })).join(' ');
       return normal(heu).indexOf(suche) !== -1;
     });
-    if ($('nach-nummer').checked) {
-      var art0 = arten.filter(function (a) { return a.praefix; })[0] || ARTEN[0];
+    var sortArt = $('sortierung').value;
+    if (sortArt) {
       liste = liste.slice().sort(function (a, b) {
-        return nummerZahl(wert(a, art0.id, 'nummer')) - nummerZahl(wert(b, art0.id, 'nummer'));
+        return nummerZahl(wert(a, sortArt, 'nummer')) - nummerZahl(wert(b, sortArt, 'nummer'));
       });
     }
 
     var html = '<div class="zeile kopfzeile" style="--spalten:' + arten.length + '"><span>Bild</span><span>Motiv</span>' +
-      arten.map(function (a) { return '<span>' + esc(a.name) + '</span>'; }).join('') + '</div>';
+      arten.map(function (a) {
+        if (!a.praefix) return '<span>' + esc(a.name) + '</span>';
+        var an = sortArt === a.id;
+        return '<span><button type="button" class="sortieren' + (an ? ' an' : '') + '" data-sortieren="' + a.id +
+          '" title="nach ' + esc(a.name) + '-Nummer sortieren">' + esc(a.name) + (an ? ' ▲ Nr.' : '') + '</button></span>';
+      }).join('') + '</div>';
     if (!liste.length) html += '<p class="leer">Keine Motive passen zur Suche.</p>';
 
     liste.forEach(function (m) {
@@ -547,7 +565,180 @@
   });
   $('suche').addEventListener('input', tabelleZeichnen);
   $('nur-vorraetig').addEventListener('change', tabelleZeichnen);
-  $('nach-nummer').addEventListener('change', tabelleZeichnen);
+  $('sortierung').addEventListener('change', tabelleZeichnen);
+  $('tabelle').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sortieren]'); if (!b) return;
+    var art = b.getAttribute('data-sortieren');
+    $('sortierung').value = $('sortierung').value === art ? '' : art;   // nochmal klicken = aus
+    tabelleZeichnen();
+  });
+
+  /* ---- Inventarliste als PDF ----
+     Je Produktart ein eigener Abschnitt (neue Seite) mit Überschrift
+     und Leerzeile für Markt/Datum. Je Motiv eine Zeile: kleines Bild,
+     Nr., Name, Anzahl und so viele Kästchen wie Stück da sind
+     (20 pro Reihe, jedes 5. dunkler). Sortiert nach Nummer.
+     Nimmt die Werte wie gerade auf der Seite (auch ungespeicherte). */
+  var JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  function jspdfLaden() {
+    if (window.jspdf) return Promise.resolve(window.jspdf);
+    return new Promise(function (ok, fehler) {
+      var sc = document.createElement('script');
+      sc.src = JSPDF_URL;
+      sc.onload = function () { ok(window.jspdf); };
+      sc.onerror = function () { fehler(new Error('PDF-Werkzeug nicht ladbar')); };
+      document.head.appendChild(sc);
+    });
+  }
+  /* Bild laden (erste Datei, die es gibt) und als kleines JPEG zurückgeben */
+  function bildDaten(kandidaten, maxPx) {
+    return new Promise(function (ok) {
+      var i = 0;
+      function weiter() {
+        if (i >= kandidaten.length) return ok(null);
+        var img = new Image();
+        img.onload = function () {
+          var f = Math.min(1, maxPx / Math.max(img.naturalWidth, img.naturalHeight));
+          var c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.naturalWidth * f));
+          c.height = Math.max(1, Math.round(img.naturalHeight * f));
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          try { ok({ url: c.toDataURL('image/jpeg', 0.8), b: c.width, h: c.height }); } catch (e) { ok(null); }
+        };
+        img.onerror = function () { i++; weiter(); };
+        img.src = kandidaten[i];
+      }
+      weiter();
+    });
+  }
+  function inventurMotive(art) {
+    return zustand.motive.filter(function (m) {
+      return wert(m, art.id, 'vorraetig') === true || Number(wert(m, art.id, 'bestand')) > 0 ||
+        (art.praefix && wert(m, art.id, 'nummer'));
+    }).sort(function (a, b) {
+      return nummerZahl(wert(a, art.id, 'nummer')) - nummerZahl(wert(b, art.id, 'nummer')) ||
+        titelVon(a).art.localeCompare(titelVon(b).art, 'de');
+    });
+  }
+  function pdfErstellen() {
+    var knopf = $('pdf-knopf');
+    var arten = sichtbareArten().filter(function (a) { return inventurMotive(a).length; });
+    if (!arten.length) { alert('Keine Motive für diese Produktart.'); return; }
+    knopf.disabled = true; knopf.textContent = 'PDF wird erstellt …';
+    var fertig = function () { knopf.disabled = false; knopf.textContent = 'Inventarliste als PDF'; };
+
+    jspdfLaden().then(function (lib) {
+      // Alle Bilder vorladen
+      var auftraege = [];
+      arten.forEach(function (a) {
+        inventurMotive(a).forEach(function (m) {
+          var lz = a.id === 'lesezeichen';
+          auftraege.push(bildDaten(lz ? lesezeichenKandidaten(m) : [kleinPfad(m.bild), bildPfad(m.bild)], 240)
+            .then(function (d) { return { art: a.id, id: m.id, d: d }; }));
+        });
+      });
+      return Promise.all(auftraege).then(function (bilder) {
+        var bildVon = {};
+        bilder.forEach(function (x) { bildVon[x.art + ':' + x.id] = x.d; });
+        var doc = new lib.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        var RAND = 12, BREITE = 210 - 2 * RAND, UNTEN = 297 - 14;
+        var SP = { bild: RAND, nr: RAND + 22, name: RAND + 35, anz: RAND + 86, boxen: RAND + 100 };
+        var BOX = 3.2, ABST = 0.55, PRO_REIHE = 20;
+        var datum = new Date().toLocaleDateString('de-DE');
+
+        function kopf(a, weiter) {
+          var y = RAND + 4;
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(0);
+          doc.text('Inventarliste ' + a.name + (weiter ? ' (Fortsetzung)' : ''), RAND, y);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110);
+          doc.text('BG Naturfotografie · Stand ' + datum, RAND + BREITE, y, { align: 'right' });
+          y += 8;
+          doc.setTextColor(0); doc.setFontSize(10.5);
+          doc.text('Markt / Anlass:', RAND, y);
+          doc.setDrawColor(120); doc.setLineWidth(0.25);
+          doc.line(RAND + 27, y + 0.8, RAND + 130, y + 0.8);
+          doc.text('Datum:', RAND + 136, y);
+          doc.line(RAND + 149, y + 0.8, RAND + BREITE, y + 0.8);
+          y += 7;
+          doc.setFontSize(8); doc.setTextColor(110);
+          doc.text('Bild', SP.bild, y); doc.text('Nr.', SP.nr, y); doc.text('Motiv', SP.name, y);
+          doc.text('Stück', SP.anz, y); doc.text('abhaken (1 Kästchen = 1 Stück)', SP.boxen, y);
+          y += 1.5;
+          doc.setDrawColor(0); doc.setLineWidth(0.4); doc.line(RAND, y, RAND + BREITE, y);
+          return y + 2;
+        }
+
+        arten.forEach(function (a, ai) {
+          if (ai > 0) doc.addPage();
+          var y = kopf(a, false);
+          var lz = a.id === 'lesezeichen';
+          inventurMotive(a).forEach(function (m) {
+            var stueck = Math.max(0, parseInt(wert(m, a.id, 'bestand'), 10) || 0);
+            var anzBoxen = Math.max(5, Math.ceil(stueck / 5) * 5);
+            var reihen = Math.ceil(anzBoxen / PRO_REIHE);
+            var bildH = lz ? 17 : 12;
+            var hoehe = Math.max(bildH, reihen * (BOX + 1.4) + 1) + 3;
+            if (y + hoehe > UNTEN) { doc.addPage(); y = kopf(a, true); }
+            var mitte = y + hoehe / 2;
+
+            // Bild
+            var d = bildVon[a.id + ':' + m.id];
+            var kasten = lz ? { b: 6.5, h: 17 } : { b: 18, h: 12 };
+            if (d) {
+              var f = Math.min(kasten.b / d.b, kasten.h / d.h);
+              var bw = d.b * f, bh = d.h * f;
+              doc.addImage(d.url, 'JPEG', SP.bild + (kasten.b - bw) / 2 + (lz ? 5.5 : 0), mitte - bh / 2, bw, bh);
+            }
+            // Text
+            var t = titelVon(m);
+            doc.setTextColor(0);
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+            doc.text(String(wert(m, a.id, 'nummer') || '–'), SP.nr, mitte + 1.4);
+            doc.setFontSize(10);
+            var name = doc.splitTextToSize(t.art, SP.anz - SP.name - 3);
+            var zusatz = t.zusatz ? doc.splitTextToSize(t.zusatz, SP.anz - SP.name - 3).slice(0, 1) : [];
+            var ty = mitte + 1.2 - (zusatz.length ? 2 : 0) - (name.length - 1) * 2;
+            doc.text(name.slice(0, 2), SP.name, ty);
+            if (zusatz.length) {
+              doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(90);
+              doc.text(zusatz, SP.name, ty + Math.min(name.length, 2) * 4);
+            }
+            doc.setTextColor(0); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+            doc.text(String(stueck), SP.anz + 8, mitte + 1.4, { align: 'right' });
+
+            // Kästchen
+            var by = mitte - (reihen * (BOX + 1.4) - 1.4) / 2;
+            for (var k = 0; k < anzBoxen; k++) {
+              var r = Math.floor(k / PRO_REIHE), s2 = k % PRO_REIHE;
+              var bx = SP.boxen + s2 * (BOX + ABST) + Math.floor(s2 / 5) * 1.2;
+              var byy = by + r * (BOX + 1.4);
+              var fuenf = (k + 1) % 5 === 0;
+              var ueber = k >= stueck;
+              doc.setLineWidth(fuenf ? 0.45 : 0.2);
+              doc.setDrawColor(ueber ? 200 : (fuenf ? 0 : 90));
+              if (fuenf && !ueber) { doc.setFillColor(225); doc.rect(bx, byy, BOX, BOX, 'FD'); }
+              else doc.rect(bx, byy, BOX, BOX);
+            }
+            y += hoehe;
+            doc.setDrawColor(215); doc.setLineWidth(0.2); doc.line(RAND, y, RAND + BREITE, y);
+          });
+        });
+        // Seitenzahlen
+        var n = doc.getNumberOfPages();
+        for (var i = 1; i <= n; i++) {
+          doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130);
+          doc.text('Seite ' + i + ' von ' + n, 105, 297 - 7, { align: 'center' });
+        }
+        var tag = new Date().toISOString().slice(0, 10);
+        doc.save('Inventarliste_' + (arten.length === 1 ? arten[0].name.replace(/\s+/g, '-') : 'alle') + '_' + tag + '.pdf');
+        fertig();
+      });
+    }).catch(function (e) {
+      fertig();
+      alert('PDF konnte nicht erstellt werden: ' + e.message);
+    });
+  }
+  $('pdf-knopf').addEventListener('click', pdfErstellen);
 
   /* ---- Reiter ---- */
   function reiterZeigen(name) {
