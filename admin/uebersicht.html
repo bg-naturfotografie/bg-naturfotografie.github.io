@@ -577,7 +577,7 @@
      Je Produktart ein eigener Abschnitt (neue Seite) mit Überschrift
      und Leerzeile für Markt/Datum. Je Motiv eine Zeile: kleines Bild,
      Nr., Name, Anzahl und so viele Kästchen wie Stück da sind
-     (20 pro Reihe, jedes 5. dunkler). Sortiert nach Nummer.
+     (30 pro Reihe, jedes 5. dunkler). Sortiert nach Nummer.
      Nimmt die Werte wie gerade auf der Seite (auch ungespeicherte). */
   var JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
   function jspdfLaden() {
@@ -641,31 +641,29 @@
         var bildVon = {};
         bilder.forEach(function (x) { bildVon[x.art + ':' + x.id] = x.d; });
         var doc = new lib.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-        var RAND = 12, BREITE = 210 - 2 * RAND, UNTEN = 297 - 14;
-        var SP = { bild: RAND, nr: RAND + 22, name: RAND + 35, anz: RAND + 86, boxen: RAND + 100 };
-        var BOX = 3.2, ABST = 0.55, PRO_REIHE = 20;
+        var RAND = 10, BREITE = 210 - 2 * RAND, UNTEN = 297 - 11;
+        var SP = { bild: RAND, nr: RAND + 15, name: RAND + 27, anz: RAND + 77, boxen: RAND + 81 };
+        var BOX = 2.6, ABST = 0.45, GRUPPE = 0.9, REIHE = 3.3, PRO_REIHE = 30;
         var datum = new Date().toLocaleDateString('de-DE');
 
         function kopf(a, weiter) {
-          var y = RAND + 4;
-          doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(0);
-          doc.text('Inventarliste ' + a.name + (weiter ? ' (Fortsetzung)' : ''), RAND, y);
-          doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110);
-          doc.text('BG Naturfotografie · Stand ' + datum, RAND + BREITE, y, { align: 'right' });
-          y += 8;
-          doc.setTextColor(0); doc.setFontSize(10.5);
-          doc.text('Markt / Anlass:', RAND, y);
+          var y = RAND + 3;
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(0);
+          doc.text('Inventarliste ' + a.name + (weiter ? ' (Forts.)' : ''), RAND, y);
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+          doc.text('Markt:', RAND + 62, y);
           doc.setDrawColor(120); doc.setLineWidth(0.25);
-          doc.line(RAND + 27, y + 0.8, RAND + 130, y + 0.8);
-          doc.text('Datum:', RAND + 136, y);
-          doc.line(RAND + 149, y + 0.8, RAND + BREITE, y + 0.8);
-          y += 7;
-          doc.setFontSize(8); doc.setTextColor(110);
+          doc.line(RAND + 72, y + 0.6, RAND + 135, y + 0.6);
+          doc.text('Datum:', RAND + 138, y);
+          doc.line(RAND + 149, y + 0.6, RAND + BREITE, y + 0.6);
+          y += 5;
+          doc.setFontSize(6.5); doc.setTextColor(110);
           doc.text('Bild', SP.bild, y); doc.text('Nr.', SP.nr, y); doc.text('Motiv', SP.name, y);
-          doc.text('Stück', SP.anz, y); doc.text('abhaken (1 Kästchen = 1 Stück)', SP.boxen, y);
-          y += 1.5;
-          doc.setDrawColor(0); doc.setLineWidth(0.4); doc.line(RAND, y, RAND + BREITE, y);
-          return y + 2;
+          doc.text('Stück', SP.anz, y, { align: 'right' }); doc.text('1 Kästchen = 1 Stück', SP.boxen, y);
+          doc.text('Stand ' + datum, RAND + BREITE, y, { align: 'right' });
+          y += 1;
+          doc.setDrawColor(0); doc.setLineWidth(0.3); doc.line(RAND, y, RAND + BREITE, y);
+          return y + 0.5;
         }
 
         arten.forEach(function (a, ai) {
@@ -676,45 +674,43 @@
             var stueck = Math.max(0, parseInt(wert(m, a.id, 'bestand'), 10) || 0);
             var anzBoxen = Math.max(5, Math.ceil(stueck / 5) * 5);
             var reihen = Math.ceil(anzBoxen / PRO_REIHE);
-            var bildH = lz ? 17 : 12;
-            var hoehe = Math.max(bildH, reihen * (BOX + 1.4) + 1) + 3;
+            var kasten = lz ? { b: 3.6, h: 10 } : { b: 13, h: 9 };
+            var hoehe = Math.max(kasten.h, reihen * REIHE - (REIHE - BOX)) + 1.6;
             if (y + hoehe > UNTEN) { doc.addPage(); y = kopf(a, true); }
             var mitte = y + hoehe / 2;
 
             // Bild
             var d = bildVon[a.id + ':' + m.id];
-            var kasten = lz ? { b: 6.5, h: 17 } : { b: 18, h: 12 };
             if (d) {
               var f = Math.min(kasten.b / d.b, kasten.h / d.h);
               var bw = d.b * f, bh = d.h * f;
-              doc.addImage(d.url, 'JPEG', SP.bild + (kasten.b - bw) / 2 + (lz ? 5.5 : 0), mitte - bh / 2, bw, bh);
+              doc.addImage(d.url, 'JPEG', SP.bild + (13 - bw) / 2, mitte - bh / 2, bw, bh);
             }
             // Text
             var t = titelVon(m);
+            var platz = SP.anz - SP.name - 8;
             doc.setTextColor(0);
-            doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-            doc.text(String(wert(m, a.id, 'nummer') || '–'), SP.nr, mitte + 1.4);
-            doc.setFontSize(10);
-            var name = doc.splitTextToSize(t.art, SP.anz - SP.name - 3);
-            var zusatz = t.zusatz ? doc.splitTextToSize(t.zusatz, SP.anz - SP.name - 3).slice(0, 1) : [];
-            var ty = mitte + 1.2 - (zusatz.length ? 2 : 0) - (name.length - 1) * 2;
-            doc.text(name.slice(0, 2), SP.name, ty);
-            if (zusatz.length) {
-              doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(90);
-              doc.text(zusatz, SP.name, ty + Math.min(name.length, 2) * 4);
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+            doc.text(String(wert(m, a.id, 'nummer') || '–'), SP.nr, mitte + 1.1);
+            doc.setFontSize(8.5);
+            var name = doc.splitTextToSize(t.art, platz)[0];
+            doc.text(name, SP.name, t.zusatz ? mitte - 0.3 : mitte + 1);
+            if (t.zusatz) {
+              doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(90);
+              doc.text(doc.splitTextToSize(t.zusatz, platz)[0], SP.name, mitte + 2.6);
             }
-            doc.setTextColor(0); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-            doc.text(String(stueck), SP.anz + 8, mitte + 1.4, { align: 'right' });
+            doc.setTextColor(0); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+            doc.text(String(stueck), SP.anz, mitte + 1.1, { align: 'right' });
 
             // Kästchen
-            var by = mitte - (reihen * (BOX + 1.4) - 1.4) / 2;
+            var by = mitte - (reihen * REIHE - (REIHE - BOX)) / 2;
             for (var k = 0; k < anzBoxen; k++) {
               var r = Math.floor(k / PRO_REIHE), s2 = k % PRO_REIHE;
-              var bx = SP.boxen + s2 * (BOX + ABST) + Math.floor(s2 / 5) * 1.2;
-              var byy = by + r * (BOX + 1.4);
+              var bx = SP.boxen + s2 * (BOX + ABST) + Math.floor(s2 / 5) * GRUPPE;
+              var byy = by + r * REIHE;
               var fuenf = (k + 1) % 5 === 0;
               var ueber = k >= stueck;
-              doc.setLineWidth(fuenf ? 0.45 : 0.2);
+              doc.setLineWidth(fuenf ? 0.4 : 0.18);
               doc.setDrawColor(ueber ? 200 : (fuenf ? 0 : 90));
               if (fuenf && !ueber) { doc.setFillColor(225); doc.rect(bx, byy, BOX, BOX, 'FD'); }
               else doc.rect(bx, byy, BOX, BOX);
@@ -727,7 +723,7 @@
         var n = doc.getNumberOfPages();
         for (var i = 1; i <= n; i++) {
           doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(130);
-          doc.text('Seite ' + i + ' von ' + n, 105, 297 - 7, { align: 'center' });
+          doc.text('Seite ' + i + ' von ' + n, 105, 297 - 5, { align: 'center' });
         }
         var tag = new Date().toISOString().slice(0, 10);
         doc.save('Inventarliste_' + (arten.length === 1 ? arten[0].name.replace(/\s+/g, '-') : 'alle') + '_' + tag + '.pdf');
