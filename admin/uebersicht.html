@@ -65,14 +65,14 @@
   .filter label{font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center;}
 
   /* --- Tabelle Bestand & Nummern --- */
-  .zeile{display:grid; grid-template-columns:96px minmax(150px,1fr) repeat(var(--spalten,4), minmax(150px,190px)); gap:10px; align-items:center;
+  .zeile{display:grid; grid-template-columns:96px minmax(150px,1fr) repeat(var(--spalten,4), minmax(170px,210px)); gap:10px; align-items:center;
     background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; margin-bottom:8px;}
   .zeile.kopfzeile{background:transparent; border:0; padding:0 8px; margin-bottom:4px; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;}
   .bild{width:96px; height:72px; object-fit:cover; border-radius:4px; background:var(--line); display:block;}
   .bild.lz{width:40px; height:110px; object-fit:cover; margin:0 auto;}
   .titel b{display:block;}
   .titel small{color:var(--muted); display:block; font-size:12px;}
-  .produkt{align-self:stretch; align-content:start; border:1px solid var(--line); border-radius:6px; padding:6px 8px; display:grid; grid-template-columns:auto 1fr; gap:4px 8px; align-items:center; font-size:13px;}
+  .produkt{align-self:stretch; align-content:start; border:1px solid var(--line); border-radius:6px; padding:6px 8px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 8px; min-width:0; align-items:center; font-size:13px;}
   .produkt.aus{opacity:.55;}
   .produkt .name{grid-column:1 / -1; font-weight:600; font-size:12px; color:var(--muted); display:none;}
   .produkt input[type=number], .produkt input[type=text]{width:100%; padding:4px 6px; border:1px solid var(--line); border-radius:4px; background:var(--bg); color:var(--text); font:inherit;}
@@ -80,6 +80,11 @@
   .produkt input.fehler{border-color:var(--warn); background:var(--warn-weich);}
   .produkt label{display:flex; gap:5px; align-items:center; grid-column:1 / -1; cursor:pointer; border-radius:4px;}
   .produkt .doppelt{grid-column:1 / -1; color:var(--warn); font-size:12px;}
+  .produkt .rechnen{display:flex; gap:4px; align-items:center; min-width:0;}
+  .produkt .rechnen input[type=number]{width:40px; flex:1 1 40px; min-width:0;}
+  .produkt .rechnen button{flex:0 0 auto; min-width:34px; padding:3px 8px; border:1px solid var(--line); border-radius:4px; background:var(--panel); color:var(--text); font:inherit; font-weight:700; cursor:pointer;}
+  .produkt .rechnen button:hover{border-color:var(--accent);}
+  .produkt .vorher{grid-column:1 / -1; color:var(--muted); font-size:12px;}
   @media (max-width:820px){
     .zeile{grid-template-columns:80px 1fr; }
     .zeile.kopfzeile{display:none;}
@@ -131,6 +136,7 @@
   <section id="reiter-bestand">
     <p class="hinweis">Hier änderst du Stückzahl und interne Nummer aller Motive auf einmal. Nummern je Produktart:
       <b>L</b>1, L2 … für Lesezeichen, <b>M</b>1, M2 … für Postkarten, <b>K</b>1, K2 … für Klappkarten.
+      Nach einem Markt: Zahl ins Feld <b>±</b> tippen und auf <b>−</b> (verkauft) oder <b>+</b> (nachgeliefert) – die Seite rechnet selbst.
       Geänderte Felder werden gelb. Unten auf <b>Speichern</b> – nach 1–2 Minuten ist es auf der Webseite.</p>
     <div class="filter">
       <div class="gruppe" id="art-filter"></div>
@@ -380,6 +386,11 @@
           '<label class="' + g('vorraetig').trim() + '"><input type="checkbox" data-feld="vorraetig"' + (vor ? ' checked' : '') + '> vorrätig</label>' +
           '<span>Stück</span><input type="number" min="0" step="1" inputmode="numeric" data-feld="bestand" class="' + g('bestand').trim() +
             '" value="' + (best === null || best === undefined ? '' : esc(best)) + '" aria-label="' + esc(a.name) + ' Stückzahl ' + esc(t.art) + '">' +
+          '<span>±</span><div class="rechnen"><input type="number" min="1" step="1" inputmode="numeric" class="delta" placeholder="Anz." aria-label="' +
+            esc(a.name) + ' Anzahl zum Abziehen oder Addieren ' + esc(t.art) + '">' +
+            '<button type="button" data-rechnen="-1" title="abziehen (verkauft)" aria-label="abziehen">−</button>' +
+            '<button type="button" data-rechnen="1" title="dazuzählen (nachgeliefert)" aria-label="dazuzählen">+</button></div>' +
+          (g('bestand') ? '<span class="vorher">vorher: ' + esc(originalWert(m, a.id, 'bestand') == null ? '–' : originalWert(m, a.id, 'bestand')) + '</span>' : '') +
           (a.praefix
             ? '<span>Nr.</span><input type="text" data-feld="nummer" maxlength="4" placeholder="' + a.praefix + '…" class="' +
               (g('nummer') + (fehler ? ' fehler' : '')).trim() + '" value="' + esc(nr) + '" aria-label="' + esc(a.name) + ' Nummer ' + esc(t.art) + '">' +
@@ -402,6 +413,32 @@
       var pos = e.target.selectionStart;
       e.target.value = e.target.value.toUpperCase().replace(/\s/g, '');
       try { e.target.setSelectionRange(pos, pos); } catch (x) {}
+    }
+  });
+  /* Plus/Minus: Zahl ins Feld ± tippen, dann − oder + drücken.
+     Enter im Feld zieht ab (der häufigste Fall nach einem Markt). */
+  function rechnen(box, richtung) {
+    var feld = box.querySelector('input.delta');
+    var anzahl = parseInt(feld.value, 10);
+    if (!anzahl || anzahl < 0) { feld.focus(); return; }
+    var id = box.getAttribute('data-id'), art = box.getAttribute('data-art');
+    var m = zustand.motive.filter(function (x) { return x.id === id; })[0];
+    var alt = parseInt(wert(m, art, 'bestand'), 10) || 0;
+    var neu = Math.max(0, alt + richtung * anzahl);
+    setzen(id, art, 'bestand', neu);
+    if (neu > 0 && wert(m, art, 'vorraetig') !== true) setzen(id, art, 'vorraetig', true);
+    var scrollY = window.scrollY;
+    tabelleZeichnen();
+    window.scrollTo(0, scrollY);
+  }
+  $('tabelle').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rechnen]'); if (!b) return;
+    rechnen(b.closest('.produkt'), parseInt(b.getAttribute('data-rechnen'), 10));
+  });
+  $('tabelle').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList.contains('delta')) {
+      e.preventDefault();
+      rechnen(e.target.closest('.produkt'), -1);
     }
   });
   function eingabe(e) {
