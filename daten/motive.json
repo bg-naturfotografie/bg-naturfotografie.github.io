@@ -29,12 +29,12 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 45,
+        "bestand": 44,
         "nummer": "L12"
       },
       "klappkarte": {
         "vorraetig": true,
-        "bestand": 45,
+        "bestand": 44,
         "nummer": "K1"
       },
       "bildLesezeichen": "/bilder/lesezeichen/haselkätzchen.webp",
@@ -75,7 +75,7 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 27,
+        "bestand": 21,
         "nummer": "L14"
       },
       "klappkarte": {
@@ -123,7 +123,7 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 42,
+        "bestand": 41,
         "nummer": "L13"
       },
       "klappkarte": {
@@ -221,7 +221,7 @@
       },
       "klappkarte": {
         "vorraetig": true,
-        "bestand": 66,
+        "bestand": 65,
         "nummer": "K3"
       },
       "bildLesezeichen": "",
@@ -305,7 +305,7 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": true,
-        "bestand": 38,
+        "bestand": 37,
         "nummer": "M1"
       },
       "poster": {
@@ -353,7 +353,7 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": true,
-        "bestand": 49,
+        "bestand": 47,
         "nummer": "M2"
       },
       "poster": {
@@ -638,7 +638,7 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": true,
-        "bestand": 29,
+        "bestand": 28,
         "nummer": "M5"
       },
       "poster": {
@@ -647,7 +647,7 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 33,
+        "bestand": 30,
         "nummer": "L1"
       },
       "klappkarte": {
@@ -742,7 +742,7 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 45,
+        "bestand": 44,
         "nummer": "L2"
       },
       "klappkarte": {
@@ -1073,7 +1073,7 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 40,
+        "bestand": 35,
         "nummer": "L3"
       },
       "klappkarte": {
@@ -1114,7 +1114,7 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": true,
-        "bestand": 25,
+        "bestand": 23,
         "nummer": "M9"
       },
       "poster": {
@@ -1306,7 +1306,7 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": true,
-        "bestand": 31,
+        "bestand": 30,
         "nummer": "M12"
       },
       "poster": {
@@ -1413,7 +1413,7 @@
       },
       "klappkarte": {
         "vorraetig": true,
-        "bestand": 63,
+        "bestand": 61,
         "nummer": "K7"
       },
       "bildLesezeichen": "",
@@ -1449,7 +1449,7 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": true,
-        "bestand": 27,
+        "bestand": 26,
         "nummer": "M13"
       },
       "poster": {
@@ -1651,7 +1651,7 @@
       },
       "klappkarte": {
         "vorraetig": true,
-        "bestand": 47,
+        "bestand": 46,
         "nummer": "K8"
       },
       "bildLesezeichen": "",
@@ -1734,7 +1734,7 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": true,
-        "bestand": 30,
+        "bestand": 28,
         "nummer": "M15"
       },
       "poster": {
@@ -1791,7 +1791,7 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 40,
+        "bestand": 38,
         "nummer": "L4"
       },
       "klappkarte": {
@@ -1936,7 +1936,7 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 42,
+        "bestand": 41,
         "nummer": "L5"
       },
       "klappkarte": {
@@ -2025,7 +2025,7 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": true,
-        "bestand": 30,
+        "bestand": 28,
         "nummer": "M21"
       },
       "poster": {
@@ -2034,7 +2034,7 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 29,
+        "bestand": 25,
         "nummer": "L7"
       },
       "klappkarte": {
@@ -2087,7 +2087,7 @@
       },
       "klappkarte": {
         "vorraetig": true,
-        "bestand": 58,
+        "bestand": 52,
         "nummer": "K9"
       },
       "bildLesezeichen": "",
@@ -2228,12 +2228,12 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 31,
+        "bestand": 26,
         "nummer": "L8"
       },
       "klappkarte": {
         "vorraetig": true,
-        "bestand": 65,
+        "bestand": 63,
         "nummer": "K10"
       },
       "bildLesezeichen": "",
@@ -2269,7 +2269,7 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": true,
-        "bestand": 33,
+        "bestand": 31,
         "nummer": "M26"
       },
       "poster": {
@@ -2278,7 +2278,7 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 30,
+        "bestand": 28,
         "nummer": "L9"
       },
       "klappkarte": {
@@ -2375,7 +2375,7 @@
       },
       "lesezeichen": {
         "vorraetig": true,
-        "bestand": 36,
+        "bestand": 33,
         "nummer": "L10"
       },
       "klappkarte": {
@@ -2463,7 +2463,7 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": true,
-        "bestand": 25,
+        "bestand": 24,
         "nummer": "M30"
       },
       "poster": {
