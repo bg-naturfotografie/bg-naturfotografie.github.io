@@ -2607,7 +2607,11 @@ BG.bereit(function () {
     }
     var html = chip('alle', BG.t('Alle', 'All'), motiveGefiltert('alle').length);
     MOTIV_THEMEN.forEach(function (serie) {
-      html += chip(serie, SERIEN_NAME[serie] || serie, motiveGefiltert(serie).length);
+      /* Serien ohne ein einziges Motiv in dieser Produktart gar
+         nicht erst zeigen ("Pflanzenleben 0" hilft niemandem). */
+      var n = motiveGefiltert(serie).length;
+      if (n === 0 && shopZustand.serie !== serie) { return; }
+      html += chip(serie, SERIEN_NAME[serie] || serie, n);
     });
     document.getElementById('filter-serie').innerHTML = html;
 
@@ -3451,6 +3455,19 @@ BG.bereit(function () {
          mit „+“, der Rest mit „Vormerken“, dazu immer der Download. */
       var motiv = (GALERIE_BILDER || []).filter(function (b) { return b.id === bildId && b.imShop !== false; })[0];
       if (motiv) {
+        /* Hinter der großen Ansicht schon die Produktart einstellen,
+           die es von diesem Motiv wirklich gibt (z. B. Lesezeichen).
+           Wer die Ansicht schließt, sieht das Motiv dann im Raster
+           statt einer fremden Postkarten-Liste. */
+        var vorhanden = [['lesezeichen', motiv.bereitsLesezeichen], ['klappkarte', motiv.bereitsKlappkarte], ['poster', motiv.bereitsPoster]]
+          .filter(function (f) { return f[1]; })[0];
+        if (vorhanden) {
+          shopProduktSetzen(vorhanden[0]);
+          var idx = motiveGefiltert().map(function (b) { return b.id; }).indexOf(bildId);
+          if (idx + 1 > shopZustand.sichtbar) {
+            shopZustand.sichtbar = Math.ceil((idx + 1) / MOTIVE_PRO_SEITE) * MOTIVE_PRO_SEITE;
+          }
+        }
         renderShop();
         document.getElementById('motive').scrollIntoView();
         ansichtOeffnen(motiv);

@@ -1087,6 +1087,77 @@ singletons:
         hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
           „⚠ Übersetzung fehlt“.
       hint: 'Formatierung: **fett**, *kursiv*, [Linktext](adresse). Kein HTML.'
+    - name: versprechen
+      label: 'Versprechen unter der Begrüßung (ohne Anfüttern, Preis, bestellbar)'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: text
+        required: true
+      - name: en
+        label: English
+        widget: text
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+      hint: 'Formatierung: **fett**, *kursiv*, [Linktext](adresse). Kein HTML.'
+    - name: knopfShop
+      label: 'Hauptknopf oben (führt zum Shop)'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: knopfGalerie
+      label: 'Zweiter Knopf oben (führt zur Galerie)'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: mitnehmenTitel
+      label: 'Mitnehmen-Bereich: Überschrift'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: mitnehmenLink
+      label: 'Mitnehmen-Bereich: Link rechts zum Shop'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
     - name: bandTitel
       label: 'Geschichten-Band: Überschrift'
       widget: object
@@ -1821,3 +1892,136 @@ singletons:
         hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
           „⚠ Übersetzung fehlt“.
       hint: 'Formatierung: **fett**, *kursiv*, [Linktext](adresse). Kein HTML.'
+  - name: geschichte
+    label: Einzelne Geschichte (Seite hinter dem QR-Code)
+    widget: object
+    collapsed: true
+    hint: Gilt für jede Geschichten-Seite. Welche Formate und Preise dort stehen, kommt automatisch aus „vorrätig“ und den Shop-Preisen.
+    fields:
+    - name: ueberschrift
+      label: 'Überschrift über dem Text'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: kaufzeileVorspann
+      label: 'Zeile unter dem Foto: Anfang (danach folgen Formate und Preise)'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: kaufzeileLink
+      label: 'Zeile unter dem Foto: Link zum Bestellen'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: kaufboxTitel
+      label: 'Kaufkasten unten: erster Satz (fett)'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: kaufboxNachsatz
+      label: 'Kaufkasten unten: Satz am Ende'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: kaufKnopf
+      label: 'Kaufkasten unten: Knopf'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: fotograf
+      label: 'Kasten mit deinem Foto: Text'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: text
+        required: true
+      - name: en
+        label: English
+        widget: text
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+      hint: 'Formatierung: **fett**, *kursiv*, [Linktext](adresse). Kein HTML.'
+    - name: fotografLink
+      label: 'Kasten mit deinem Foto: Link zu „Über mich“'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: teilen
+      label: 'Knopf zum Teilen'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.

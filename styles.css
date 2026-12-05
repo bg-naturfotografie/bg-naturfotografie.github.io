@@ -944,6 +944,29 @@ textarea{min-height:120px; resize:vertical;}
 .geschichte-kaufbox p{ margin:0 0 1rem; color:var(--text-muted); font-size:.92rem; }
 .geschichte-kaufbox b{ color:var(--text-light); font-weight:500; }
 
+/* Kaufzeile direkt unter dem Foto (füllt geschichte.js) */
+.geschichte-kaufzeile{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:.5rem 1rem; margin-top:.8rem; padding:.7rem .9rem;
+  background:var(--bg-panel); border-left:2px solid var(--accent);
+  border-radius:var(--radius-foto);
+  font-size:.88rem; color:var(--text-muted); line-height:1.5;
+}
+.geschichte-kaufzeile a{
+  color:var(--accent-soft); font-weight:500; white-space:nowrap; text-decoration:none;
+}
+.geschichte-kaufzeile a:hover{ text-decoration:underline; }
+
+/* "Wer steckt dahinter" unter der Kaufbox */
+.geschichte-fotograf{
+  display:flex; gap:.9rem; align-items:center;
+  margin-top:1.6rem; color:var(--text-muted); font-size:.9rem; line-height:1.55;
+  text-decoration:none;
+}
+.geschichte-fotograf img{ width:52px; height:52px; border-radius:50%; object-fit:cover; flex:none; }
+.geschichte-fotograf b{ color:var(--text-light); font-weight:500; }
+.geschichte-fotograf u{ color:var(--accent-soft); text-underline-offset:3px; }
+
 #teilen-btn{
   appearance:none; -webkit-appearance:none; -moz-appearance:none;
   background:transparent; color:var(--text-light);
@@ -1603,4 +1626,18 @@ html.sprache-en .nur-en{ display:block; }
   border-left:2px solid var(--accent); padding:.6rem .9rem;
   background:var(--bg-panel); color:var(--text-light);
   font-size:.92rem; max-width:70ch;
+}
+
+/* ---- Startseite: Versprechen unter dem Gruß ---- */
+.buehne-versprechen{
+  margin:1.1rem 0 0; max-width:34rem;
+  color:var(--text-muted); font-size:.95rem; line-height:1.6;
+}
+.buehne-versprechen b{ color:var(--text-light); font-weight:500; }
+
+/* ---- Startseite am Handy: je Serie nur das große Bild ----
+   Spart rund zwei Drittel der Scrollstrecke bis "Über mich".
+   Alle Bilder gibt es weiter über "Mehr entdecken". */
+@media (max-width:700px){
+  #galerie-bloecke .card.side{ display:none; }
 }

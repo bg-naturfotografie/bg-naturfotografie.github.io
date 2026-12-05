@@ -75,8 +75,19 @@ BG.bereit(function () {
   img.alt = motiv.alt || titelText;
 
   // ---- Zurück-Link ----
-  var zurueckSeite = KATEGORIE_ZU_SEITE[motiv.kategorie] || 'index.html#galerie';
-  document.getElementById('zurueck-link').href = zurueckSeite;
+  // Wer aus der Galerie kommt, will dorthin zurück. Wer per QR-Code
+  // (oder von außen) kommt, war nie in der Galerie — für den führt
+  // der Link zur Startseite, wo steht, wer ich bin und was es gibt.
+  var zurueckLink = document.getElementById('zurueck-link');
+  var vonDieserSeite = false;
+  try { vonDieserSeite = !!document.referrer && new URL(document.referrer).origin === window.location.origin; } catch (e) {}
+  if (vonDieserSeite) {
+    zurueckLink.href = KATEGORIE_ZU_SEITE[motiv.kategorie] || 'index.html#galerie';
+  } else {
+    zurueckLink.href = 'index.html';
+    zurueckLink.removeAttribute('data-en');
+    zurueckLink.innerHTML = BG.t('&larr; Zur Startseite', '&larr; Home');
+  }
 
   // ---- Verkaufshinweis: direkt zu DIESEM Motiv im Shop ----
   // Der Shop legt für jedes Motiv einen Anker "motiv-<id>" an
@@ -92,6 +103,58 @@ BG.bereit(function () {
       if (kaufBox) kaufBox.style.display = 'none';
     } else {
       kaufLink.href = 'produkte-bestellen.html#motiv-' + encodeURIComponent(motiv.id);
+      zeigeFormate(kaufLink.href);
+    }
+  }
+
+  /* Welche Formate gibt es von DIESEM Motiv gerade wirklich?
+     Kommt aus daten/motive.json (Häkchen "vorrätig" je Produktart)
+     und die Einzelpreise aus daten/shop.json (Staffel ab 1 Stück).
+     Daraus entstehen der Text in der Kaufbox unten und die kurze
+     Kaufzeile direkt unter dem Foto. Ist nichts vorrätig, steht dort
+     nur der Download. */
+  function zeigeFormate(shopUrl) {
+    function preis(typ) {
+      var st = (window.STAFFEL || {})[typ] || [];
+      var eins = st.filter(function (x) { return x.abMenge === 1; })[0] || st[0];
+      return eins ? eins.fuer : null;
+    }
+    function euro(n) {
+      var z = Number(n).toFixed(2);
+      return BG.sprache === 'en' ? '€' + z : z.replace('.', ',') + ' €';
+    }
+    var formate = [
+      { da: motiv.bereitsLesezeichen, typ: 'lesezeichen', de: 'Lesezeichen', en: 'bookmark' },
+      { da: motiv.bereitsPostkarte,   typ: 'postkarte',   de: 'Postkarte',   en: 'postcard' },
+      { da: motiv.bereitsKlappkarte,  typ: 'klappkarte',  de: 'Klappkarte',  en: 'folded card' },
+      { da: motiv.bereitsPoster,      typ: 'poster',      de: 'A4-Poster',   en: 'A4 poster' }
+    ].filter(function (f) { return f.da; }).map(function (f) {
+      var p = preis(f.typ);
+      return BG.t(f.de, f.en) + (p ? ' ' + euro(p) : '');
+    });
+    /* Texte aus dem Admin-Bereich (Seitentexte → Einzelne Geschichte),
+       mit eingebautem Ersatz, falls dort nichts steht. */
+    function txt(schluessel, de, en) {
+      var w = ((BG.texte || {}).geschichte || {})[schluessel] || {};
+      var t = BG.t(w.de || de, w.en || w.de || en);
+      return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    }
+    var dl = (window.PREISE || {}).download;
+    var download = BG.t('Download', 'download') + (dl ? ' ' + euro(dl) : '');
+
+    var text = document.getElementById('geschichte-kauftext');
+    if (text) {
+      text.innerHTML = '<b>' + txt('kaufboxTitel', 'Dieses Motiv gibt es zum Mitnehmen.', 'You can take this motif home.') + '</b> ' +
+        (formate.length
+          ? BG.t('Gerade vorrätig: ', 'In stock now: ') + formate.join(' · ') + BG.t('. Als ', '. Also as a ') + download + BG.t(' jederzeit.', ' any time.')
+          : BG.t('Gedruckt gerade vergriffen, als ', 'Prints are sold out right now; as a ') + download + BG.t(' jederzeit.', ' any time.')) +
+        ' ' + txt('kaufboxNachsatz', 'Versand aus Halstenbek oder Abholung.', 'Shipped from Halstenbek or pick-up.');
+    }
+    var zeile = document.getElementById('geschichte-kaufzeile');
+    if (zeile && formate.length) {
+      zeile.innerHTML = '<span>' + txt('kaufzeileVorspann', 'Gibt es als', 'Available as') + ' ' + formate.join(' · ') + '</span>' +
+        '<a href="' + shopUrl + '">' + txt('kaufzeileLink', 'Bestellen →', 'Order →') + '</a>';
+      zeile.style.display = '';
     }
   }
 
@@ -198,7 +261,10 @@ BG.bereit(function () {
   // ---- Ort (nur anzeigen, wenn hinterlegt) ----
   if (motiv.ort && (motiv.ort.polygon || (motiv.ort.lat && motiv.ort.lng))) {
     document.getElementById('geschichte-ort-box').style.display = '';
-    document.getElementById('geschichte-ort-text').textContent = motiv.ort.label || BG.t('Ort hinterlegt', 'Location on file');
+    // Ohne Ortsnamen bleibt die Zeile leer (der Ort steht ggf. schon
+    // oben bei "Ort"); der Knopf zur Karte reicht dann.
+    var ortText = document.getElementById('geschichte-ort-text');
+    if (motiv.ort.label) { ortText.textContent = motiv.ort.label; } else { ortText.style.display = 'none'; }
     document.getElementById('geschichte-karte-link').href = 'karte.html?motiv=' + encodeURIComponent(motiv.id);
   }
 

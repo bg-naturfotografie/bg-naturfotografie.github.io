@@ -16,6 +16,26 @@
       "de": "Hallo, ich bin **Bene**. Ich fotografiere Vögel und die heimische Natur rund um Halstenbek und im Hamburger Westen.",
       "en": "Hi, I'm **Bene**. I photograph birds and local wildlife around Halstenbek and in the west of Hamburg."
     },
+    "versprechen": {
+      "de": "Alle Fotos von hier, mit Abstand und **ohne Anfüttern oder Anlocken**. Lesezeichen, Postkarten und Klappkarten ab 2,50 €, direkt bei mir bestellt.",
+      "en": "All photos taken around here, with distance and **without feeding or luring animals**. Bookmarks, postcards and folded cards from €2.50, ordered directly from me."
+    },
+    "knopfShop": {
+      "de": "Karten & Lesezeichen bestellen",
+      "en": "Order cards & bookmarks"
+    },
+    "knopfGalerie": {
+      "de": "Galerie ansehen",
+      "en": "View gallery"
+    },
+    "mitnehmenTitel": {
+      "de": "Mitnehmen",
+      "en": "Take one home"
+    },
+    "mitnehmenLink": {
+      "de": "Alle Motive im Shop →",
+      "en": "All motifs in the shop →"
+    },
     "bandTitel": {
       "de": "Zu jedem Motiv gehört ein Moment.",
       "en": "Every motif has its moment."
@@ -309,6 +329,44 @@
     "intro": {
       "de": "Manche Fotos entstehen in einem glücklichen Moment, andere nach etwas Geduld. Hier sind die Momente hinter den Motiven.",
       "en": "Some photos happen in a lucky moment, others after a bit of patience. Here are the moments behind the motifs."
+    }
+  },
+  "geschichte": {
+    "ueberschrift": {
+      "de": "Die Geschichte dahinter",
+      "en": "The story behind it"
+    },
+    "kaufzeileVorspann": {
+      "de": "Gibt es als",
+      "en": "Available as"
+    },
+    "kaufzeileLink": {
+      "de": "Bestellen →",
+      "en": "Order →"
+    },
+    "kaufboxTitel": {
+      "de": "Dieses Motiv gibt es zum Mitnehmen.",
+      "en": "You can take this motif home."
+    },
+    "kaufboxNachsatz": {
+      "de": "Versand aus Halstenbek oder Abholung.",
+      "en": "Shipped from Halstenbek or pick-up."
+    },
+    "kaufKnopf": {
+      "de": "Motiv im Shop ansehen →",
+      "en": "View motif in the shop →"
+    },
+    "fotograf": {
+      "de": "Fotografiert von **Bene** in und um Halstenbek: mit Abstand, ohne Anfüttern und ohne Anlocken. Gedruckt in kleiner Auflage, verpackt und verschickt von mir.",
+      "en": "Photographed by **Bene** in and around Halstenbek: with distance, without feeding or luring animals. Printed in small runs, packed and shipped by me."
+    },
+    "fotografLink": {
+      "de": "Mehr über mich",
+      "en": "More about me"
+    },
+    "teilen": {
+      "de": "Diese Geschichte teilen",
+      "en": "Share this story"
     }
   }
 }

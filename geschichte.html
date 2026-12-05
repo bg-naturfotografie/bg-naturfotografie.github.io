@@ -100,10 +100,15 @@
 
       <figure class="geschichte-bild">
         <img id="geschichte-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+        <!-- KAUFZEILE direkt unter dem Foto: Wer per QR-Code kommt,
+             sieht sofort, in welchen Formaten es das Motiv gibt.
+             Füllt geschichte.js aus daten/motive.json (vorrätig)
+             und den Preisen aus daten/shop.json. -->
+        <figcaption id="geschichte-kaufzeile" class="geschichte-kaufzeile" style="display:none;"></figcaption>
       </figure>
 
       <div class="geschichte-text">
-        <h2 data-en="The story behind it">Die Geschichte dahinter</h2>
+        <h2 data-txt="geschichte.ueberschrift">Die Geschichte dahinter</h2>
         <p id="geschichte-text-inhalt" style="color:var(--text-light); font-size:1.05rem; line-height:1.75; white-space:pre-line;"></p>
 
         <!-- Datenblock: Datum, Ort, Art, Gefährdung -->
@@ -126,13 +131,20 @@
              Motiv im Shop (produkte-bestellen.html#motiv-<id>).
              ============================================================ -->
         <div class="geschichte-kaufbox">
-          <p data-en="&lt;b&gt;You can take this motif home.&lt;/b&gt; As a postcard (10 × 15 cm), an A4 poster or a digital download."><b>Dieses Motiv gibt es zum Mitnehmen.</b> Als Postkarte (10 × 15 cm), als A4-Poster oder als digitalen Download.</p>
-          <a id="geschichte-shop-link" class="btn btn-fill" href="produkte-bestellen.html#motive" style="font-size:.88rem; padding:.65em 1.3em;" data-en="View motif in the shop &rarr;">Motiv im Shop ansehen &rarr;</a>
+          <p id="geschichte-kauftext"><b>Dieses Motiv gibt es zum Mitnehmen.</b> Schau im Shop, in welchen Formaten es gerade vorrätig ist.</p>
+          <a id="geschichte-shop-link" class="btn btn-fill" href="produkte-bestellen.html#motive" style="font-size:.88rem; padding:.65em 1.3em;" data-txt="geschichte.kaufKnopf">Motiv im Shop ansehen &rarr;</a>
         </div>
+
+        <!-- WER STECKT DAHINTER — für alle, die per QR-Code kommen
+             und noch nie auf der Startseite waren. -->
+        <a class="geschichte-fotograf" href="index.html#ueber-mich">
+          <img src="bilder/profile.jpg" alt="" width="52" height="52">
+          <span><span data-txt="geschichte.fotograf">Fotografiert von <b>Bene</b> in und um Halstenbek: mit Abstand, ohne Anfüttern und ohne Anlocken. Gedruckt in kleiner Auflage, verpackt und verschickt von mir.</span> <u data-txt="geschichte.fotografLink">Mehr über mich</u></span>
+        </a>
 
         <div class="geschichte-teilen-box">
           <button id="teilen-btn" class="btn btn-outline" style="font-size:.85rem; padding:.6em 1.2em; cursor:pointer;">
-            <span id="teilen-btn-text" data-en="Share this story">Diese Geschichte teilen</span>
+            <span id="teilen-btn-text" data-txt="geschichte.teilen">Diese Geschichte teilen</span>
           </button>
           <a class="btn btn-outline" href="geschichten.html" style="font-size:.85rem; padding:.6em 1.2em;" data-en="All stories">Alle Geschichten</a>
         </div>
@@ -173,7 +185,7 @@
 </footer>
 
 <!-- Fotos und Geschichten kommen aus daten/motive.json und daten/geschichten.json -->
-<script src="daten.js" data-brauche="motive geschichten" defer></script>
+<script src="daten.js" data-brauche="motive geschichten shop" defer></script>
 <script src="geschichten-tabelle.js" defer></script>
 <script src="geschichte.js" defer></script>
 </body>
