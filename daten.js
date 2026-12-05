@@ -222,7 +222,9 @@
           id: m.id,
           kategorie: m.kategorie,                         // interner Serien-Name (fest)
           kategorieName: serienName[m.kategorie] || m.kategorie, // angezeigter Name
-          bild: m.bild,
+          // Führenden „/“ weglassen: Auf der echten Seite egal, aber so
+          // klappt auch eine Vorschau, die in einem Unterordner liegt.
+          bild: String(m.bild).replace(/^\//, ''),
           alt: tx(m.alt) || art,
           art: art,
           zusatz: zusatz,
@@ -243,7 +245,7 @@
           geschichte: null,
           ort: null
         };
-        if (m.bildLesezeichen) motiv.bildLesezeichen = m.bildLesezeichen;
+        if (m.bildLesezeichen) motiv.bildLesezeichen = String(m.bildLesezeichen).replace(/^\//, '');
 
         /* ORT: drei Arten (Punkt, Kreis, Fläche) — siehe karte.js */
         var o = m.ort;
