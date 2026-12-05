@@ -64,14 +64,14 @@
     "kostenlosAb": 30,
     "briefMaxStueck": 10,
     "brief": {
-      "preis": 1.3,
+      "preis": 1.5,
       "label": {
         "de": "Brief (nur Lesezeichen)",
         "en": "Letter (bookmarks only)"
       }
     },
     "grossbrief": {
-      "preis": 2.5,
+      "preis": 2.9,
       "label": {
         "de": "Großbrief",
         "en": "Large letter"

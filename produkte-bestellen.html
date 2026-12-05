@@ -1114,7 +1114,7 @@
               </ul>
             </div>
           </div>
-          <p class="fold-note" id="preis-fussnote">Alle Preise sind Endpreise, zzgl. Versand aus Halstenbek: nur Lesezeichen als Brief 1,30 €, alles andere als Großbrief 2,50 €, ab 30 € Warenwert versandkostenfrei. Verschickt wird ohne Sendungsverfolgung; mit Sendungsverfolgung auf Wunsch + 2,35 €. Bei Abholung und Downloads kein Versand. Bezahlt wird per Überweisung, bei Abholung auch bar.</p>
+          <p class="fold-note" id="preis-fussnote">Alle Preise sind Endpreise, zzgl. Versand aus Halstenbek: nur Lesezeichen (bis 10 Stück, die passen flach in einen normalen Brief) als Brief 1,50 €, alles andere oder mehr Lesezeichen als Großbrief 2,90 €, ab 30 € Warenwert versandkostenfrei. Verschickt wird ohne Sendungsverfolgung; mit Sendungsverfolgung auf Wunsch + 2,35 €. Bei Abholung und Downloads kein Versand. Bezahlt wird per Überweisung, bei Abholung auch bar.</p>
         </div>
       </details>
 
@@ -3487,8 +3487,8 @@ BG.bereit(function () {
       var frei = (VERSAND.kostenlosAb !== null);
       var vb = VERSAND.stufen.brief, vg = VERSAND.stufen.grossbrief, vt = VERSAND.tracking;
       fuss.textContent = BG.t(
-        'Alle Preise sind Endpreise, zzgl. Versand aus Halstenbek: nur Lesezeichen als Brief ' + euro(vb.preis) + ', alles andere als Großbrief ' + euro(vg.preis) + (frei ? ', ab ' + euro(VERSAND.kostenlosAb) + ' Warenwert versandkostenfrei' : '') + '. Verschickt wird ohne Sendungsverfolgung' + (vt.preis > 0 ? '; mit Sendungsverfolgung auf Wunsch + ' + euro(vt.preis) : '') + '. Bei Abholung und Downloads kein Versand. Bezahlt wird per Überweisung, bei Abholung auch bar.',
-        'All prices are final prices, plus shipping from Halstenbek: bookmarks only as a letter ' + euro(vb.preis) + ', everything else as a large letter ' + euro(vg.preis) + (frei ? ', free shipping from ' + euro(VERSAND.kostenlosAb) + ' order value' : '') + '. Sent without tracking' + (vt.preis > 0 ? '; tracking on request + ' + euro(vt.preis) : '') + '. No shipping for pick-up and downloads. Payment by bank transfer, cash too when picking up.');
+        'Alle Preise sind Endpreise, zzgl. Versand aus Halstenbek: nur Lesezeichen (bis ' + VERSAND.briefMaxStueck + ' Stück, die passen flach in einen normalen Brief) als Brief ' + euro(vb.preis) + ', alles andere oder mehr Lesezeichen als Großbrief ' + euro(vg.preis) + (frei ? ', ab ' + euro(VERSAND.kostenlosAb) + ' Warenwert versandkostenfrei' : '') + '. Verschickt wird ohne Sendungsverfolgung' + (vt.preis > 0 ? '; mit Sendungsverfolgung auf Wunsch + ' + euro(vt.preis) : '') + '. Bei Abholung und Downloads kein Versand. Bezahlt wird per Überweisung, bei Abholung auch bar.',
+        'All prices are final prices, plus shipping from Halstenbek: bookmarks only (up to ' + VERSAND.briefMaxStueck + ', they fit flat in a normal letter) as a letter ' + euro(vb.preis) + ', everything else or more bookmarks as a large letter ' + euro(vg.preis) + (frei ? ', free shipping from ' + euro(VERSAND.kostenlosAb) + ' order value' : '') + '. Sent without tracking' + (vt.preis > 0 ? '; tracking on request + ' + euro(vt.preis) : '') + '. No shipping for pick-up and downloads. Payment by bank transfer, cash too when picking up.');
       fuss.removeAttribute('data-en');
     }
     document.querySelectorAll('[data-druckpartner]').forEach(function (el) {

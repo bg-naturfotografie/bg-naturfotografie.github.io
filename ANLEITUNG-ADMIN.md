@@ -347,3 +347,17 @@ abschicken, und Statistik/Karte können in der Vorschau eingeschränkt sein.
 
 Nichts geht dabei verloren — GitHub hebt jede Version auf, und ein
 Rückgängig lässt sich selbst wieder rückgängig machen.
+
+## Versandkosten (Stand 05.12.2026)
+
+Admin → **Shop: Preise & Versand → Versandkosten**. Der Shop wählt die Versandart selbst:
+
+| Im Warenkorb | Versandart | Preis | Warum |
+|---|---|---|---|
+| Nur Lesezeichen, bis 10 Stück | Brief (Kompaktbrief) | 1,50 € | Lesezeichen sind flach und leicht (ca. 4 g). Kompaktbrief: bis 50 g und 1 cm dick. Mit Umschlag und Pappe passen ca. 10 Stück. Porto 2027: 1,25 €. |
+| Alles andere: Postkarten, Klappkarten, Poster, Sticker, Mischungen oder mehr als 10 Lesezeichen | Großbrief | 2,90 € | Größerer Umschlag nötig. Großbrief 2027: bis 1 kg und 3 cm, Porto 2,35 €. |
+| Häkchen „Mit Sendungsverfolgung“ | Einschreiben Einwurf | + 2,35 € | Nur auf Wunsch, zusätzlich zum Porto, auch bei Gratisversand. |
+| Warenwert ab 30 € | – | 0 € | Versand geschenkt (Tracking trotzdem extra). |
+
+Die Preise sind bewusst rund: Porto + Umschlag/Pappe + kleiner Puffer, damit kein Minus entsteht. Ändert die Post das Porto, rechne: neues Porto + ca. 0,25 € (Brief) bzw. + ca. 0,50 € (Großbrief) und runde auf einen schönen Betrag. Die Grenze „10 Lesezeichen“ steht im Feld „Brief gilt bis zu so vielen Lesezeichen“; einmal mit der Küchenwaage nachwiegen.
+

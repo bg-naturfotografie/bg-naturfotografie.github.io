@@ -808,11 +808,11 @@ singletons:
       widget: number
       value_type: int
       min: 1
-      hint: Nur wenn ausschließlich Lesezeichen bestellt werden. Mehr Stück oder andere Produkte = Großbrief. Kompaktbrief bis 50 g ≈ 10 Lesezeichen mit Umschlag und Pappe.
+      hint: 'Warum 10: Lesezeichen sind flach und leicht (ca. 4 g). Ein Kompaktbrief darf bis 50 g wiegen und 1 cm dick sein; Umschlag + Pappe gegen Knicke ≈ 9 g, also passen ca. 10 Lesezeichen. Der Brief gilt nur, wenn AUSSCHLIESSLICH Lesezeichen im Korb sind. Mehr als diese Zahl, oder sobald Postkarten, Klappkarten, Poster oder Sticker dabei sind → Großbrief (Postkarten/Klappkarten sind größer als ein Brief erlaubt bzw. brauchen größeren Umschlag). Vorher einmal mit der Küchenwaage nachwiegen.'
     - name: brief
       label: Brief (nur Lesezeichen)
       widget: object
-      hint: Porto 2027 Kompaktbrief 1,25 € + Umschlag.
+      hint: 'Stand 05.12.2026: 1,50 € = Porto 2027 Kompaktbrief 1,25 € + Umschlag/Pappe ca. 0,10 € + kleiner Puffer, bewusst runder Preis. Wenn die Post das Porto ändert: neues Porto + ca. 0,25 € auf einen runden Betrag.'
       fields:
       - name: preis
         label: Preis (€)
@@ -837,7 +837,7 @@ singletons:
     - name: grossbrief
       label: Großbrief (alles andere)
       widget: object
-      hint: Porto 2027 Großbrief 2,35 € + Umschlag/Pappe.
+      hint: 'Stand 05.12.2026: 2,90 € = Porto 2027 Großbrief 2,35 € (bis 1 kg, 3 cm) + C5/C4-Umschlag und Pappe ca. 0,20–0,30 € + kleiner Puffer, bewusst runder Preis. Wenn die Post das Porto ändert: neues Porto + ca. 0,50 € auf einen runden Betrag.'
       fields:
       - name: preis
         label: Preis (€)
@@ -862,7 +862,7 @@ singletons:
     - name: tracking
       label: Aufpreis „mit Sendungsverfolgung“ (zum Ankreuzen)
       widget: object
-      hint: Einschreiben Einwurf, Zuschlag 2027 2,35 €. Wird zusätzlich berechnet, auch wenn der Versand sonst geschenkt ist.
+      hint: Einschreiben Einwurf, Zuschlag der Post 2,35 € (Stand 2027, unverändert). Wird nur berechnet, wenn die Kundin/der Kunde das Häkchen setzt, und zwar zusätzlich, auch wenn der Versand sonst geschenkt ist. Ändert die Post den Zuschlag, hier den neuen Betrag eintragen.
       fields:
       - name: preis
         label: Preis (€)
