@@ -944,9 +944,9 @@
 
     <!-- So läuft es ab: drei echte Schritte nacheinander, deshalb nummeriert -->
     <ol class="sk-schritte">
-      <li><span class="sk-nr" aria-hidden="true">1</span><span data-en="Choose format and motifs">Format und Motive wählen</span></li>
-      <li><span class="sk-nr" aria-hidden="true">2</span><span data-en="Order at the checkout">An der Kasse bestellen</span></li>
-      <li><span class="sk-nr" aria-hidden="true">3</span><span data-en="Pay — I ship within 3 days of payment">Bezahlen — ich verschicke innerhalb der nächsten 3 Tage nach Zahlungseingang</span></li>
+      <li><span class="sk-nr" aria-hidden="true">1</span><span data-txt="shop.schritt1">Format und Motive wählen</span></li>
+      <li><span class="sk-nr" aria-hidden="true">2</span><span data-txt="shop.schritt2">An der Kasse bestellen</span></li>
+      <li><span class="sk-nr" aria-hidden="true">3</span><span data-txt="shop.schritt3">Bezahlen — ich verschicke innerhalb der nächsten 3 Tage nach Zahlungseingang</span></li>
     </ol>
   </div>
 </section>
@@ -986,8 +986,8 @@
     <div class="shop-mehr" id="shop-mehr"></div>
     <!-- Nur vorrätige Motive stehen im Shop. Wer ein anderes möchte,
          kann es hier vormerken (springt zum Feld „Wunschmotiv“). -->
-    <p class="section-idea-note"><span data-en="Your favourite motif isn&#39;t here? I&#39;ll gladly note it for the next print run. All motifs are always available as downloads.">Dein Lieblingsmotiv ist nicht dabei? Ich merke es gern für den nächsten Druck vor. Als Download gibt es jedes Motiv jederzeit.</span>
-      <a href="#kontakt-anfrage" data-vormerken-leer data-en="Note a wish motif">Wunschmotiv vormerken</a></p>
+    <p class="section-idea-note"><span data-txt="shop.wunschmotivText">Dein Lieblingsmotiv ist nicht dabei? Ich merke es gern für den nächsten Druck vor. Als Download gibt es jedes Motiv jederzeit.</span>
+      <a href="#kontakt-anfrage" data-vormerken-leer data-txt="shop.wunschmotivLink">Wunschmotiv vormerken</a></p>
   </div>
 </section>
 
@@ -1000,8 +1000,8 @@
 <section class="sk-extras">
   <div class="wrap sk-extras-raster">
     <div class="sk-extra" id="grossformate">
-    <h3 data-en="Larger than A4">Größer als A4</h3>
-    <p class="cat-sub" data-en="For your wall: my motifs in A3, A2 and larger, on photo paper, fine art paper, canvas, aluminium or behind acrylic glass — printed in the Saal Digital photo lab.">Für die Wand: meine Motive in A3, A2 und größer, auf Fotopapier, Fine-Art-Papier, Leinwand, Alu-Dibond oder hinter Acrylglas — gedruckt im Fotolabor von Saal Digital.</p>
+    <h3 data-txt="shop.grossTitel">Größer als A4</h3>
+    <p class="cat-sub" data-txt="shop.grossText">Für die Wand: meine Motive in A3, A2 und größer, auf Fotopapier, Fine-Art-Papier, Leinwand, Alu-Dibond oder hinter Acrylglas — gedruckt im Fotolabor von Saal Digital.</p>
     <div id="saal-aktion"></div>
     <div class="info-folds">
       <details class="info-fold">
@@ -1014,10 +1014,10 @@
     </div>
   </div>
     <div class="sk-extra" id="merch">
-    <h3 data-en="Mugs &amp; co.">Tassen &amp; Co.</h3>
-    <p class="cat-sub" data-en="No fixed range — but on request almost anything that isn&#39;t clothing is possible: mug, cap, tote bag, coaster.">Kein festes Sortiment — aber auf Wunsch geht fast alles, was kein Kleidungsstück ist: Tasse, Cap, Beutel, Untersetzer.</p>
+    <h3 data-txt="shop.merchTitel">Tassen &amp; Co.</h3>
+    <p class="cat-sub" data-txt="shop.merchText">Kein festes Sortiment — aber auf Wunsch geht fast alles, was kein Kleidungsstück ist: Tasse, Cap, Beutel, Untersetzer.</p>
 
-    <p style="margin:1.2rem 0 0;"><a class="btn btn-outline" href="#kontakt-anfrage" data-en="Send me your wish">Wunsch schicken</a></p>
+    <p style="margin:1.2rem 0 0;"><a class="btn btn-outline" href="#kontakt-anfrage" data-txt="shop.merchKnopf">Wunsch schicken</a></p>
 
     <div class="info-folds">
       <details class="info-fold">
@@ -1142,8 +1142,8 @@
      ============================================================ -->
 <section id="kontakt-anfrage-section" class="frage-section">
   <div class="wrap">
-    <h2 id="kontakt-anfrage" data-en="Questions, market enquiry or image licence?">Fragen, Marktanfrage oder Bildlizenz?</h2>
-    <p data-en="Write me a short message — I usually reply within the next 3 days.">Schreib mir eine kurze Nachricht — ich antworte meist innerhalb der nächsten 3 Tage.</p>
+    <h2 id="kontakt-anfrage" data-txt="shop.fragenTitel">Fragen, Marktanfrage oder Bildlizenz?</h2>
+    <p data-txt="shop.fragenText">Schreib mir eine kurze Nachricht — ich antworte meist innerhalb der nächsten 3 Tage.</p>
     <button type="button" class="btn btn-outline" data-frage-oeffnen data-en="Ask a question">Frage stellen</button>
   </div>
 </section>
@@ -1165,7 +1165,7 @@
   <div class="sk-kasse-inhalt">
     <!-- FORMSPREE-SETUP: eigene Formspree-ID eintragen -->
     <form action="https://formspree.io/f/xvzejbje" method="POST" id="anfrage-form" novalidate>
-      <p class="form-lead" id="form-lead" data-en="Check your order, choose delivery and payment — done.">Prüf deine Bestellung, wähle Lieferung und Bezahlung — fertig.</p>
+      <p class="form-lead" id="form-lead" data-txt="shop.kasseEinleitung">Prüf deine Bestellung, wähle Lieferung und Bezahlung — fertig.</p>
 
       <div class="auswahl-liste-wrap">
         <h3 data-en="Your order">Deine Bestellung</h3>
@@ -1200,7 +1200,7 @@
           <label class="wahl-opt">
             <input type="radio" name="Lieferart" value="Abholung in Halstenbek (Ort und Zeit per Mail)" data-liefer="abholung">
             <span class="opt-name" data-en="Pick-up in Halstenbek">Abholung in Halstenbek</span>
-            <span class="opt-sub" data-en="No shipping — we&#39;ll arrange place and time by e-mail.">Kein Versand — Ort und Zeit machen wir per Mail aus.</span>
+            <span class="opt-sub" data-txt="shop.abholungText">Kein Versand — Ort und Zeit machen wir per Mail aus.</span>
           </label>
         </div>
         <!-- SENDUNGSVERFOLGUNG — nur bei Versand sichtbar. Standard ist
@@ -1221,12 +1221,12 @@
           <label class="wahl-opt">
             <input type="radio" name="Zahlweg" value="Überweisung" data-zahl="ueberweisung" checked>
             <span class="opt-name" data-en="Bank transfer">Überweisung</span>
-            <span class="opt-sub" data-en="Right after ordering you get my bank details and a QR code for your banking app.">Direkt nach dem Bestellen bekommst du die Kontodaten und einen QR-Code für deine Banking-App.</span>
+            <span class="opt-sub" data-txt="shop.ueberweisungText">Direkt nach dem Bestellen bekommst du die Kontodaten und einen QR-Code für deine Banking-App.</span>
           </label>
           <label class="wahl-opt" id="zahlweg-bar">
             <input type="radio" name="Zahlweg" value="Bar bei Übergabe" data-zahl="bar">
             <span class="opt-name" data-en="Cash on hand-over">Bar bei Übergabe</span>
-            <span class="opt-sub" data-en="Only for pick-up. Exact change is nice — but I&#39;ll bring change anyway.">Nur bei Abholung. Passend wäre schön, Wechselgeld habe ich aber dabei.</span>
+            <span class="opt-sub" data-txt="shop.barText">Nur bei Abholung. Passend wäre schön, Wechselgeld habe ich aber dabei.</span>
           </label>
         </div>
       </div>

@@ -28,6 +28,14 @@
       "de": "Galerie ansehen",
       "en": "View gallery"
     },
+    "galerieSprungTitel": {
+      "de": "Zu meiner Foto-Galerie",
+      "en": "To my photo gallery"
+    },
+    "galerieSprungText": {
+      "de": "Alle Fotos nach Lebensraum sortiert: Teich, Garten, Wald und mehr.",
+      "en": "All photos sorted by habitat: pond, garden, woodland and more."
+    },
     "mitnehmenTitel": {
       "de": "Mitnehmen",
       "en": "Take one home"
@@ -79,6 +87,42 @@
     "kontaktText": {
       "de": "Hast du eine Frage zu einem Foto, ein Motivwunsch oder ein weiteres Anliegen? Diese Nachricht landet direkt bei mir. Ich antworte meist innerhalb der nächsten 3 Tage.",
       "en": "Do you have a question about a photo, a motif you'd like to see, or anything else? This message goes straight to me. I usually reply within the next 3 days."
+    },
+    "galerieTitel": {
+      "de": "Galerie",
+      "en": "Gallery"
+    },
+    "galerieKarteLink": {
+      "de": "Alle Aufnahmeorte auf der Karte →",
+      "en": "All locations on the map →"
+    },
+    "mitnehmenKnopf": {
+      "de": "Motiv aussuchen",
+      "en": "Choose a motif"
+    },
+    "merchFrage": {
+      "de": "Ein Motiv auf Tasse, Beutel oder Untersetzer?",
+      "en": "A motif on a mug, tote bag or coaster?"
+    },
+    "merchText": {
+      "de": "Frag gerne einfach an. Fast alles, was kein Kleidungsstück ist, lässt sich umsetzen. Kleidung funktioniert nur nach vorheriger Absprache: Größen und Passform führen ansonsten zu so vielen Rücksendungen, dass ich das als Ein-Mann-Betrieb nicht stemmen kann.",
+      "en": "Just ask. Almost anything that isn't clothing can be done. Clothing only works by prior arrangement: sizes and fit otherwise lead to so many returns that I can't handle it as a one-man business."
+    },
+    "merchLink": {
+      "de": "Wunsch ins Anfrageformular schreiben →",
+      "en": "Write your wish into the request form →"
+    },
+    "andereShopsTitel": {
+      "de": "Auch erhältlich bei Displate, Spreadshirt & Artheroes",
+      "en": "Also available at Displate, Spreadshirt & Artheroes"
+    },
+    "andereShopsText": {
+      "de": "Ausgewählte Motive gibt es dort u.a. als Metallposter oder auf Leinwand. Auf Spreadshirt sind Illustrationen statt Fotografien zu finden.",
+      "en": "Selected motifs are available there as metal posters or on canvas, among other things. On Spreadshirt you will find illustrations rather than photographs."
+    },
+    "geschichtenKnopf": {
+      "de": "Geschichten lesen",
+      "en": "Read the stories"
     }
   },
   "shop": {
@@ -97,6 +141,70 @@
     "intro": {
       "de": "Alle Motive stammen von mir. Leg in den Warenkorb, was dir gefällt, und bezahl bequem per Überweisung — verschickt wird aus Halstenbek.",
       "en": "All motifs are my own. Put what you like in the basket and pay easily by bank transfer — shipped from Halstenbek."
+    },
+    "schritt1": {
+      "de": "Format und Motive wählen",
+      "en": "Choose format and motifs"
+    },
+    "schritt2": {
+      "de": "An der Kasse bestellen",
+      "en": "Order at the checkout"
+    },
+    "schritt3": {
+      "de": "Bezahlen — ich verschicke innerhalb der nächsten 3 Tage nach Zahlungseingang",
+      "en": "Pay — I ship within 3 days of payment"
+    },
+    "wunschmotivText": {
+      "de": "Dein Lieblingsmotiv ist nicht dabei? Ich merke es gern für den nächsten Druck vor. Als Download gibt es jedes Motiv jederzeit.",
+      "en": "Your favourite motif isn't here? I'll gladly note it for the next print run. All motifs are always available as downloads."
+    },
+    "wunschmotivLink": {
+      "de": "Wunschmotiv vormerken",
+      "en": "Note a wish motif"
+    },
+    "grossTitel": {
+      "de": "Größer als A4",
+      "en": "Larger than A4"
+    },
+    "grossText": {
+      "de": "Für die Wand: meine Motive in A3, A2 und größer, auf Fotopapier, Fine-Art-Papier, Leinwand, Alu-Dibond oder hinter Acrylglas — gedruckt im Fotolabor von Saal Digital.",
+      "en": "For your wall: my motifs in A3, A2 and larger, on photo paper, fine art paper, canvas, aluminium or behind acrylic glass — printed in the Saal Digital photo lab."
+    },
+    "merchTitel": {
+      "de": "Tassen & Co.",
+      "en": "Mugs & co."
+    },
+    "merchText": {
+      "de": "Kein festes Sortiment — aber auf Wunsch geht fast alles, was kein Kleidungsstück ist: Tasse, Cap, Beutel, Untersetzer.",
+      "en": "No fixed range — but on request almost anything that isn't clothing is possible: mug, cap, tote bag, coaster."
+    },
+    "merchKnopf": {
+      "de": "Wunsch schicken",
+      "en": "Send me your wish"
+    },
+    "fragenTitel": {
+      "de": "Fragen, Marktanfrage oder Bildlizenz?",
+      "en": "Questions, market enquiry or image licence?"
+    },
+    "fragenText": {
+      "de": "Schreib mir eine kurze Nachricht — ich antworte meist innerhalb der nächsten 3 Tage.",
+      "en": "Write me a short message — I usually reply within the next 3 days."
+    },
+    "kasseEinleitung": {
+      "de": "Prüf deine Bestellung, wähle Lieferung und Bezahlung — fertig.",
+      "en": "Check your order, choose delivery and payment — done."
+    },
+    "abholungText": {
+      "de": "Kein Versand — Ort und Zeit machen wir per Mail aus.",
+      "en": "No shipping — we'll arrange place and time by e-mail."
+    },
+    "ueberweisungText": {
+      "de": "Direkt nach dem Bestellen bekommst du die Kontodaten und einen QR-Code für deine Banking-App.",
+      "en": "Right after ordering you get my bank details and a QR code for your banking app."
+    },
+    "barText": {
+      "de": "Nur bei Abholung. Passend wäre schön, Wechselgeld habe ich aber dabei.",
+      "en": "Only for pick-up. Exact change is nice — but I'll bring change anyway."
     }
   },
   "laeden": {
@@ -357,8 +465,8 @@
       "en": "View motif in the shop →"
     },
     "fotograf": {
-      "de": "Fotografiert von **Bene** in und um Halstenbek: mit Abstand, ohne Anfüttern und ohne Anlocken. Gedruckt in kleiner Auflage, verpackt und verschickt von mir.",
-      "en": "Photographed by **Bene** in and around Halstenbek: with distance, without feeding or luring animals. Printed in small runs, packed and shipped by me."
+      "de": "Fotografiert von mir, **Bene**, in und um Halstenbek: mit Abstand, ohne Anfüttern und ohne Anlocken. Gedruckt in kleiner Auflage, verpackt und verschickt von mir.",
+      "en": "Photographed by me, **Bene**, in and around Halstenbek: with distance, without feeding or luring animals. Printed in small runs, packed and shipped by me."
     },
     "fotografLink": {
       "de": "Mehr über mich",
@@ -367,6 +475,18 @@
     "teilen": {
       "de": "Diese Geschichte teilen",
       "en": "Share this story"
+    },
+    "aufnahmeort": {
+      "de": "Aufnahmeort",
+      "en": "Location"
+    },
+    "karteKnopf": {
+      "de": "Auf der Karte ansehen →",
+      "en": "View on the map →"
+    },
+    "alleGeschichten": {
+      "de": "Alle Geschichten",
+      "en": "All stories"
     }
   }
 }
