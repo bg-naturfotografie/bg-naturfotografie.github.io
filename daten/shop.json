@@ -62,26 +62,26 @@
   "maxMenge": 50,
   "versand": {
     "kostenlosAb": 30,
-    "kleinMaxStueck": 5,
-    "klein": {
-      "preis": 1.8,
+    "briefMaxStueck": 10,
+    "brief": {
+      "preis": 1.3,
       "label": {
-        "de": "Warensendung / Großbrief",
+        "de": "Brief (nur Lesezeichen)",
+        "en": "Letter (bookmarks only)"
+      }
+    },
+    "grossbrief": {
+      "preis": 2.5,
+      "label": {
+        "de": "Großbrief",
         "en": "Large letter"
       }
     },
-    "mittel": {
-      "preis": 2.9,
+    "tracking": {
+      "preis": 2.35,
       "label": {
-        "de": "Maxibrief",
-        "en": "Maxi letter"
-      }
-    },
-    "gross": {
-      "preis": 4.5,
-      "label": {
-        "de": "Maxibrief / Päckchen (mit A4-Poster)",
-        "en": "Maxi letter / small parcel (with A4 poster)"
+        "de": "Sendungsverfolgung (Einschreiben Einwurf)",
+        "en": "Tracking (registered letter)"
       }
     }
   },

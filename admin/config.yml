@@ -803,14 +803,16 @@ singletons:
       min: 0
       required: false
       hint: Leer = nie versandkostenfrei.
-    - name: kleinMaxStueck
-      label: Bis zu so vielen Teilen gilt die kleine Stufe
+    - name: briefMaxStueck
+      label: Brief gilt bis zu so vielen Lesezeichen
       widget: number
       value_type: int
       min: 1
-    - name: klein
-      label: Kleine Stufe (nur Kleinteile)
+      hint: Nur wenn ausschließlich Lesezeichen bestellt werden. Mehr Stück oder andere Produkte = Großbrief. Kompaktbrief bis 50 g ≈ 10 Lesezeichen mit Umschlag und Pappe.
+    - name: brief
+      label: Brief (nur Lesezeichen)
       widget: object
+      hint: Porto 2027 Kompaktbrief 1,25 € + Umschlag.
       fields:
       - name: preis
         label: Preis (€)
@@ -832,9 +834,10 @@ singletons:
           required: false
           hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
             „⚠ Übersetzung fehlt“.
-    - name: mittel
-      label: Mittlere Stufe (mehr Teile)
+    - name: grossbrief
+      label: Großbrief (alles andere)
       widget: object
+      hint: Porto 2027 Großbrief 2,35 € + Umschlag/Pappe.
       fields:
       - name: preis
         label: Preis (€)
@@ -856,9 +859,10 @@ singletons:
           required: false
           hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
             „⚠ Übersetzung fehlt“.
-    - name: gross
-      label: Große Stufe (sobald ein Poster dabei ist)
+    - name: tracking
+      label: Aufpreis „mit Sendungsverfolgung“ (zum Ankreuzen)
       widget: object
+      hint: Einschreiben Einwurf, Zuschlag 2027 2,35 €. Wird zusätzlich berechnet, auch wenn der Versand sonst geschenkt ist.
       fields:
       - name: preis
         label: Preis (€)

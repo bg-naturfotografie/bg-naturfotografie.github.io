@@ -18,6 +18,7 @@
        zahl    = vorab | bar
        ware    = Warenwert in Euro, z. B. 24.50
        versand = Versandkosten in Euro
+       tracking = 1, wenn „mit Sendungsverfolgung“ angekreuzt (in versand schon enthalten)
        pos     = Positionen, Zeilen mit | getrennt,
                  je Zeile: Menge~Motiv~Ausführung~Zeilensumme
        viele   = Ersatz für pos, wenn die Liste zu lang war
@@ -468,7 +469,7 @@
       } else if (liefer === 'digital') {
         summenEl.appendChild(summenZeile(T('Versand', 'Shipping'), T('entfällt (Download)', 'none (download)')));
       } else if (!isNaN(versand)) {
-        summenEl.appendChild(summenZeile(T('Versand', 'Shipping'), versand === 0 ? T('kostenlos', 'free') : euro(versand)));
+        summenEl.appendChild(summenZeile(p.get('tracking') === '1' ? T('Versand mit Sendungsverfolgung', 'Shipping with tracking') : T('Versand', 'Shipping'), versand === 0 ? T('kostenlos', 'free') : euro(versand)));
       }
 
       var gesamt = ware + (isNaN(versand) ? 0 : versand);

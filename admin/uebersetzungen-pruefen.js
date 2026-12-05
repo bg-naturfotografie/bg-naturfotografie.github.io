@@ -50,7 +50,7 @@
     wieIchFotografiere: 'Wie ich fotografiere', karteHinweis: 'Hinweis zur Karte', schwerpunkte: 'Schwerpunkte & Orte',
     termineTitel: 'Termine: Überschrift', kontaktTitel: 'Kontakt: Überschrift', kontaktText: 'Kontakt: Text',
     intro: 'Einleitung', startseite: 'Startseite', shop: 'Shop', geschichten: 'Geschichten-Übersicht',
-    klein: 'Kleine Versandstufe', mittel: 'Mittlere Versandstufe', gross: 'Große Versandstufe', versand: 'Versand',
+    brief: 'Versand Brief', grossbrief: 'Versand Großbrief', tracking: 'Sendungsverfolgung', versand: 'Versand',
     termine: 'Termin', motive: 'Motiv', serien: 'Serie', zusatzbilder: 'Zusatzbild', sticker: 'Sticker'
   };
 

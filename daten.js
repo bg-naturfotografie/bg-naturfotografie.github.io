@@ -304,12 +304,12 @@
     var v = json.versand || {};
     global.VERSAND = {
       kostenlosAb: (v.kostenlosAb === '' || v.kostenlosAb === null || v.kostenlosAb === undefined) ? null : Number(v.kostenlosAb),
-      kleinMaxStueck: Number(v.kleinMaxStueck) || 5,
+      briefMaxStueck: Number(v.briefMaxStueck) || 10,
       stufen: {
-        klein:  { preis: Number((v.klein || {}).preis) || 0,  label: tx((v.klein || {}).label) },
-        mittel: { preis: Number((v.mittel || {}).preis) || 0, label: tx((v.mittel || {}).label) },
-        gross:  { preis: Number((v.gross || {}).preis) || 0,  label: tx((v.gross || {}).label) }
-      }
+        brief:      { preis: Number((v.brief || {}).preis) || 0,      label: tx((v.brief || {}).label) },
+        grossbrief: { preis: Number((v.grossbrief || {}).preis) || 0, label: tx((v.grossbrief || {}).label) }
+      },
+      tracking: { preis: Number((v.tracking || {}).preis) || 0, label: tx((v.tracking || {}).label) }
     };
     global.ABHOLUNG_HINWEIS = tx(json.abholungHinweis);
     // Produktfotos aus dem Admin-Bereich (Shop → Produktfotos), z. B.

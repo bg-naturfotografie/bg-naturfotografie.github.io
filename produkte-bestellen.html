@@ -784,6 +784,15 @@
   /* Sichtbarer Fokusrahmen für Tastaturbedienung */
   .wahl-opt:has(input:focus-visible){ outline:2px solid var(--accent-soft); outline-offset:2px; }
 
+  /* Häkchen „mit Sendungsverfolgung“ unter der Lieferart */
+  .tracking-opt{
+    display:flex; align-items:flex-start; gap:.55rem; margin:.7rem 0 0;
+    font-size:.85rem; color:var(--text-light); cursor:pointer; line-height:1.4;
+  }
+  .tracking-opt[hidden]{ display:none; }
+  .tracking-opt input{ margin:.2rem 0 0; accent-color:var(--accent); width:1rem; height:1rem; flex:none; }
+  .tracking-opt small{ display:block; font-size:.76rem; color:var(--text-muted); }
+
   /* Blöcke, die je nach Auswahl ein- und ausgeblendet werden. */
   [data-wenn]{ display:none; }
   [data-wenn].sichtbar{ display:block; }
@@ -1105,7 +1114,7 @@
               </ul>
             </div>
           </div>
-          <p class="fold-note" id="preis-fussnote">Alle Preise sind Endpreise, zzgl. Versand aus Halstenbek (steht im Warenkorb vor dem Absenden, ab 30 € Warenwert versandkostenfrei). Bei Abholung und Downloads kein Versand. Bezahlt wird per Überweisung, bei Abholung auch bar.</p>
+          <p class="fold-note" id="preis-fussnote">Alle Preise sind Endpreise, zzgl. Versand aus Halstenbek: nur Lesezeichen als Brief 1,30 €, alles andere als Großbrief 2,50 €, ab 30 € Warenwert versandkostenfrei. Verschickt wird ohne Sendungsverfolgung; mit Sendungsverfolgung auf Wunsch + 2,35 €. Bei Abholung und Downloads kein Versand. Bezahlt wird per Überweisung, bei Abholung auch bar.</p>
         </div>
       </details>
 
@@ -1194,6 +1203,15 @@
             <span class="opt-sub" data-en="No shipping — we&#39;ll arrange place and time by e-mail.">Kein Versand — Ort und Zeit machen wir per Mail aus.</span>
           </label>
         </div>
+        <!-- SENDUNGSVERFOLGUNG — nur bei Versand sichtbar. Standard ist
+             Brief/Großbrief ohne Verfolgung; wer will, kreuzt an und
+             sieht den Aufpreis sofort in der Summe. Preis kommt aus
+             Admin → Shop: Preise & Versand → Sendungsverfolgung. -->
+        <label class="tracking-opt" id="tracking-opt" hidden>
+          <input type="checkbox" id="af-tracking" name="Sendungsverfolgung" value="ja, als Einschreiben Einwurf">
+          <span><span id="tracking-text">Mit Sendungsverfolgung</span>
+            <small data-en="Normally it goes as a letter without tracking.">Normalerweise geht es als Brief ohne Sendungsverfolgung.</small></span>
+        </label>
       </div>
 
       <!-- ZAHLUNGSWEG — Barzahlung erscheint nur bei Abholung. -->
@@ -1645,22 +1663,56 @@ BG.bereit(function () {
   }
 
   /* Welche Versandstufe passt zum aktuellen Warenkorb?
+     - nur Lesezeichen (bis briefMaxStueck Stück) -> 'brief'
+     - alles andere (Postkarten, Klappkarten, Poster, Sticker,
+       Mischungen, viele Lesezeichen)               -> 'grossbrief'
      Rückgabe: null (nichts zu verschicken) oder Schlüssel aus VERSAND.stufen */
   function versandStufe() {
-    if (!physischeStueck()) { return null; }
-    /* Poster brauchen eine steife Verpackung -> immer die große Stufe */
-    if (gesamtMenge('poster') > 0) { return 'gross'; }
-    return (physischeStueck() > VERSAND.kleinMaxStueck) ? 'mittel' : 'klein';
+    var stueck = physischeStueck();
+    if (!stueck) { return null; }
+    var nurLesezeichen = auswahl.every(function (pos) {
+      return pos.typ === 'download' || pos.typ === 'lesezeichen';
+    });
+    return (nurLesezeichen && stueck <= VERSAND.briefMaxStueck) ? 'brief' : 'grossbrief';
   }
 
-  /* Tatsächlich zu zahlender Versand — berücksichtigt die
-     Versandkostenfrei-Grenze und die gewählte Lieferart. */
-  function versandKosten(warenwert, lieferart) {
+  /* Hat die Kundin / der Kunde „mit Sendungsverfolgung“ angekreuzt?
+     Zählt nur bei Versand mit körperlicher Ware. */
+  function trackingGewaehlt(lieferart) {
+    var el = document.getElementById('af-tracking');
+    return !!(el && el.checked && lieferart === 'versand' && physischeStueck() > 0 && VERSAND.tracking.preis > 0);
+  }
+
+  /* Porto ohne Aufpreis — berücksichtigt die Versandkostenfrei-
+     Grenze und die gewählte Lieferart. */
+  function versandGrund(warenwert, lieferart) {
     if (lieferart === 'abholung') { return 0; }
     var stufe = versandStufe();
     if (!stufe) { return 0; }
     if (VERSAND.kostenlosAb !== null && warenwert >= VERSAND.kostenlosAb) { return 0; }
     return VERSAND.stufen[stufe].preis;
+  }
+
+  /* Aufpreis Sendungsverfolgung (gilt auch bei geschenktem Versand) */
+  function trackingKosten(lieferart) {
+    return trackingGewaehlt(lieferart) ? VERSAND.tracking.preis : 0;
+  }
+
+  /* Tatsächlich zu zahlender Versand = Porto + ggf. Sendungsverfolgung */
+  function versandKosten(warenwert, lieferart) {
+    return versandGrund(warenwert, lieferart) + trackingKosten(lieferart);
+  }
+
+  /* Lieferart als Text für Mail und Betreff */
+  function lieferText(z, liefEl) {
+    if (!z.hatPhysisches) { return 'Download'; }
+    var t = liefEl ? liefEl.value : 'Versand';
+    if (z.lieferart === 'versand') {
+      var stufe = versandStufe();
+      if (stufe) { t += BG.t(' als ', ' as ') + VERSAND.stufen[stufe].label; }
+      t += trackingGewaehlt(z.lieferart) ? BG.t(' + Sendungsverfolgung', ' + tracking') : BG.t(' ohne Sendungsverfolgung', ' without tracking');
+    }
+    return t;
   }
 
   /* ============================================================
@@ -1846,7 +1898,9 @@ BG.bereit(function () {
        Sie hängt an der gewählten Lieferart, deshalb wird sie hier
        mitgerechnet und nicht erst beim Absenden. */
     var zustand = bestellZustand();
-    var versand = versandKosten(gesamt, zustand.lieferart);
+    var versandOhne = versandGrund(gesamt, zustand.lieferart);
+    var tracking = trackingKosten(zustand.lieferart);
+    var versand = versandOhne + tracking;
     var gesamtMitVersand = gesamt + versand;
     var versandZeile = '';
     var versandHinweis = '';
@@ -1855,15 +1909,18 @@ BG.bereit(function () {
       versandZeile = '<span class="summe-zeile versand-frei"><span>' + BG.t('Abholung in Halstenbek', 'Pick-up in Halstenbek') + '</span><span>' + euro(0) + '</span></span>';
     } else if (zustand.hatPhysisches) {
       var stufe = versandStufe();
-      if (versand === 0) {
+      if (versandOhne === 0) {
         versandZeile = '<span class="summe-zeile versand-frei"><span>' + BG.t('Versand', 'Shipping') + '</span><span>' + BG.t('geschenkt', 'free') + '</span></span>';
         versandHinweis = '<p class="versand-hinweis">' + BG.t('Versandkostenfrei ab ' + euro(VERSAND.kostenlosAb) + ' Warenwert — erreicht.', 'Free shipping from ' + euro(VERSAND.kostenlosAb) + ' order value — reached.') + '</p>';
       } else {
-        versandZeile = '<span class="summe-zeile"><span>' + BG.t('Versand · ', 'Shipping · ') + escapeHtml(VERSAND.stufen[stufe].label) + '</span><span>' + euro(versand) + '</span></span>';
+        versandZeile = '<span class="summe-zeile"><span>' + BG.t('Versand · ', 'Shipping · ') + escapeHtml(VERSAND.stufen[stufe].label) + '</span><span>' + euro(versandOhne) + '</span></span>';
         var fehlt = VERSAND.kostenlosAb - gesamt;
         if (VERSAND.kostenlosAb !== null && fehlt > 0) {
           versandHinweis = '<p class="versand-hinweis">' + BG.t('Noch <b>' + euro(fehlt) + '</b> bis zum versandkostenfreien Einkauf.', 'Just <b>' + euro(fehlt) + '</b> more for free shipping.') + '</p>';
         }
+      }
+      if (tracking > 0) {
+        versandZeile += '<span class="summe-zeile"><span>' + BG.t('+ Sendungsverfolgung', '+ Tracking') + '</span><span>' + euro(tracking) + '</span></span>';
       }
     }
 
@@ -1903,9 +1960,12 @@ BG.bereit(function () {
     if (zustand.lieferart === 'abholung') {
       text += '\nVersand: entfällt (Abholung in Halstenbek)';
     } else if (zustand.hatPhysisches) {
-      text += '\nVersand: ' + euro(versand) +
-        (versand === 0 ? ' (versandkostenfrei ab ' + euro(VERSAND.kostenlosAb) + ')'
-                       : ' (' + VERSAND.stufen[versandStufe()].label + ')');
+      text += '\nVersand: ' + euro(versandOhne) +
+        (versandOhne === 0 ? ' (versandkostenfrei ab ' + euro(VERSAND.kostenlosAb) + ', ' + VERSAND.stufen[versandStufe()].label + ')'
+                           : ' (' + VERSAND.stufen[versandStufe()].label + ', ohne Sendungsverfolgung)');
+      if (tracking > 0) {
+        text += '\n' + VERSAND.tracking.label + ': ' + euro(tracking);
+      }
     } else {
       text += '\nVersand: entfällt (nur digitale Downloads)';
     }
@@ -2868,9 +2928,17 @@ BG.bereit(function () {
     if (versandSub && z.hatPhysisches) {
       var stufe = versandStufe();
       versandSub.textContent = stufe
-        ? BG.t('Verpackt und verschickt aus Halstenbek · ', 'Packed and shipped from Halstenbek · ') + euro(VERSAND.stufen[stufe].preis) +
+        ? BG.t('Aus Halstenbek als ', 'From Halstenbek as ') + VERSAND.stufen[stufe].label + ' · ' + euro(VERSAND.stufen[stufe].preis) +
           (VERSAND.kostenlosAb !== null ? BG.t(', ab ' + euro(VERSAND.kostenlosAb) + ' geschenkt', ', free from ' + euro(VERSAND.kostenlosAb)) : '')
         : BG.t('Verpackt und verschickt aus Halstenbek.', 'Packed and shipped from Halstenbek.');
+    }
+
+    /* Häkchen „mit Sendungsverfolgung“ nur bei Versand zeigen */
+    var trackingOpt = document.getElementById('tracking-opt');
+    if (trackingOpt) {
+      trackingOpt.hidden = !(z.lieferart === 'versand' && z.hatPhysisches && hatAuswahl && VERSAND.tracking.preis > 0);
+      document.getElementById('tracking-text').textContent =
+        BG.t('Mit Sendungsverfolgung (Einschreiben Einwurf) · + ', 'With tracking (registered letter) · + ') + euro(VERSAND.tracking.preis);
     }
   }
 
@@ -2884,6 +2952,13 @@ BG.bereit(function () {
         });
       });
     });
+    var trackingEl = document.getElementById('af-tracking');
+    if (trackingEl) {
+      trackingEl.addEventListener('change', function () {
+        formularAnpassen();
+        renderAuswahlListe();
+      });
+    }
   }
 
   /* ============================================================
@@ -3160,11 +3235,11 @@ BG.bereit(function () {
 
       /* Betreff: im Postfach sofort sichtbar, was zu tun ist */
       document.getElementById('anfrage-subject').value = '[BESTELLUNG ' + nr + '] ' + euro(gesamt) + ' · ' +
-        (zahlEl ? zahlEl.value : '') + ' · ' + (z.hatPhysisches && liefEl ? liefEl.value : 'Download') + ' — BG Naturfotografie';
+        (zahlEl ? zahlEl.value : '') + ' · ' + lieferText(z, liefEl) + ' — BG Naturfotografie';
 
       /* Kopf der Mail mit allen Eckdaten, danach die Positionen */
       var kopf = 'VERBINDLICHE BESTELLUNG ' + nr + '\n' +
-        'Lieferung: ' + (z.hatPhysisches ? (liefEl ? liefEl.value : 'Versand') : 'entfällt (nur Downloads)') + '\n' +
+        'Lieferung: ' + (z.hatPhysisches ? lieferText(z, liefEl) : 'entfällt (nur Downloads)') + '\n' +
         'Zahlweg: ' + (zahlEl ? zahlEl.value : '') + '\n' +
         'Gesamt: ' + gesamt.toFixed(2).replace('.', ',') + ' €\n\n' +
         'Ausgewählte Produkte:\n' + document.getElementById('auswahl-hidden-field').value + '\n\n';
@@ -3184,7 +3259,7 @@ BG.bereit(function () {
         nr: nr,
         name: document.getElementById('af-name').value.trim(),
         email: document.getElementById('af-email').value.trim(),
-        lieferart: z.hatPhysisches ? (liefEl ? liefEl.value : 'Versand') : 'Download',
+        lieferart: lieferText(z, liefEl),
         zahlweg: z.zahlweg || 'ueberweisung',
         versand: versandKosten(warenwertMail, z.lieferart),
         sprache: BG.sprache === 'en' ? 'en' : 'de',
@@ -3221,6 +3296,7 @@ BG.bereit(function () {
       'versand=' + versand.toFixed(2),
       'gesamt=' + gesamt.toFixed(2)
     ];
+    if (trackingGewaehlt(z.lieferart)) { param.push('tracking=1'); }
     var posText = auswahl.map(function (pos) {
       return [pos.menge, pos.motiv, pos.bezeichnung, zeilenSumme(pos).toFixed(2)].join('~');
     }).join('|');
@@ -3409,9 +3485,10 @@ BG.bereit(function () {
     var fuss = document.getElementById('preis-fussnote');
     if (fuss) {
       var frei = (VERSAND.kostenlosAb !== null);
+      var vb = VERSAND.stufen.brief, vg = VERSAND.stufen.grossbrief, vt = VERSAND.tracking;
       fuss.textContent = BG.t(
-        'Alle Preise sind Endpreise, zzgl. Versand aus Halstenbek (steht im Warenkorb vor dem Absenden' + (frei ? ', ab ' + euro(VERSAND.kostenlosAb) + ' Warenwert versandkostenfrei' : '') + '). Bei Abholung und Downloads kein Versand. Bezahlt wird per Überweisung, bei Abholung auch bar.',
-        'All prices are final prices, plus shipping from Halstenbek (shown in the basket before sending' + (frei ? ', free shipping from ' + euro(VERSAND.kostenlosAb) + ' order value' : '') + '). No shipping for pick-up and downloads. Payment by bank transfer, cash too when picking up.');
+        'Alle Preise sind Endpreise, zzgl. Versand aus Halstenbek: nur Lesezeichen als Brief ' + euro(vb.preis) + ', alles andere als Großbrief ' + euro(vg.preis) + (frei ? ', ab ' + euro(VERSAND.kostenlosAb) + ' Warenwert versandkostenfrei' : '') + '. Verschickt wird ohne Sendungsverfolgung' + (vt.preis > 0 ? '; mit Sendungsverfolgung auf Wunsch + ' + euro(vt.preis) : '') + '. Bei Abholung und Downloads kein Versand. Bezahlt wird per Überweisung, bei Abholung auch bar.',
+        'All prices are final prices, plus shipping from Halstenbek: bookmarks only as a letter ' + euro(vb.preis) + ', everything else as a large letter ' + euro(vg.preis) + (frei ? ', free shipping from ' + euro(VERSAND.kostenlosAb) + ' order value' : '') + '. Sent without tracking' + (vt.preis > 0 ? '; tracking on request + ' + euro(vt.preis) : '') + '. No shipping for pick-up and downloads. Payment by bank transfer, cash too when picking up.');
       fuss.removeAttribute('data-en');
     }
     document.querySelectorAll('[data-druckpartner]').forEach(function (el) {
