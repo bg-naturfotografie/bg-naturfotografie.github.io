@@ -1703,6 +1703,27 @@ BG.bereit(function () {
     return versandGrund(warenwert, lieferart) + trackingKosten(lieferart);
   }
 
+  /* Kurze, ehrliche Begründung der Versandart für Kundinnen und
+     Kunden — erscheint unter der Versandzeile und in der Kachel und
+     ändert sich sofort mit dem Warenkorb. */
+  function versandWarum() {
+    var stufe = versandStufe();
+    if (!stufe) { return ''; }
+    var max = VERSAND.briefMaxStueck;
+    var brief = VERSAND.stufen.brief.preis;
+    if (stufe === 'brief') {
+      return BG.t('Lesezeichen (bis ' + max + ' Stück) passen flach in einen normalen Brief.',
+        'Bookmarks only (up to ' + max + ') fit flat in a normal letter.');
+    }
+    var nurLesezeichen = auswahl.every(function (pos) { return pos.typ === 'download' || pos.typ === 'lesezeichen'; });
+    if (nurLesezeichen) {
+      return BG.t('Mehr als ' + max + ' Lesezeichen sind zu dick für einen Brief, deshalb Großbrief.',
+        'More than ' + max + ' bookmarks are too thick for a letter, so it goes as a large letter.');
+    }
+    return BG.t('Postkarten, Klappkarten und Poster brauchen einen größeren Umschlag. Nur Lesezeichen gingen als Brief für ' + euro(brief) + '.',
+      'Postcards, greeting cards and posters need a larger envelope. Bookmarks alone would go as a letter for ' + euro(brief) + '.');
+  }
+
   /* Lieferart als Text für Mail und Betreff */
   function lieferText(z, liefEl) {
     if (!z.hatPhysisches) { return 'Download'; }
@@ -1922,6 +1943,12 @@ BG.bereit(function () {
       if (tracking > 0) {
         versandZeile += '<span class="summe-zeile"><span>' + BG.t('+ Sendungsverfolgung', '+ Tracking') + '</span><span>' + euro(tracking) + '</span></span>';
       }
+      versandHinweis = '<p class="versand-hinweis">' + (versandOhne > 0 ? escapeHtml(versandWarum()) + ' ' : '') +
+        (tracking > 0
+          ? BG.t('Mit Sendungsverfolgung (Einschreiben Einwurf).', 'With tracking (registered letter).')
+          : BG.t('Ohne Sendungsverfolgung' + (VERSAND.tracking.preis > 0 ? ', die gibt es an der Kasse für + ' + euro(VERSAND.tracking.preis) : '') + '.',
+                 'Without tracking' + (VERSAND.tracking.preis > 0 ? ', available at checkout for + ' + euro(VERSAND.tracking.preis) : '') + '.')) +
+        '</p>' + versandHinweis;
     }
 
     var schlussHinweis = (zustand.art === 'verbindlich')
