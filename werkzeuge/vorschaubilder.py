@@ -33,6 +33,9 @@ WURZEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 QUELLE = os.path.join(WURZEL, 'bilder')
 ZIEL = os.path.join(QUELLE, 'klein')
 MERKER = os.path.join(ZIEL, '.quellen.json')
+# Hoch- oder Querformat je Foto. Die Startseite nimmt für die
+# wechselnden Serien-Kacheln bevorzugt Hochkant-Fotos.
+FORMATE = os.path.join(ZIEL, 'formate.json')
 ENDUNGEN = ('.jpg', '.jpeg', '.png', '.webp')
 MAX_BREITE, MAX_HOEHE = 800, 1000   # passt für Quer-, Hoch- und Lesezeichenformat
 
@@ -100,6 +103,18 @@ def main():
     with open(MERKER, 'w', encoding='utf-8') as f:
         json.dump(merker, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write('\n')
+    formate = {}
+    for relativ in sorted(gefunden):
+        try:
+            with Image.open(os.path.join(QUELLE, relativ)) as bild:
+                b, h = ImageOps.exif_transpose(bild).size
+        except Exception:
+            continue
+        formate[relativ] = 'hoch' if h > b * 1.05 else ('quer' if b > h * 1.05 else 'quadrat')
+    with open(FORMATE, 'w', encoding='utf-8') as f:
+        json.dump(formate, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write('\n')
+
     print('%d Vorschaubild(er) erzeugt, %d insgesamt.' % (neu, len(merker)))
     return 0
 

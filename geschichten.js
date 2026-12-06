@@ -66,7 +66,7 @@ BG.bereit(function () {
         var b = e.motiv;
         var titel = stripHtml(b.beschriftung) || b.id;
         var text = teaser(e.text, 130);
-        html += '<a class="geschichten-card" href="geschichte.html?id=' + escapeAttr(b.id) + '">' +
+        html += '<a class="geschichten-card" data-klick="Geschichte öffnen" href="geschichte.html?id=' + escapeAttr(b.id) + '">' +
           '<img src="' + escapeAttr(BG.klein(b.bild)) + '"' + BG.bildFallback(b.bild) + ' alt="' + escapeAttr(b.alt) + '" loading="lazy">' +
           '<div class="geschichten-card-body">' +
           '<h3>' + b.beschriftung + '</h3>' +

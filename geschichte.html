@@ -46,6 +46,7 @@
 <!-- Sprache (Deutsch/Englisch), ohne defer — siehe sprache.js -->
 <script src="sprache.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f4f909bb-06ff-41f6-933c-db0c0deac7b4"></script>
+<script defer src="klick-tracking.js"></script>
 <script>
   /* Rechtsklick auf Bilder unterbinden (kein echter Kopierschutz,
      aber eine kleine Hürde). */
@@ -89,7 +90,7 @@
 
   <header class="seitenkopf" style="padding-bottom:.5rem;">
     <div class="wrap">
-      <a id="zurueck-link" class="zurueck-link" href="fotogalerie.html" data-en="&larr; Back to the gallery">&larr; Zur&uuml;ck zur Galerie</a>
+      <a id="zurueck-link" data-klick="Zurück-Link" class="zurueck-link" href="fotogalerie.html" data-en="&larr; Back to the gallery">&larr; Zur&uuml;ck zur Galerie</a>
       <span class="eyebrow" id="geschichte-kategorie" style="margin-top:1.6rem;"></span>
       <h1 id="geschichte-titel"></h1>
     </div>
@@ -118,7 +119,7 @@
         <div id="geschichte-ort-box" class="geschichte-ort" style="display:none;">
           <span class="eyebrow" style="margin-bottom:.3em;" data-txt="geschichte.aufnahmeort">Aufnahmeort</span>
           <p id="geschichte-ort-text" style="color:var(--text-muted); margin:0 0 .9em;"></p>
-          <a id="geschichte-karte-link" href="karte.html" class="btn btn-outline" style="font-size:.85rem; padding:.6em 1.2em;" data-txt="geschichte.karteKnopf">Auf der Karte ansehen &rarr;</a>
+          <a id="geschichte-karte-link" data-klick="Karte-Knopf" href="karte.html" class="btn btn-outline" style="font-size:.85rem; padding:.6em 1.2em;" data-txt="geschichte.karteKnopf">Auf der Karte ansehen &rarr;</a>
         </div>
 
         <!-- ============================================================
@@ -132,21 +133,21 @@
              ============================================================ -->
         <div class="geschichte-kaufbox">
           <p id="geschichte-kauftext"><b>Dieses Motiv gibt es zum Mitnehmen.</b> Schau im Shop, in welchen Formaten es gerade vorrätig ist.</p>
-          <a id="geschichte-shop-link" class="btn btn-fill" href="produkte-bestellen.html#motive" style="font-size:.88rem; padding:.65em 1.3em;" data-txt="geschichte.kaufKnopf">Motiv im Shop ansehen &rarr;</a>
+          <a id="geschichte-shop-link" data-klick="Shop-Knopf (Kaufbox)" class="btn btn-fill" href="produkte-bestellen.html#motive" style="font-size:.88rem; padding:.65em 1.3em;" data-txt="geschichte.kaufKnopf">Motiv im Shop ansehen &rarr;</a>
         </div>
 
         <!-- WER STECKT DAHINTER — für alle, die per QR-Code kommen
              und noch nie auf der Startseite waren. -->
-        <a class="geschichte-fotograf" href="index.html#ueber-mich">
+        <a class="geschichte-fotograf" data-klick="Über mich (Fotograf-Kasten)" href="index.html#ueber-mich">
           <img src="bilder/profile.jpg" alt="" width="52" height="52">
           <span><span data-txt="geschichte.fotograf">Fotografiert von mir, <b>Bene</b>, in und um Halstenbek: mit Abstand, ohne Anfüttern und ohne Anlocken. Gedruckt in kleiner Auflage, verpackt und verschickt von mir.</span> <u data-txt="geschichte.fotografLink">Mehr über mich</u></span>
         </a>
 
         <div class="geschichte-teilen-box">
-          <button id="teilen-btn" class="btn btn-outline" style="font-size:.85rem; padding:.6em 1.2em; cursor:pointer;">
+          <button id="teilen-btn" data-klick="Teilen" class="btn btn-outline" style="font-size:.85rem; padding:.6em 1.2em; cursor:pointer;">
             <span id="teilen-btn-text" data-txt="geschichte.teilen">Diese Geschichte teilen</span>
           </button>
-          <a class="btn btn-outline" href="geschichten.html" style="font-size:.85rem; padding:.6em 1.2em;" data-txt="geschichte.alleGeschichten">Alle Geschichten</a>
+          <a class="btn btn-outline" data-klick="Alle Geschichten" href="geschichten.html" style="font-size:.85rem; padding:.6em 1.2em;" data-txt="geschichte.alleGeschichten">Alle Geschichten</a>
         </div>
       </div>
 

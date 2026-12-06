@@ -59,6 +59,7 @@
 <link rel="preload" as="image" href="bilder/waldleben-01.jpg">
 
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f4f909bb-06ff-41f6-933c-db0c0deac7b4"></script>
+<script defer src="klick-tracking.js"></script>
 <script>
   /* Rechtsklick auf Bilder unterbinden (kein echter Kopierschutz,
      aber eine kleine Hürde). */
@@ -534,8 +535,24 @@
    Tempo: Admin → Startseite-Bilder → "Sekunden pro Bild".
    Wer "weniger Bewegung" eingestellt hat, sieht feste Bilder. */
 BG.bereit(function () {
+  // Hoch-/Querformat je Foto (erzeugt der Vorschaubild-Roboter automatisch)
+  fetch('bilder/klein/formate.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .catch(function () { return {}; })
+    .then(serienReihe);
+});
+function serienReihe(formate) {
   var ziel = document.getElementById('serien-reihe');
   if (!ziel || typeof SERIEN === 'undefined' || !SERIEN.length) return;
+  function format(b) {
+    return formate[String(b.bild || '').replace(/^\/?bilder\//, '')] || '';
+  }
+  // Am Handy ist die letzte Kachel bei ungerader Anzahl breit (16:9):
+  // dort lieber Querformat, sonst überall bevorzugt Hochkant.
+  var anzahl = SERIEN.filter(function (s) {
+    return GALERIE_BILDER.some(function (x) { return x.kategorie === s.id; });
+  }).length;
+  var handy = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
   var esc = BG.escapeHtml;
 
   function gemischt(liste) {
@@ -554,10 +571,17 @@ BG.bereit(function () {
   ziel.innerHTML = SERIEN.map(function (s) {
     var alle = GALERIE_BILDER.filter(function (x) { return x.kategorie === s.id; });
     if (!alle.length) return '';
-    var pool = gemischt(alle.filter(imShop));
+    var breit = handy && anzahl % 2 === 1 && reihen.length === anzahl - 1;
+    var wunsch = breit ? 'quer' : 'hoch';
+    var shop = gemischt(alle.filter(imShop));
+    // Bevorzugtes Format zuerst; die anderen nur, wenn es davon
+    // weniger als 2 gibt (sonst gäbe es keinen Wechsel)
+    var passend = shop.filter(function (x) { return format(x) === wunsch; });
+    var pool = passend.length >= 2 ? passend
+      : passend.concat(shop.filter(function (x) { return format(x) !== wunsch; }));
     if (!pool.length) pool = alle.slice(0, 1);
     // Startbild: das im Admin gewählte erste Serienbild, wenn es im Shop ist
-    var erstes = pool.filter(function (x) { return x.id === (s.startseite || [])[0]; })[0];
+    var erstes = pool.filter(function (x) { return x.id === (s.startseite || [])[0] && format(x) === wunsch; })[0];
     if (erstes) { pool.splice(pool.indexOf(erstes), 1); pool.unshift(erstes); }
     reihen.push({ pool: pool, pos: 0 });
     var b = pool[0];
@@ -596,7 +620,7 @@ BG.bereit(function () {
       return;
     }
   }, Math.max(2500, takt / 2.5));
-});
+}
 
 /* ============================================================
    PREISE AN DEN MITNEHMEN-KACHELN + DRUCKPARTNER

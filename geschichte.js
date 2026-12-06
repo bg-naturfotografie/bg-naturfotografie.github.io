@@ -153,7 +153,7 @@ BG.bereit(function () {
     var zeile = document.getElementById('geschichte-kaufzeile');
     if (zeile && formate.length) {
       zeile.innerHTML = '<span>' + txt('kaufzeileVorspann', 'Gibt es als', 'Available as') + ' ' + formate.join(' · ') + '</span>' +
-        '<a href="' + shopUrl + '">' + txt('kaufzeileLink', 'Bestellen →', 'Order →') + '</a>';
+        '<a data-klick="Bestellen (unter dem Foto)" href="' + shopUrl + '">' + txt('kaufzeileLink', 'Bestellen →', 'Order →') + '</a>';
       zeile.style.display = '';
     }
   }
