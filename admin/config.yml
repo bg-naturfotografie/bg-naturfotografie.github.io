@@ -1158,34 +1158,6 @@ singletons:
         required: false
         hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
           „⚠ Übersetzung fehlt“.
-    - name: galerieSprungTitel
-      label: 'Streifen „Zu meiner Foto-Galerie“: Überschrift'
-      widget: object
-      fields:
-      - name: de
-        label: Deutsch
-        widget: string
-        required: true
-      - name: en
-        label: English
-        widget: string
-        required: false
-        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
-          „⚠ Übersetzung fehlt“.
-    - name: galerieSprungText
-      label: 'Streifen „Zu meiner Foto-Galerie“: Satz darunter'
-      widget: object
-      fields:
-      - name: de
-        label: Deutsch
-        widget: string
-        required: true
-      - name: en
-        label: English
-        widget: string
-        required: false
-        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
-          „⚠ Übersetzung fehlt“.
     - name: galerieTitel
       label: 'Galerie: Überschrift'
       widget: object

@@ -1642,22 +1642,6 @@ html.sprache-en .nur-en{ display:block; }
   #galerie-bloecke .card.side{ display:none; }
 }
 
-/* ---- Startseite: Sprung zur Galerie (gleich nach der Bühne) ---- */
-.galerie-sprung{ padding:0; }
-.galerie-sprung-link{
-  display:flex; flex-direction:column; gap:.35rem;
-  padding:1.5rem 0 1.6rem;
-  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-  color:var(--text-light); text-decoration:none;
-}
-.galerie-sprung-titel{
-  font-family:'Fraunces', serif; font-size:clamp(1.6rem, 4.5vw, 2.2rem);
-  line-height:1.1; color:var(--text-light);
-}
-.galerie-sprung-titel span[aria-hidden]{ color:var(--accent); }
-.galerie-sprung-text{ color:var(--text-muted); font-size:.95rem; }
-.galerie-sprung-link:hover .galerie-sprung-titel{ color:var(--accent-soft); }
-
 /* ---- Startseite: "Mitnehmen" kompakter ----
    Gleiche Kacheln wie vorher, nur kleiner: am Handy zwei
    nebeneinander, am PC vier in einer Reihe. */
