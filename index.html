@@ -201,7 +201,7 @@
     <!-- Das Versprechen in einem Satz: von hier, ohne Anlocken,
          direkt bei mir bestellbar. Steht absichtlich ganz oben,
          damit es auch sieht, wer nur kurz per Visitenkarte kommt. -->
-    <p class="buehne-versprechen" data-txt="startseite.versprechen">Alle Fotos von hier, mit Abstand und <b>ohne Anfüttern oder Anlocken</b>. Lesezeichen, Postkarten und Klappkarten ab 2,50 €, direkt bei mir bestellt.</p>
+    <p class="buehne-versprechen" data-txt="startseite.versprechen">Alle Fotos sind von hier und mit Abstand sowie <b>ohne Anfüttern oder Anlocken</b> entstanden.<br>Ich biete die Fotos als Lesezeichen, Postkarten, Klappkarten oder Poster an. Ab 2,50 € direkt bei mir im Shop oder auf verschiedenen regionalen Märkten.</p>
 
     <div class="buehne-aktionen">
       <a class="btn btn-fill" href="produkte-bestellen.html" data-txt="startseite.knopfShop">Karten &amp; Lesezeichen bestellen</a>
@@ -576,10 +576,13 @@ BG.bereit(function () {
   setInterval(function () {
     if (document.hidden) return;
     // reihum die nächste Kachel, die mehr als ein Motiv hat
-    for (var versuch = 0; versuch < reihen.length; versuch++) {
+    // streng von links nach rechts; eine Kachel mit nur einem Motiv
+    // bleibt stehen, ihr Takt wird trotzdem "verbraucht", damit der
+    // Rhythmus gleichmäßig bleibt
+    for (var versuch = 0; versuch < 1; versuch++) {
       var n = naechste; naechste = (naechste + 1) % reihen.length;
       var r = reihen[n], k = kacheln[n];
-      if (!k || r.pool.length < 2) continue;
+      if (!k || r.pool.length < 2) return;
       r.pos = (r.pos + 1) % r.pool.length;
       var b = r.pool[r.pos];
       var da = k.querySelector('img.ist-da'), weg = k.querySelector('img.ist-weg');
@@ -592,7 +595,7 @@ BG.bereit(function () {
       BG.kleinLaden(weg, b.bild);
       return;
     }
-  }, takt / 2);
+  }, Math.max(2500, takt / 2.5));
 });
 
 /* ============================================================

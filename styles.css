@@ -1670,7 +1670,7 @@ html.sprache-en .nur-en{ display:block; }
 }
 .serie-kachel img{
   position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  transition:opacity 1.2s ease, transform .4s;
+  transition:opacity 2.6s ease-in-out, transform .4s;
 }
 .serie-kachel img.ist-weg{ opacity:0; }
 .serie-kachel:hover img{ transform:scale(1.04); }
@@ -1690,7 +1690,10 @@ html.sprache-en .nur-en{ display:block; }
 
 /* ---- Bühne ohne Bildercollage: Text allein, nicht zu breit ---- */
 @media (min-width:900px){
+  /* Ohne Bilder rechts zieht sich der Block über die ganze Breite */
   .buehne-inner{ grid-template-columns:minmax(0,1fr); }
-  .buehne-text{ max-width:46rem; }
+  .buehne-text{ max-width:none; }
+  .buehne-gruss{ max-width:62ch; font-size:1.05rem; }
+  .buehne-versprechen{ max-width:68rem; font-size:1.05rem; }
 }
 .buehne{ padding-bottom:3.5rem; }
