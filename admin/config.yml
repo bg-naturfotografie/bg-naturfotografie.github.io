@@ -1159,7 +1159,7 @@ singletons:
         hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
           „⚠ Übersetzung fehlt“.
     - name: galerieTitel
-      label: 'Galerie: Überschrift'
+      label: 'Galerie-Reihe: Überschrift'
       widget: object
       fields:
       - name: de
@@ -1172,8 +1172,8 @@ singletons:
         required: false
         hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
           „⚠ Übersetzung fehlt“.
-    - name: galerieKarteLink
-      label: 'Galerie: Link zur Karte'
+    - name: galerieAlleLink
+      label: 'Galerie: Link zur ganzen Galerie'
       widget: object
       fields:
       - name: de
@@ -2405,6 +2405,111 @@ singletons:
           „⚠ Übersetzung fehlt“.
     - name: alleGeschichten
       label: 'Knopf „Alle Geschichten“'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+  - name: galerie
+    label: Galerie-Seite (alle Serien)
+    widget: object
+    collapsed: true
+    fields:
+    - name: zurueck
+      label: 'Link oben zurück'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: titel
+      label: 'Überschrift'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: intro
+      label: 'Einleitung'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: text
+        required: true
+      - name: en
+        label: English
+        widget: text
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+      hint: 'Formatierung: **fett**, *kursiv*, [Linktext](adresse). Kein HTML.'
+    - name: karteLink
+      label: 'Link zur Karte'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: shopTitel
+      label: 'Streifen unten: Überschrift'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: shopText
+      label: 'Streifen unten: Text'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: text
+        required: true
+      - name: en
+        label: English
+        widget: text
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+      hint: 'Formatierung: **fett**, *kursiv*, [Linktext](adresse). Kein HTML.'
+    - name: shopKnopf
+      label: 'Streifen unten: Knopf'
       widget: object
       fields:
       - name: de

@@ -30,7 +30,7 @@ BG.bereit(function () {
     var hinweis = document.getElementById('geschichte-lade-hinweis');
     hinweis.innerHTML = '<div class="wrap">' +
       '<p style="color:var(--text-muted);">' + text + '</p>' +
-      '<a href="index.html#galerie" class="btn btn-outline" style="margin-top:1rem; display:inline-block;">' + BG.t('&larr; Zur Galerie', '&larr; To the gallery') + '</a>' +
+      '<a href="fotogalerie.html" class="btn btn-outline" style="margin-top:1rem; display:inline-block;">' + BG.t('&larr; Zur Galerie', '&larr; To the gallery') + '</a>' +
       '</div>';
   }
 
@@ -82,7 +82,7 @@ BG.bereit(function () {
   var vonDieserSeite = false;
   try { vonDieserSeite = !!document.referrer && new URL(document.referrer).origin === window.location.origin; } catch (e) {}
   if (vonDieserSeite) {
-    zurueckLink.href = KATEGORIE_ZU_SEITE[motiv.kategorie] || 'index.html#galerie';
+    zurueckLink.href = KATEGORIE_ZU_SEITE[motiv.kategorie] || 'fotogalerie.html';
   } else {
     zurueckLink.href = 'index.html';
     zurueckLink.removeAttribute('data-en');

@@ -84,9 +84,9 @@
       "de": "Galerie",
       "en": "Gallery"
     },
-    "galerieKarteLink": {
-      "de": "Alle Aufnahmeorte auf der Karte →",
-      "en": "All locations on the map →"
+    "galerieAlleLink": {
+      "de": "Zur ganzen Galerie →",
+      "en": "To the full gallery →"
     },
     "mitnehmenKnopf": {
       "de": "Motiv aussuchen",
@@ -479,6 +479,36 @@
     "alleGeschichten": {
       "de": "Alle Geschichten",
       "en": "All stories"
+    }
+  },
+  "galerie": {
+    "zurueck": {
+      "de": "← Startseite",
+      "en": "← Home"
+    },
+    "titel": {
+      "de": "Galerie",
+      "en": "Gallery"
+    },
+    "intro": {
+      "de": "Meine Fotoserien aus Halstenbek und Umgebung. Zu vielen Fotos gibt es die Geschichte dahinter, und fast alle kannst du als Karte oder Lesezeichen mitnehmen.",
+      "en": "My photo series from Halstenbek and around. Many photos come with the story behind them, and almost all of them are available as cards or bookmarks."
+    },
+    "karteLink": {
+      "de": "Alle Aufnahmeorte auf der Karte →",
+      "en": "All locations on the map →"
+    },
+    "shopTitel": {
+      "de": "Ein Motiv gefällt dir?",
+      "en": "Like a motif?"
+    },
+    "shopText": {
+      "de": "Viele Fotos gibt es als Postkarte, Lesezeichen oder Klappkarte, direkt bei mir bestellt.",
+      "en": "Many photos are available as postcards, bookmarks or folded cards, ordered directly from me."
+    },
+    "shopKnopf": {
+      "de": "Zum Shop",
+      "en": "Go to the shop"
     }
   }
 }

@@ -151,7 +151,7 @@
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menü öffnen und schließen" data-en-aria-label="Open and close menu">
     <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
     <ul class="nav-links">
-      <li><a href="#galerie" data-en="Gallery">Galerie</a></li>
+      <li><a href="fotogalerie.html" data-en="Gallery">Galerie</a></li>
       <li><a href="produkte-bestellen.html">Shop</a></li>
       <li><a href="geschichten.html" data-en="Stories">Geschichten</a></li>
       <li><a href="karte.html" data-en="Map">Karte</a></li>
@@ -205,7 +205,7 @@
 
     <div class="buehne-aktionen">
       <a class="btn btn-fill" href="produkte-bestellen.html" data-txt="startseite.knopfShop">Karten &amp; Lesezeichen bestellen</a>
-      <a class="btn btn-outline" href="#galerie" data-txt="startseite.knopfGalerie">Galerie ansehen</a>
+      <a class="btn btn-outline" href="fotogalerie.html" data-txt="startseite.knopfGalerie">Galerie ansehen</a>
     </div>
 
     <!-- NÄCHSTER TERMIN — füllt das Skript unten aus daten/termine.json.
@@ -358,79 +358,18 @@
   <div class="wrap">
     <div class="rubrik">
       <h2 class="rubrik-label" data-txt="startseite.galerieTitel">Galerie</h2>
-      <a class="rubrik-link" href="karte.html" data-txt="startseite.galerieKarteLink">Alle Aufnahmeorte auf der Karte →</a>
+      <a class="rubrik-link" href="fotogalerie.html" data-txt="startseite.galerieAlleLink">Zur ganzen Galerie →</a>
     </div>
-
-    <!-- Die Serien-Blöcke baut das Skript unten aus daten/motive.json:
-         Reihenfolge, Name, Kurzbeschreibung und die drei Bilder je
-         Serie stellst du im Admin-Bereich unter "Serien" ein.
-         Was hier im HTML steht, ist nur der Notfall-Stand, falls die
-         Daten nicht laden. -->
-    <div id="galerie-bloecke">
-    <div class="cat-nav">
-      <a href="#teichleben">→ Teichleben</a>
-      <a href="#gartenleben">→ Gartenleben</a>
-      <a href="#waldleben">→ Waldleben</a>
-      <a href="#reduktion">→ Reduktion</a>
+    <!-- Eine ruhige Reihe: je Serie ein Foto mit Namen, führt zur
+         Serien-Seite. Das Skript unten baut sie aus daten/motive.json
+         (Admin → Serien: erstes Bild bei "Bilder auf der Startseite").
+         Die ganze Galerie (1 groß, 2 daneben) steht auf fotogalerie.html. -->
+    <div class="serien-reihe" id="serien-reihe">
+      <a class="serie-kachel" href="galerie-teichleben.html"><span class="serie-name">Teichleben</span></a>
+      <a class="serie-kachel" href="galerie-gartenleben.html"><span class="serie-name">Gartenleben</span></a>
+      <a class="serie-kachel" href="galerie-waldleben.html"><span class="serie-name">Waldleben</span></a>
+      <a class="serie-kachel" href="galerie-reduktion.html"><span class="serie-name">Reduktion</span></a>
     </div>
-
-    <!-- ---- Kategorie: Teichleben ---- -->
-    <div class="cat-block" id="teichleben">
-      <h3>Teichleben</h3>
-      <p class="cat-desc">Schwimmend, putzend, schlafend — das Leben am kühlen Gewässer nebenan.</p>
-      <div class="grid">
-       <div class="card hero"><img src="bilder/teichleben-01.jpg" alt="Entenküken schaut frontal in die Kamera"><span class="tag"><b>Entenküken</b> · Nahaufnahme</span></div>
-       <div class="card side"><img loading="lazy" src="bilder/teichleben-02.jpg" alt="Gänseküken schläft auf der Wiese"><span class="tag"><b>Gänseküken</b> · bei Gänseblümchen</span></div>
-       <div class="card side"><img loading="lazy" src="bilder/teichleben-03.jpg" alt="Ente breitet die Flügel auf dem Wasser aus"><span class="tag"><b>Stockente</b> · Flügelzauber</span></div>
-      </div>
-      <div class="cat-more">
-        <a class="btn btn-outline" href="galerie-teichleben.html">Mehr entdecken</a>
-      </div>
-    </div>
-
-    <!-- ---- Kategorie: Gartenleben ---- -->
-    <div class="cat-block" id="gartenleben">
-      <h3>Gartenleben</h3>
-      <p class="cat-desc">Rotkehlchen, Meisen, Gimpel &amp; Co. im Wechsel der Jahreszeiten.</p>
-      <div class="grid">
-       <div class="card hero"><img src="bilder/gartenleben-01.jpg" alt="Singdrossel singend im Tannengrün"><span class="tag"><b>Singdrossel</b> · grüner Gesang</span></div>
-       <div class="card side"><img loading="lazy" src="bilder/gartenleben/junger_moench.jpg" alt="junge Mönchgrasmücke im Geäst mit Kirschen"><span class="tag"><b>Mönchgrasmücke</b> · Frühlingssnack</span></div>
-       <div class="card side"><img loading="lazy" src="bilder/gartenleben-03.jpg" alt="Kohlmeise zwischen grünen Zweigen im Baum"><span class="tag"><b>Kohlmeise</b> · frech versteckt</span></div>
-      </div>
-      <div class="cat-more">
-        <a class="btn btn-outline" href="galerie-gartenleben.html">Mehr entdecken</a>
-      </div>
-    </div>
-
-    <!-- ---- Kategorie: Waldleben ---- -->
-    <div class="cat-block" id="waldleben">
-      <h3>Waldleben</h3>
-      <p class="cat-desc">Eichhörnchen, Specht &amp; Co. im grünen Lebensraum.</p>
-      <div class="grid">
-       <div class="card hero"><img src="bilder/waldleben-01.jpg" alt="Eichhörnchen schaut frontal in die Kamera"><span class="tag"><b>Eichhörnchen</b> · planend</span></div>
-       <div class="card side"><img loading="lazy" src="bilder/waldleben-02.jpg" alt="Buntspecht schaut aus einer Baumhöhle"><span class="tag"><b>Buntspecht</b> · aus Baumhöhle</span></div>
-       <div class="card side"><img src="bilder/waldleben/sleepy_squirrel.jpg" alt="Eichhörnchen sitzt müde und entspannt auf einem Ast" loading="lazy"><span class="tag"><b>Eichhörnchen</b> · in sich ruhend</span></div>
-      </div>
-      <div class="cat-more">
-        <a class="btn btn-outline" href="galerie-waldleben.html">Mehr entdecken</a>
-      </div>
-    </div>
-
-    <!-- ---- Kategorie: Reduktion ---- -->
-    <div class="cat-block" id="reduktion">
-      <h3>Reduktion — Natur neu betrachtet</h3>
-      <p class="cat-desc">Echte Naturfotografie, reduziert, neu interpretiert und bewusst anders gesehen.</p>
-      <div class="grid">
-       <div class="card hero"><img src="bilder/reduktion-01.jpg" alt="Silhouette zweier Stare auf einem Ast. Schwarz vor grauem Hintergrund"><span class="tag"><b>Star-Silhouette</b> · Reduktion und Detail</span></div>
-       <div class="card side"><img loading="lazy" src="bilder/reduktion-02.jpg" alt="farbenfrohe Singdrossel auf ausgegrauten Ästen"><span class="tag"><b>Singdrossel</b> · der letzte Apfel</span></div>
-       <div class="card side"><img loading="lazy" src="bilder/reduktion-03.jpg" alt="Blässhuhn auf dunklem Wasser mit Spiegelung"><span class="tag"><b>Blässhuhn</b> · dunkle Spiegelung</span></div>
-      </div>
-      <div class="cat-more">
-        <a class="btn btn-outline" href="galerie-reduktion.html">Mehr entdecken</a>
-      </div>
-    </div>
-    </div><!-- /#galerie-bloecke -->
-
   </div>
 </section>
 
@@ -800,59 +739,30 @@ BG.bereit(function () {
 
 
 /* ============================================================
-   GALERIE-BLÖCKE AUS daten/motive.json
+   SERIEN-REIHE (je Serie ein Foto) + ALTE SPRUNGMARKEN
    ============================================================
-   Pro Serie ein Block: links das hohe Bild, rechts zwei
-   Querformate — genau das bisherige Layout. Welche drei Motive
-   das sind, steht im Admin-Bereich unter "Serien" →
-   "Bilder auf der Startseite" (erstes = großes Bild links).
-   Die Sprungmarken (#teichleben, #gartenleben …) bleiben gleich,
-   damit alte Links und QR-Codes weiter funktionieren. */
+   Alte Links wie index.html#waldleben (auch auf gedruckten
+   QR-Codes) führen jetzt auf dieselbe Stelle der Galerie-Seite. */
+(function () {
+  var h = (location.hash || '').toLowerCase();
+  if (/^#(teichleben|gartenleben|waldleben|reduktion|pflanzenleben)$/.test(h)) {
+    location.replace('fotogalerie.html' + h);
+  }
+})();
 BG.bereit(function () {
-  var ziel = document.getElementById('galerie-bloecke');
+  var ziel = document.getElementById('serien-reihe');
   if (!ziel || typeof SERIEN === 'undefined' || !SERIEN.length) return;
   var esc = BG.escapeHtml;
-
-  function motivMitId(id) {
-    return GALERIE_BILDER.filter(function (b) { return b.id === id; })[0];
-  }
-
-  // Kurze Sprungleiste oben
-  var html = '<div class="cat-nav">' + SERIEN.map(function (s) {
-    return '<a href="#' + esc(s.id.toLowerCase()) + '">→ ' + esc(s.name) + '</a>';
-  }).join('') + '</div>';
-
-  SERIEN.forEach(function (s) {
-    // Die gewählten Motive; fehlt eine Auswahl, die ersten drei der Serie
-    var bilder = (s.startseite || []).map(motivMitId).filter(Boolean);
-    if (bilder.length < 3) {
-      GALERIE_BILDER.forEach(function (b) {
-        if (bilder.length < 3 && b.kategorie === s.id && bilder.indexOf(b) === -1) bilder.push(b);
-      });
-    }
-    if (!bilder.length) return; // leere Serie gar nicht zeigen
-
-    html += '<div class="cat-block" id="' + esc(s.id.toLowerCase()) + '">' +
-      '<h3>' + esc(s.titelStartseite) + '</h3>' +
-      (s.kurz ? '<p class="cat-desc">' + esc(s.kurz) + '</p>' : '') +
-      '<div class="grid">' +
-      bilder.slice(0, 3).map(function (b, i) {
-        return '<div class="card ' + (i === 0 ? 'hero' : 'side') + '">' +
-          '<img' + (i === 0 ? '' : ' loading="lazy"') + ' src="' + esc(b.bild) + '" alt="' + esc(b.alt) + '">' +
-          '<span class="tag">' + b.beschriftung + '</span></div>';
-      }).join('') +
-      '</div>' +
-      (s.seite ? '<div class="cat-more"><a class="btn btn-outline" href="' + esc(s.seite) + '">' +
-        BG.t('Mehr entdecken', 'Discover more') + '</a></div>' : '') +
-      '</div>';
-  });
-  ziel.innerHTML = html;
-
-  /* Kam jemand mit einer Sprungmarke (#waldleben) an, stand der
-     Block beim Laden noch nicht da — jetzt nachträglich hinspringen. */
-  if (location.hash && ziel.querySelector(location.hash.replace(/[^#\w-]/g, ''))) {
-    document.querySelector(location.hash.replace(/[^#\w-]/g, '')).scrollIntoView();
-  }
+  ziel.innerHTML = SERIEN.map(function (s) {
+    var id = (s.startseite || [])[0];
+    var b = GALERIE_BILDER.filter(function (x) { return x.id === id; })[0] ||
+            GALERIE_BILDER.filter(function (x) { return x.kategorie === s.id; })[0];
+    if (!b) return '';
+    var ziel = s.seite || ('fotogalerie.html#' + s.id.toLowerCase());
+    return '<a class="serie-kachel" href="' + esc(ziel) + '">' +
+      '<img loading="lazy" src="' + esc(BG.klein(b.bild)) + '" ' + BG.bildFallback(b.bild) + ' alt="' + esc(b.alt) + '">' +
+      '<span class="serie-name">' + esc(s.name) + '</span></a>';
+  }).join('');
 });
 
 /* ============================================================

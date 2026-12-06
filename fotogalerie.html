@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-en="Gallery — all photo series | BG Naturfotografie">Galerie — alle Fotoserien | BG Naturfotografie</title>
+<meta name="description" content="Alle Fotoserien von BG Naturfotografie: Teichleben, Gartenleben, Waldleben, Reduktion und mehr. Heimische Vögel und Natur aus Halstenbek, fotografiert ohne Anfüttern.">
+<link rel="canonical" href="https://bg-naturfotografie.de/fotogalerie.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Benedict Gertz">
+<meta name="geo.region" content="DE-SH">
+<meta name="geo.placename" content="Halstenbek">
+<meta name="theme-color" content="#0E110C">
+<link rel="icon" href="bilder/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="bilder/logo.png">
+
+<!-- Vorschaubild beim Teilen -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BG Naturfotografie">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Galerie — alle Fotoserien | BG Naturfotografie">
+<meta property="og:description" content="Alle Fotoserien von BG Naturfotografie: Teichleben, Gartenleben, Waldleben, Reduktion und mehr. Heimische Vögel und Natur aus Halstenbek, fotografiert ohne Anfüttern.">
+<meta property="og:url" content="https://bg-naturfotografie.de/fotogalerie.html">
+<meta property="og:image" content="https://bg-naturfotografie.de/bilder/teichleben/entchen1.jpg">
+<meta property="og:image:secure_url" content="https://bg-naturfotografie.de/bilder/teichleben/entchen1.jpg">
+<meta property="og:image:alt" content="Galerie — Naturfotografie von BG Naturfotografie">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Galerie — alle Fotoserien | BG Naturfotografie">
+<meta name="twitter:description" content="Alle Fotoserien von BG Naturfotografie: Teichleben, Gartenleben, Waldleben, Reduktion und mehr. Heimische Vögel und Natur aus Halstenbek, fotografiert ohne Anfüttern.">
+<meta name="twitter:image" content="https://bg-naturfotografie.de/bilder/teichleben/entchen1.jpg">
+<meta name="twitter:image:alt" content="Galerie — Naturfotografie von BG Naturfotografie">
+
+<link rel="preload" href="schriften/worksans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<!-- Sprache (Deutsch/Englisch), ohne defer — siehe sprache.js -->
+<script src="sprache.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f4f909bb-06ff-41f6-933c-db0c0deac7b4"></script>
+<script>
+  /* Rechtsklick auf Bilder unterbinden (kein echter Kopierschutz,
+     aber eine kleine Hürde). */
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.tagName === 'IMG') { e.preventDefault(); }
+  });
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://bg-naturfotografie.de/"},{"@type":"ListItem","position":2,"name":"Galerie","item":"https://bg-naturfotografie.de/fotogalerie.html"}]}
+</script>
+</head>
+<body>
+
+<a class="sprunglink" href="#inhalt" data-en="Skip to content">Direkt zum Inhalt</a>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav" aria-label="Hauptmenü" data-en-aria-label="Main menu">
+  <div class="wrap">
+    <a class="brand" href="index.html#top"><img src="bilder/logo.png" alt="" class="brand-logo">
+      <b>BG</b> Naturfotografie</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menü öffnen und schließen" data-en-aria-label="Open and close menu">
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+    <ul class="nav-links">
+      <li><a href="fotogalerie.html" class="ist-hier" data-en="Gallery">Galerie</a></li>
+      <li><a href="produkte-bestellen.html">Shop</a></li>
+      <li><a href="geschichten.html" data-en="Stories">Geschichten</a></li>
+      <li><a href="karte.html" data-en="Map">Karte</a></li>
+      <li><a href="index.html#ueber-mich" data-en="About me">Über mich</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ GALERIE-KOPF ============
+     Überschrift und Einleitung: Admin → Seitentexte → Galerie. -->
+<header id="inhalt" tabindex="-1" class="seitenkopf">
+  <div class="wrap">
+    <a href="index.html" class="zurueck-link" data-txt="galerie.zurueck">&larr; Startseite</a>
+    <h1 data-txt="galerie.titel">Galerie</h1>
+    <p class="lead" data-txt="galerie.intro">Meine Fotoserien aus Halstenbek und Umgebung. Zu vielen Fotos gibt es die Geschichte dahinter, und fast alle kannst du als Karte oder Lesezeichen mitnehmen.</p>
+    <p style="margin:.8rem 0 0;"><a class="rubrik-link" href="karte.html" data-txt="galerie.karteLink">Alle Aufnahmeorte auf der Karte →</a></p>
+  </div>
+</header>
+
+<!-- ============ SERIEN: je ein großes Bild, zwei daneben ============
+     Baut galerie-bloecke.js aus daten/motive.json (Admin → Serien →
+     "Bilder auf der Startseite": erstes = großes Bild links).
+     Die Sprungmarken #teichleben, #gartenleben … bleiben gleich. -->
+<section id="galerie" style="padding-top:1.5rem;">
+  <div class="wrap">
+    <div id="galerie-bloecke">
+    <div class="cat-nav">
+      <a href="#teichleben">→ Teichleben</a>
+      <a href="#gartenleben">→ Gartenleben</a>
+      <a href="#waldleben">→ Waldleben</a>
+      <a href="#reduktion">→ Reduktion</a>
+    </div>
+
+    <!-- ---- Kategorie: Teichleben ---- -->
+    <div class="cat-block" id="teichleben">
+      <h3>Teichleben</h3>
+      <p class="cat-desc">Schwimmend, putzend, schlafend — das Leben am kühlen Gewässer nebenan.</p>
+      <div class="grid">
+       <div class="card hero"><img src="bilder/teichleben-01.jpg" alt="Entenküken schaut frontal in die Kamera"><span class="tag"><b>Entenküken</b> · Nahaufnahme</span></div>
+       <div class="card side"><img loading="lazy" src="bilder/teichleben-02.jpg" alt="Gänseküken schläft auf der Wiese"><span class="tag"><b>Gänseküken</b> · bei Gänseblümchen</span></div>
+       <div class="card side"><img loading="lazy" src="bilder/teichleben-03.jpg" alt="Ente breitet die Flügel auf dem Wasser aus"><span class="tag"><b>Stockente</b> · Flügelzauber</span></div>
+      </div>
+      <div class="cat-more">
+        <a class="btn btn-outline" href="galerie-teichleben.html">Mehr entdecken</a>
+      </div>
+    </div>
+
+    <!-- ---- Kategorie: Gartenleben ---- -->
+    <div class="cat-block" id="gartenleben">
+      <h3>Gartenleben</h3>
+      <p class="cat-desc">Rotkehlchen, Meisen, Gimpel &amp; Co. im Wechsel der Jahreszeiten.</p>
+      <div class="grid">
+       <div class="card hero"><img src="bilder/gartenleben-01.jpg" alt="Singdrossel singend im Tannengrün"><span class="tag"><b>Singdrossel</b> · grüner Gesang</span></div>
+       <div class="card side"><img loading="lazy" src="bilder/gartenleben/junger_moench.jpg" alt="junge Mönchgrasmücke im Geäst mit Kirschen"><span class="tag"><b>Mönchgrasmücke</b> · Frühlingssnack</span></div>
+       <div class="card side"><img loading="lazy" src="bilder/gartenleben-03.jpg" alt="Kohlmeise zwischen grünen Zweigen im Baum"><span class="tag"><b>Kohlmeise</b> · frech versteckt</span></div>
+      </div>
+      <div class="cat-more">
+        <a class="btn btn-outline" href="galerie-gartenleben.html">Mehr entdecken</a>
+      </div>
+    </div>
+
+    <!-- ---- Kategorie: Waldleben ---- -->
+    <div class="cat-block" id="waldleben">
+      <h3>Waldleben</h3>
+      <p class="cat-desc">Eichhörnchen, Specht &amp; Co. im grünen Lebensraum.</p>
+      <div class="grid">
+       <div class="card hero"><img src="bilder/waldleben-01.jpg" alt="Eichhörnchen schaut frontal in die Kamera"><span class="tag"><b>Eichhörnchen</b> · planend</span></div>
+       <div class="card side"><img loading="lazy" src="bilder/waldleben-02.jpg" alt="Buntspecht schaut aus einer Baumhöhle"><span class="tag"><b>Buntspecht</b> · aus Baumhöhle</span></div>
+       <div class="card side"><img src="bilder/waldleben/sleepy_squirrel.jpg" alt="Eichhörnchen sitzt müde und entspannt auf einem Ast" loading="lazy"><span class="tag"><b>Eichhörnchen</b> · in sich ruhend</span></div>
+      </div>
+      <div class="cat-more">
+        <a class="btn btn-outline" href="galerie-waldleben.html">Mehr entdecken</a>
+      </div>
+    </div>
+
+    <!-- ---- Kategorie: Reduktion ---- -->
+    <div class="cat-block" id="reduktion">
+      <h3>Reduktion — Natur neu betrachtet</h3>
+      <p class="cat-desc">Echte Naturfotografie, reduziert, neu interpretiert und bewusst anders gesehen.</p>
+      <div class="grid">
+       <div class="card hero"><img src="bilder/reduktion-01.jpg" alt="Silhouette zweier Stare auf einem Ast. Schwarz vor grauem Hintergrund"><span class="tag"><b>Star-Silhouette</b> · Reduktion und Detail</span></div>
+       <div class="card side"><img loading="lazy" src="bilder/reduktion-02.jpg" alt="farbenfrohe Singdrossel auf ausgegrauten Ästen"><span class="tag"><b>Singdrossel</b> · der letzte Apfel</span></div>
+       <div class="card side"><img loading="lazy" src="bilder/reduktion-03.jpg" alt="Blässhuhn auf dunklem Wasser mit Spiegelung"><span class="tag"><b>Blässhuhn</b> · dunkle Spiegelung</span></div>
+      </div>
+      <div class="cat-more">
+        <a class="btn btn-outline" href="galerie-reduktion.html">Mehr entdecken</a>
+      </div>
+    </div>
+    </div><!-- /#galerie-bloecke -->
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="band">
+      <div class="band-text">
+        <h2 data-txt="galerie.shopTitel">Ein Motiv gefällt dir?</h2>
+        <p data-txt="galerie.shopText">Viele Fotos gibt es als Postkarte, Lesezeichen oder Klappkarte, direkt bei mir bestellt.</p>
+      </div>
+      <a class="btn btn-fill" href="produkte-bestellen.html" data-txt="galerie.shopKnopf">Zum Shop</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIGHTBOX (gleiches Markup auf jeder Serien-Seite) ============ -->
+<div class="lightbox">
+  <button class="lightbox-close" aria-label="Schließen" data-en-aria-label="Close">&times;</button>
+  <figure>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+    <figcaption></figcaption>
+  </figure>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 BG Naturfotografie</span>
+    <span><a href="produkte-bestellen.html">Shop</a> &middot; <a href="geschichten.html" data-en="Stories">Geschichten</a> &middot; <a href="karte.html" data-en="Map">Karte</a> &middot; <a href="impressum.html" data-en="Legal notice">Impressum</a> &middot; <a href="datenschutz.html" data-en="Privacy">Datenschutz</a> &middot; <a href="agb.html" data-en="Terms &amp; cancellation">AGB &amp; Widerruf</a> &middot; <a href="widerruf.html" class="widerruf-knopf" data-en="Withdraw from contract">Vertrag widerrufen</a></span>
+  </div>
+</footer>
+
+<script src="daten.js" data-brauche="motive" defer></script>
+<script src="galerie-bloecke.js" defer></script>
+</body>
+</html>
