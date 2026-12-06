@@ -646,17 +646,17 @@ singletons:
             „⚠ Übersetzung fehlt“.
         required: false
 - name: startseite
-  label: 'Startseite: Bilder oben'
+  label: 'Startseite: Bildwechsel'
   icon: home
   file: daten/startseite.json
   fields:
   - name: buehne
-    label: Motive in der Collage oben
+    label: 'Motive in der Collage oben (zurzeit nicht angezeigt)'
     label_singular: Motiv
     widget: list
     summary: '{{fields.id}}'
     required: false
-    hint: Drei bis sechs Motive sind ideal. Leer = automatisch Motive, die als Postkarte vorrätig sind.
+    hint: 'Die Collage oben ist seit 06.12.2026 ausgeblendet. Stattdessen wechseln die Fotos der Galerie-Reihe auf der Startseite von selbst, nur mit Motiven, die im Shop vorrätig sind. Diese Liste kannst du ignorieren.'
     fields:
     - name: id
       label: Motiv
@@ -696,7 +696,7 @@ singletons:
         value: right center
       hint: Nur nötig, wenn das Tier angeschnitten wird.
   - name: wechselSekunden
-    label: Sekunden bis zum nächsten Bildwechsel
+    label: Sekunden pro Bild in der Galerie-Reihe der Startseite
     widget: number
     value_type: int
     min: 3

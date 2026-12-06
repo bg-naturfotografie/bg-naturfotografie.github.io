@@ -213,31 +213,6 @@
     <a class="buehne-termin" id="buehne-termin" href="#termine" hidden></a>
    </div>
 
-   <!-- ============================================================
-        COLLAGE
-        ============================================================
-        Drei gleich große Kacheln nebeneinander, alle im
-        A6-Hochformat (105 × 148 mm) — also genau dem Verhältnis,
-        in dem du die Bilder auch drucken lässt. Auf dem Handy
-        bleibt nur die erste stehen.
-
-        Welches Motiv in welcher Kachel landet, würfelt das Skript
-        unten bei jedem Seitenaufruf neu; danach wechselt immer nur
-        eine Kachel auf einmal. Ohne JavaScript bleibt das hier
-        eingetragene Startbild in Kachel 1 stehen.
-
-        Welche Motive laufen, steht in daten/startseite.json.
-        ============================================================ -->
-   <div class="buehne-collage" id="buehne-collage">
-     <div class="buehne-kachel">
-       <img src="bilder/waldleben-01.jpg" alt="Eichhörnchen schaut frontal in die Kamera">
-       <!-- Jedes Feld hat die Form eines A6-Hochformats. Ein
-            querformatiges Foto liegt darin mittig und ist ganz zu
-            sehen — beschnitten wird nie. -->
-     </div>
-     <div class="buehne-kachel"></div>
-     <div class="buehne-kachel"></div>
-   </div>
   </div>
 </header>
 
@@ -543,202 +518,6 @@
 <script src="daten.js" data-brauche="motive startseite termine shop" defer></script>
 <script>
 /* ============================================================
-   STARTSEITE — BÜHNENBILDER OBEN
-   ============================================================
-   Welche Motive oben durchlaufen, steht in daten/startseite.json.
-   Serie, Aufnahmeort und der Link zur Geschichte kommen aus
-   daten/motive.json.
-
-   Läuft das Skript nicht (JavaScript aus, Datei fehlt), bleibt
-   einfach das im HTML stehende Bild sichtbar — die Seite ist
-   dann schlichter, aber vollständig benutzbar.
-   ============================================================ */
-/* BG.bereit wartet, bis die Seite UND die Daten da sind (daten.js) */
-BG.bereit(function () {
-  if (typeof GALERIE_BILDER === 'undefined') return;
-
-  /* Die übrigen Startseiten-Bereiche (Galerie, Preise, Termine)
-     stehen weiter unten in eigenen BG.bereit-Blöcken. */
-
-  /* ---- kleine Helfer ---- */
-
-  // Fisher-Yates: mischt eine Kopie der Liste, jede Reihenfolge gleich wahrscheinlich
-  function gemischt(liste) {
-    var a = liste.slice();
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
-
-  /* ============================================================
-     BÜHNE
-     ============================================================
-     Welche Motive hier laufen, steht in daten/startseite.json.
-     Dort trägst du Motiv-IDs ein und kannst pro Bild auch den
-     Bildausschnitt festlegen ("ausschnitt").
-
-     Ist diese Datei leer oder fehlt sie, sucht sich die Seite wie
-     bisher automatisch Motive aus, die du als Postkarte auf Lager
-     hast. */
-
-  var WECHSEL_MS = 7000;   // Standzeit je Bild, aus der Auswahldatei
-  if (typeof STARTSEITE_WECHSEL_SEKUNDEN === 'number' && STARTSEITE_WECHSEL_SEKUNDEN > 0) {
-    WECHSEL_MS = STARTSEITE_WECHSEL_SEKUNDEN * 1000;
-  }
-
-  var auswahl = [];
-
-  if (typeof STARTSEITE_BILDER !== 'undefined' && STARTSEITE_BILDER.length) {
-    // --- Deine Auswahl, in genau dieser Reihenfolge ---
-    STARTSEITE_BILDER.forEach(function (eintrag) {
-      var motiv = GALERIE_BILDER.filter(function (b) { return b.id === eintrag.id; })[0];
-      if (!motiv) {
-        // Tippfehler in der ID sollen nicht stillschweigend verschwinden
-        console.warn('daten/startseite.json: Motiv "' + eintrag.id + '" steht nicht in daten/motive.json');
-        return;
-      }
-      // Kopie anlegen, damit der Bildausschnitt nur hier gilt und
-      // daten/motive.json unberührt bleibt
-      auswahl.push({
-        id: motiv.id, bild: motiv.bild, alt: motiv.alt,
-        beschriftung: motiv.beschriftung, kategorie: motiv.kategorie,
-        ort: motiv.ort, ausschnitt: eintrag.ausschnitt
-      });
-    });
-  }
-
-  if (!auswahl.length) {
-    // --- Automatik: bevorzugt, was als Postkarte auf Lager liegt ---
-    var aufLager = GALERIE_BILDER.filter(function (b) { return b.bereitsPostkarte === true; });
-    var rest     = GALERIE_BILDER.filter(function (b) { return b.bereitsPostkarte !== true; });
-    auswahl = gemischt(aufLager).concat(gemischt(rest)).slice(0, 5);
-  }
-  if (!auswahl.length) return;
-
-  var behaelter = document.getElementById('buehne-collage');
-  if (!behaelter) return;
-
-  /* ============================================================
-     COLLAGE FÜLLEN
-     ============================================================
-     Die drei Kacheln stehen fest im HTML. Jede bekommt hier zwei
-     Bildebenen übereinander: eine sichtbare und eine, die im
-     Hintergrund auf den nächsten Wechsel wartet. Dadurch blendet
-     ein Motivwechsel weich über, statt hart umzuspringen.
-
-     Damit nie zweimal dasselbe Motiv gleichzeitig zu sehen ist,
-     merkt sich "belegt", was gerade wo hängt.
-     ============================================================ */
-  var kacheln = Array.prototype.slice.call(behaelter.querySelectorAll('.buehne-kachel'));
-
-  /* Merkt sich, ob das Foto quer liegt. Gebraucht wird das nur noch
-     für die Textausgabe und mögliche spätere Feinheiten — die
-     Darstellung selbst regelt das Stylesheet: Jedes Feld hat die
-     Form eines A6-Hochformats, ein Querformat liegt darin mittig
-     und vollständig sichtbar. Dadurch springt beim Motivwechsel
-     nichts. */
-  function kachelFormat(kachel, img) {
-    if (!img.naturalWidth || !img.naturalHeight) { return; }
-    kachel.classList.toggle('ist-quer', img.naturalWidth > img.naturalHeight);
-  }
-
-  /* Genug Motive? Sonst die Liste so lange wiederholen, bis alle
-     Kacheln etwas haben — sonst bliebe eine leer. */
-  while (auswahl.length && auswahl.length < kacheln.length) {
-    auswahl = auswahl.concat(auswahl);
-  }
-
-  var reihenfolge = gemischt(auswahl);
-  var belegt = [];   // je Kachel: welches Motiv hängt dort gerade
-
-  kacheln.forEach(function (kachel, i) {
-    var motiv = reihenfolge[i % reihenfolge.length];
-    belegt[i] = motiv;
-
-    kachel.innerHTML = '';
-    /* Ebene A: sichtbar. Ebene B: liegt darüber und ist ausgeblendet. */
-    ['a', 'b'].forEach(function (rolle) {
-      var img = document.createElement('img');
-      if (rolle === 'a') {
-        BG.kleinLaden(img, motiv.bild);   /* Kacheln sind klein → Vorschaubild */
-        /* Nur die erste Kachel wird vorgelesen — die übrigen sind
-           Dekoration und würden die Vorlesereihenfolge zumüllen. */
-        img.alt = (i === 0) ? (motiv.alt || '') : '';
-        img.loading = (i === 0) ? 'eager' : 'lazy';
-        img.setAttribute('fetchpriority', (i === 0) ? 'high' : 'low');
-        if (motiv.ausschnitt) { img.style.objectPosition = motiv.ausschnitt; }
-        /* Hoch- oder Querformat? Steht erst fest, wenn das Bild da
-           ist — dann bekommt die Kachel das passende A6-Verhältnis. */
-        img.addEventListener('load', function () { kachelFormat(kachel, img); });
-      } else {
-        img.alt = '';
-        img.className = 'ist-weg';
-        img.loading = 'lazy';
-      }
-      kachel.appendChild(img);
-    });
-  });
-
-
-  /* Wer im Betriebssystem "Bewegung reduzieren" eingestellt hat,
-     bekommt eine feste Collage ohne Wechsel. */
-  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (ruhig.matches || auswahl.length <= kacheln.length) return;
-
-  /* ============================================================
-     SANFTER WECHSEL
-     ============================================================
-     Es wechselt immer nur EINE Kachel, nicht die ganze Collage —
-     das wirkt ruhig statt hektisch. Welche, geht reihum.
-     ============================================================ */
-  var dran = 0;
-
-  /* Nächstes Motiv, das gerade nirgends hängt */
-  function naechstesMotiv() {
-    var frei = auswahl.filter(function (m) { return belegt.indexOf(m) === -1; });
-    var topf = frei.length ? frei : auswahl;
-    return topf[Math.floor(Math.random() * topf.length)];
-  }
-
-  setInterval(function () {
-    /* Nur sichtbare Kacheln wechseln — die ausgeblendeten sieht
-       ja niemand, das wäre verschwendete Ladezeit. */
-    var sichtbare = kacheln.filter(function (k) {
-      return getComputedStyle(k).display !== 'none';
-    });
-    if (!sichtbare.length) { return; }
-
-    var kachel = sichtbare[dran % sichtbare.length];
-    dran++;
-
-    var index = kacheln.indexOf(kachel);
-    var motiv = naechstesMotiv();
-    var ebenen = kachel.querySelectorAll('img');
-    var sichtbar = ebenen[0].classList.contains('ist-weg') ? ebenen[1] : ebenen[0];
-    var wartend  = (sichtbar === ebenen[0]) ? ebenen[1] : ebenen[0];
-
-    /* Erst laden, dann überblenden — sonst blitzt kurz nichts auf. */
-    wartend.onload = function () {
-      kachelFormat(kachel, wartend);   /* neues Foto, evtl. andere Lage */
-      wartend.classList.remove('ist-weg');
-      sichtbar.classList.add('ist-weg');
-      belegt[index] = motiv;
-      /* Nur das erste Feld wird vorgelesen — die anderen beiden
-         sind Dekoration und würden die Vorlesereihenfolge zumüllen. */
-      if (index === 0) {
-        wartend.alt = motiv.alt || '';
-        sichtbar.alt = '';
-      }
-    };
-    wartend.style.objectPosition = motiv.ausschnitt || 'center';
-    BG.kleinLaden(wartend, motiv.bild);
-  }, WECHSEL_MS);
-});
-
-
-/* ============================================================
    SERIEN-REIHE (je Serie ein Foto) + ALTE SPRUNGMARKEN
    ============================================================
    Alte Links wie index.html#waldleben (auch auf gedruckten
@@ -749,20 +528,71 @@ BG.bereit(function () {
     location.replace('fotogalerie.html' + h);
   }
 })();
+/* Je Serie eine Kachel. Die Fotos wechseln langsam durch, aber nur
+   Motive, die es im Shop gerade wirklich gibt (irgendein Format
+   vorrätig). Immer nur eine Kachel auf einmal, weich überblendet.
+   Tempo: Admin → Startseite-Bilder → "Sekunden pro Bild".
+   Wer "weniger Bewegung" eingestellt hat, sieht feste Bilder. */
 BG.bereit(function () {
   var ziel = document.getElementById('serien-reihe');
   if (!ziel || typeof SERIEN === 'undefined' || !SERIEN.length) return;
   var esc = BG.escapeHtml;
+
+  function gemischt(liste) {
+    var a = liste.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function imShop(b) {
+    return b.imShop !== false && (b.bereitsPostkarte || b.bereitsLesezeichen || b.bereitsKlappkarte || b.bereitsPoster);
+  }
+
+  var reihen = [];
   ziel.innerHTML = SERIEN.map(function (s) {
-    var id = (s.startseite || [])[0];
-    var b = GALERIE_BILDER.filter(function (x) { return x.id === id; })[0] ||
-            GALERIE_BILDER.filter(function (x) { return x.kategorie === s.id; })[0];
-    if (!b) return '';
-    var ziel = s.seite || ('fotogalerie.html#' + s.id.toLowerCase());
-    return '<a class="serie-kachel" href="' + esc(ziel) + '">' +
-      '<img loading="lazy" src="' + esc(BG.klein(b.bild)) + '" ' + BG.bildFallback(b.bild) + ' alt="' + esc(b.alt) + '">' +
+    var alle = GALERIE_BILDER.filter(function (x) { return x.kategorie === s.id; });
+    if (!alle.length) return '';
+    var pool = gemischt(alle.filter(imShop));
+    if (!pool.length) pool = alle.slice(0, 1);
+    // Startbild: das im Admin gewählte erste Serienbild, wenn es im Shop ist
+    var erstes = pool.filter(function (x) { return x.id === (s.startseite || [])[0]; })[0];
+    if (erstes) { pool.splice(pool.indexOf(erstes), 1); pool.unshift(erstes); }
+    reihen.push({ pool: pool, pos: 0 });
+    var b = pool[0];
+    var link = s.seite || ('fotogalerie.html#' + s.id.toLowerCase());
+    return '<a class="serie-kachel" href="' + esc(link) + '">' +
+      '<img class="ist-da" src="' + esc(BG.klein(b.bild)) + '" ' + BG.bildFallback(b.bild) + ' alt="' + esc(b.alt) + '">' +
+      '<img class="ist-weg" alt="" aria-hidden="true">' +
       '<span class="serie-name">' + esc(s.name) + '</span></a>';
   }).join('');
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var kacheln = ziel.querySelectorAll('.serie-kachel');
+  var takt = (typeof STARTSEITE_WECHSEL_SEKUNDEN === 'number' && STARTSEITE_WECHSEL_SEKUNDEN > 0)
+    ? STARTSEITE_WECHSEL_SEKUNDEN * 1000 : 7000;
+  var naechste = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    // reihum die nächste Kachel, die mehr als ein Motiv hat
+    for (var versuch = 0; versuch < reihen.length; versuch++) {
+      var n = naechste; naechste = (naechste + 1) % reihen.length;
+      var r = reihen[n], k = kacheln[n];
+      if (!k || r.pool.length < 2) continue;
+      r.pos = (r.pos + 1) % r.pool.length;
+      var b = r.pool[r.pos];
+      var da = k.querySelector('img.ist-da'), weg = k.querySelector('img.ist-weg');
+      weg.onload = function () {
+        this.classList.remove('ist-weg'); this.classList.add('ist-da');
+        this.alt = b.alt || ''; this.removeAttribute('aria-hidden');
+        da.classList.remove('ist-da'); da.classList.add('ist-weg');
+        da.alt = ''; da.setAttribute('aria-hidden', 'true');
+      };
+      BG.kleinLaden(weg, b.bild);
+      return;
+    }
+  }, takt / 2);
 });
 
 /* ============================================================

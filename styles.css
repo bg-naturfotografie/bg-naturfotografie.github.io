@@ -1668,7 +1668,11 @@ html.sprache-en .nur-en{ display:block; }
   aspect-ratio:3/4; border-radius:var(--radius-foto);
   background:var(--bg-panel-2); color:var(--text-light); text-decoration:none;
 }
-.serie-kachel img{ width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.serie-kachel img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  transition:opacity 1.2s ease, transform .4s;
+}
+.serie-kachel img.ist-weg{ opacity:0; }
 .serie-kachel:hover img{ transform:scale(1.04); }
 .serie-name{
   position:absolute; left:0; right:0; bottom:0;
@@ -1677,10 +1681,16 @@ html.sprache-en .nur-en{ display:block; }
   font-family:'Fraunces', serif; font-size:1.05rem; color:var(--text-light);
 }
 @media (max-width:700px){
-  .serien-reihe{
-    grid-auto-columns:42%; overflow-x:auto; scroll-snap-type:x mandatory;
-    padding-bottom:.4rem; margin-right:calc(-1 * var(--wrap-pad, 0px));
-  }
-  .serie-kachel{ scroll-snap-align:start; }
+  /* Am Handy zwei nebeneinander; bleibt eine übrig, geht sie über
+     die ganze Breite (dann im Querformat). */
+  .serien-reihe{ grid-auto-flow:row; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.7rem; }
+  .serie-kachel:last-child:nth-child(odd){ grid-column:1 / -1; aspect-ratio:16/9; }
 }
 @media (prefers-reduced-motion:reduce){ .serie-kachel img{ transition:none; } }
+
+/* ---- Bühne ohne Bildercollage: Text allein, nicht zu breit ---- */
+@media (min-width:900px){
+  .buehne-inner{ grid-template-columns:minmax(0,1fr); }
+  .buehne-text{ max-width:46rem; }
+}
+.buehne{ padding-bottom:3.5rem; }
