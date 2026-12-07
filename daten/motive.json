@@ -1,6 +1,47 @@
 {
   "motive": [
     {
+      "id": "gartenleben26",
+      "code": "",
+      "kategorie": "Gartenleben",
+      "bild": "/bilder/fotos/1j6a9617_dxo.webp",
+      "art": {
+        "de": "Blaumeise",
+        "en": "blue tit"
+      },
+      "zusatz": {
+        "de": "in Knospen",
+        "en": "on branches"
+      },
+      "alt": {
+        "de": "Eine Blaumeise schaut nach links zu braunen Früchten des Baumes, welcher keine Blätter und nur noch Knospen vor blauem Himmel aufweist.",
+        "en": "A blue tit looks to the left toward the brown fruits of a tree that has no leaves—only buds—set against a blue sky."
+      },
+      "imShop": true,
+      "versteckt": false,
+      "postkarte": {
+        "vorraetig": true,
+        "bestand": 32,
+        "nummer": "M36"
+      },
+      "poster": {
+        "vorraetig": false,
+        "bestand": null
+      },
+      "lesezeichen": {
+        "vorraetig": false,
+        "bestand": null,
+        "nummer": ""
+      },
+      "klappkarte": {
+        "vorraetig": false,
+        "bestand": null,
+        "nummer": ""
+      },
+      "bildLesezeichen": "",
+      "ort": null
+    },
+    {
       "id": "pflanzenleben2",
       "code": "",
       "kategorie": "Pflanzenleben",
@@ -21,7 +62,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -41,6 +83,7 @@
       "ort": {
         "art": "punkt",
         "label": null,
+        "region": "",
         "koordinaten": "53.6128, 9.84963",
         "radius": 2000,
         "polygon": ""
@@ -67,7 +110,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -80,7 +124,8 @@
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "/bilder/lesezeichen/eichhörnchen-fruehling.webp",
       "ort": {
@@ -89,6 +134,7 @@
           "de": "Spielplatz Krupunder",
           "en": "playground Krupunder"
         },
+        "region": "",
         "koordinaten": "53.61249, 9.85187",
         "radius": 2000,
         "polygon": ""
@@ -114,8 +160,9 @@
       "imShop": true,
       "versteckt": false,
       "postkarte": {
-        "vorraetig": false,
-        "bestand": null
+        "vorraetig": true,
+        "bestand": 32,
+        "nummer": "M33"
       },
       "poster": {
         "vorraetig": false,
@@ -128,12 +175,14 @@
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "/bilder/lesezeichen/eichhörnchen-herbst.webp",
       "ort": {
         "art": "punkt",
         "label": null,
+        "region": "",
         "koordinaten": "53.6128, 9.84963",
         "radius": 2000,
         "polygon": ""
@@ -160,7 +209,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -183,6 +233,7 @@
           "de": "Spielplatz Krupunder",
           "en": "playground Krupunder"
         },
+        "region": "",
         "koordinaten": "53.61249, 9.85187",
         "radius": 2000,
         "polygon": ""
@@ -209,7 +260,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -217,7 +269,8 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": true,
@@ -231,6 +284,7 @@
           "de": "An der Schafskoppel",
           "en": "near the sheeps"
         },
+        "region": "",
         "koordinaten": "53.61444, 9.84784",
         "radius": 2000,
         "polygon": ""
@@ -257,7 +311,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -265,7 +320,8 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": true,
@@ -279,6 +335,7 @@
           "de": "Auf dem See",
           "en": "On the lake"
         },
+        "region": "",
         "koordinaten": "53.61381, 9.84868",
         "radius": 2000,
         "polygon": ""
@@ -314,11 +371,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -327,6 +386,7 @@
           "de": "im Wasser schwimmend",
           "en": "swimming on the water"
         },
+        "region": "",
         "koordinaten": "53.613574, 9.848579",
         "radius": 2000,
         "polygon": ""
@@ -362,11 +422,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -375,6 +437,7 @@
           "de": "Hamburger Westen",
           "en": "Hamburg West"
         },
+        "region": "",
         "koordinaten": "",
         "radius": 2000,
         "polygon": "[[53.56588, 9.73595], [53.57465, 9.73869], [53.58199, 9.7514], [53.58791, 9.77337], [53.5873, 9.80049], [53.5873, 9.82967], [53.58872, 9.84135], [53.60034, 9.85886], [53.61053, 9.87259], [53.61502, 9.8925], [53.61828, 9.91997], [53.61481, 9.94228], [53.60749, 9.967], [53.59546, 9.98245], [53.57547, 9.99069], [53.55221, 9.97833], [53.54465, 9.96563], [53.5414, 9.92443], [53.54201, 9.87568], [53.54487, 9.85062], [53.5514, 9.80839], [53.55854, 9.77509], [53.56548, 9.73595]]"
@@ -410,11 +473,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -423,6 +488,7 @@
           "de": "Friedrichshulder See",
           "en": "Friedrichshulder See"
         },
+        "region": "",
         "koordinaten": "53.609464, 9.823733",
         "radius": 2000,
         "polygon": ""
@@ -458,11 +524,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -471,6 +539,7 @@
           "de": "Friedrichshulder See",
           "en": "Friedrichshulder See"
         },
+        "region": "",
         "koordinaten": "53.609383, 9.822356",
         "radius": 2000,
         "polygon": ""
@@ -497,7 +566,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -505,11 +575,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -518,6 +590,7 @@
           "de": "Teich in Halstenbek im Winter",
           "en": "Pond in Halstenbek in winter"
         },
+        "region": "",
         "koordinaten": "53.613876, 9.848697",
         "radius": 2000,
         "polygon": ""
@@ -544,7 +617,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -552,11 +626,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -565,6 +641,7 @@
           "de": "Teich in Halstenbek im Sommer",
           "en": "Pond in Halstenbek in summer"
         },
+        "region": "",
         "koordinaten": "53.6138, 9.848238",
         "radius": 2000,
         "polygon": ""
@@ -591,7 +668,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -599,11 +677,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -612,6 +692,7 @@
           "de": "Friedrichshulder See",
           "en": "Friedrichshulder See"
         },
+        "region": "",
         "koordinaten": "53.60943, 9.822364",
         "radius": 2000,
         "polygon": ""
@@ -652,7 +733,8 @@
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -661,6 +743,7 @@
           "de": "Schottische Küste",
           "en": "Scottish coast"
         },
+        "region": "",
         "koordinaten": "58.640829, -3.026797",
         "radius": 2500,
         "polygon": ""
@@ -687,7 +770,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -695,11 +779,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -708,6 +794,7 @@
           "de": "Friedrichshulder See",
           "en": "Friedrichshulder See"
         },
+        "region": "",
         "koordinaten": "53.60943, 9.822364",
         "radius": 2000,
         "polygon": ""
@@ -734,7 +821,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -747,7 +835,8 @@
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -756,6 +845,7 @@
           "de": "Himmelmoor",
           "en": "Himmelmoor"
         },
+        "region": "",
         "koordinaten": "53.74068, 9.86683",
         "radius": 2000,
         "polygon": ""
@@ -782,7 +872,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -790,11 +881,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -803,6 +896,7 @@
           "de": "Am Bocksberger Moor",
           "en": "By the Bocksberg moor"
         },
+        "region": "",
         "koordinaten": "53.61409, 9.84706",
         "radius": 2000,
         "polygon": ""
@@ -838,11 +932,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -851,6 +947,7 @@
           "de": "Halstenbek und Schenefeld Grenze",
           "en": "Halstenbek / Schenefeld border"
         },
+        "region": "",
         "koordinaten": "53.61304, 9.8486",
         "radius": 2000,
         "polygon": ""
@@ -877,7 +974,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -885,11 +983,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -898,6 +998,7 @@
           "de": "Halstenbek, Trampelpfad",
           "en": "Halstenbek, footpath"
         },
+        "region": "",
         "koordinaten": "53.61286, 9.84956",
         "radius": 2000,
         "polygon": ""
@@ -924,7 +1025,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -932,11 +1034,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -945,6 +1049,7 @@
           "de": "Halstenbek, Trampelpfad",
           "en": "Halstenbek, footpath"
         },
+        "region": "",
         "koordinaten": "53.61286, 9.84956",
         "radius": 2000,
         "polygon": ""
@@ -971,7 +1076,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -979,11 +1085,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -992,6 +1100,7 @@
           "de": "Wiese beim Blocksberger Moor",
           "en": "Meadow by the Blocksberg moor"
         },
+        "region": "",
         "koordinaten": "53.61457, 9.84683",
         "radius": 2000,
         "polygon": ""
@@ -1018,7 +1127,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -1026,11 +1136,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1039,6 +1151,7 @@
           "de": "vor dem Friedrichshulder See",
           "en": "In front of Friedrichshulder See"
         },
+        "region": "",
         "koordinaten": "53.60933, 9.82227",
         "radius": 2000,
         "polygon": ""
@@ -1064,8 +1177,9 @@
       "imShop": true,
       "versteckt": false,
       "postkarte": {
-        "vorraetig": false,
-        "bestand": 0
+        "vorraetig": true,
+        "bestand": 32,
+        "nummer": "M35"
       },
       "poster": {
         "vorraetig": false,
@@ -1088,6 +1202,7 @@
           "de": "vor Baumschulen, Halstenbek",
           "en": "By the tree nurseries, Halstenbek"
         },
+        "region": "",
         "koordinaten": "53.61482, 9.84667",
         "radius": 2000,
         "polygon": ""
@@ -1123,7 +1238,8 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": true,
@@ -1137,6 +1253,7 @@
           "de": "An der LSE",
           "en": "By the LSE"
         },
+        "region": "",
         "koordinaten": "53.61101, 9.80525",
         "radius": 2000,
         "polygon": ""
@@ -1172,11 +1289,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1185,6 +1304,7 @@
           "de": "Am Ahornweg Halstenbek1",
           "en": "Ahornweg, Halstenbek1"
         },
+        "region": "",
         "koordinaten": "53.61243, 9.85308",
         "radius": 2000,
         "polygon": ""
@@ -1211,7 +1331,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -1219,11 +1340,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1232,6 +1355,7 @@
           "de": "Am Friedrichshulder See2",
           "en": "By Friedrichshulder See2"
         },
+        "region": "",
         "koordinaten": "53.61022, 9.82328",
         "radius": 2000,
         "polygon": ""
@@ -1267,11 +1391,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1280,6 +1406,7 @@
           "de": "versteckter Pfad",
           "en": "Hidden path"
         },
+        "region": "",
         "koordinaten": "53.612, 9.8533",
         "radius": 2000,
         "polygon": ""
@@ -1315,11 +1442,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1328,6 +1457,7 @@
           "de": "versteckter Pfad",
           "en": "Hidden path"
         },
+        "region": "",
         "koordinaten": "53.612, 9.8533",
         "radius": 2000,
         "polygon": ""
@@ -1354,7 +1484,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -1362,11 +1493,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1375,6 +1508,7 @@
           "de": "Am Pferdehof",
           "en": "By the horse farm"
         },
+        "region": "",
         "koordinaten": "53.6086, 9.82483",
         "radius": 2000,
         "polygon": ""
@@ -1400,8 +1534,9 @@
       "imShop": true,
       "versteckt": false,
       "postkarte": {
-        "vorraetig": false,
-        "bestand": 0
+        "vorraetig": true,
+        "bestand": 32,
+        "nummer": "M34"
       },
       "poster": {
         "vorraetig": false,
@@ -1409,7 +1544,8 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": true,
@@ -1423,6 +1559,7 @@
           "de": "Am Schack-See",
           "en": "By the Schack-See"
         },
+        "region": "",
         "koordinaten": "53.59253, 9.84181",
         "radius": 2000,
         "polygon": ""
@@ -1458,11 +1595,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1471,6 +1610,7 @@
           "de": "Voßbargweide",
           "en": "Voßbargweide"
         },
+        "region": "",
         "koordinaten": "53.60864, 9.80956",
         "radius": 2000,
         "polygon": ""
@@ -1506,11 +1646,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1519,6 +1661,7 @@
           "de": "Nahe des Wildgeheges Klövensteen",
           "en": "Near the Klövensteen wildlife park"
         },
+        "region": "",
         "koordinaten": "53.59815, 9.74716",
         "radius": 2000,
         "polygon": ""
@@ -1545,7 +1688,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -1553,11 +1697,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1566,6 +1712,7 @@
           "de": "Zwischen Wiesen und Feldern Schenefeld",
           "en": "Between meadows and fields, Schenefeld"
         },
+        "region": "",
         "koordinaten": "53.60881, 9.80292",
         "radius": 2000,
         "polygon": ""
@@ -1592,7 +1739,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -1600,11 +1748,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1613,6 +1763,7 @@
           "de": "vor dem Friedrichshulder See",
           "en": "In front of Friedrichshulder See"
         },
+        "region": "",
         "koordinaten": "53.60933, 9.82227",
         "radius": 2000,
         "polygon": ""
@@ -1639,7 +1790,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -1647,7 +1799,8 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": true,
@@ -1661,6 +1814,7 @@
           "de": "In der Ahornwegkurve",
           "en": "In the Ahornweg bend"
         },
+        "region": "",
         "koordinaten": "53.61256, 9.85278",
         "radius": 2000,
         "polygon": ""
@@ -1687,7 +1841,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -1695,11 +1850,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1708,6 +1865,7 @@
           "de": "In der Ahornwegkurve",
           "en": "In the Ahornweg bend"
         },
+        "region": "",
         "koordinaten": "53.61256, 9.85278",
         "radius": 2000,
         "polygon": ""
@@ -1743,11 +1901,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1756,6 +1916,7 @@
           "de": "Am Weg bei den Baumschulen",
           "en": "On the path by the tree nurseries"
         },
+        "region": "",
         "koordinaten": "53.61518, 9.84667",
         "radius": 2000,
         "polygon": ""
@@ -1796,7 +1957,8 @@
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1805,6 +1967,7 @@
           "de": "Schottische Küste",
           "en": "Scottish coast"
         },
+        "region": "",
         "koordinaten": "58.640829, -3.026797",
         "radius": 2500,
         "polygon": ""
@@ -1840,11 +2003,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1889,11 +2054,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1902,6 +2069,7 @@
           "de": "Auf dem Spielplatz",
           "en": "At the playground"
         },
+        "region": "",
         "koordinaten": "53.61263, 9.85239",
         "radius": 2000,
         "polygon": ""
@@ -1928,7 +2096,8 @@
       "versteckt": false,
       "postkarte": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "poster": {
         "vorraetig": false,
@@ -1941,7 +2110,8 @@
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1950,6 +2120,7 @@
           "de": "Auf dem Spielplatz",
           "en": "At the playground"
         },
+        "region": "",
         "koordinaten": "53.61263, 9.85239",
         "radius": 2000,
         "polygon": ""
@@ -1990,7 +2161,8 @@
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -1999,6 +2171,7 @@
           "de": "Hamburger Westen",
           "en": "Hamburg West"
         },
+        "region": "",
         "koordinaten": "",
         "radius": 2000,
         "polygon": "[[53.56588, 9.73595], [53.57465, 9.73869], [53.58199, 9.7514], [53.58791, 9.77337], [53.5873, 9.80049], [53.5873, 9.82967], [53.58872, 9.84135], [53.60034, 9.85886], [53.61053, 9.87259], [53.61502, 9.8925], [53.61828, 9.91997], [53.61481, 9.94228], [53.60749, 9.967], [53.59546, 9.98245], [53.57547, 9.99069], [53.55221, 9.97833], [53.54465, 9.96563], [53.5414, 9.92443], [53.54201, 9.87568], [53.54487, 9.85062], [53.5514, 9.80839], [53.55854, 9.77509], [53.56548, 9.73595]]"
@@ -2039,7 +2212,8 @@
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -2048,6 +2222,7 @@
           "de": "Im Waldstück am See",
           "en": "In the woods by the lake"
         },
+        "region": "",
         "koordinaten": "53.61393, 9.84892",
         "radius": 2000,
         "polygon": ""
@@ -2083,7 +2258,8 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": true,
@@ -2097,6 +2273,7 @@
           "de": "Blocksberger Moor Kreuzung",
           "en": "Blocksberg moor crossing"
         },
+        "region": "",
         "koordinaten": "53.61308, 9.84817",
         "radius": 2000,
         "polygon": ""
@@ -2132,11 +2309,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -2145,6 +2324,7 @@
           "de": "Im Waldstück am See",
           "en": "In the woods by the lake"
         },
+        "region": "",
         "koordinaten": "53.61393, 9.84892",
         "radius": 2000,
         "polygon": ""
@@ -2180,11 +2360,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -2193,6 +2375,7 @@
           "de": "Im Schnaakenmoor",
           "en": "In the Schnaakenmoor"
         },
+        "region": "",
         "koordinaten": "53.6051, 9.75957",
         "radius": 2000,
         "polygon": ""
@@ -2243,6 +2426,7 @@
           "de": "Am Fußballfeld",
           "en": "By the football pitch"
         },
+        "region": "",
         "koordinaten": "53.61295, 9.85151",
         "radius": 2000,
         "polygon": ""
@@ -2283,7 +2467,8 @@
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -2292,6 +2477,7 @@
           "de": "Parkplatz im Klövensteen",
           "en": "Car park in the Klövensteen"
         },
+        "region": "",
         "koordinaten": "53.60763, 9.79896",
         "radius": 2000,
         "polygon": ""
@@ -2327,11 +2513,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -2340,6 +2528,7 @@
           "de": "Am Feldesrand",
           "en": "At the edge of a field"
         },
+        "region": "",
         "koordinaten": "53.60878, 9.80491",
         "radius": 2000,
         "polygon": ""
@@ -2380,7 +2569,8 @@
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -2389,6 +2579,7 @@
           "de": "Fischbeker Heide",
           "en": "Fischbek Heath"
         },
+        "region": "",
         "koordinaten": "53.45539, 9.84195",
         "radius": 1554,
         "polygon": ""
@@ -2424,11 +2615,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -2437,6 +2630,7 @@
           "de": "Ahornweg",
           "en": "Ahornweg"
         },
+        "region": "",
         "koordinaten": "53.61229, 9.85326",
         "radius": 2000,
         "polygon": ""
@@ -2472,11 +2666,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -2485,6 +2681,7 @@
           "de": "Halstenbek und Schenefeld Grenze",
           "en": "Halstenbek / Schenefeld border"
         },
+        "region": "",
         "koordinaten": "53.61304, 9.8486",
         "radius": 2000,
         "polygon": ""
@@ -2520,11 +2717,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -2533,6 +2732,7 @@
           "de": "Am Islandpferdehof",
           "en": "By the Icelandic horse farm"
         },
+        "region": "",
         "koordinaten": "53.6069, 9.80855",
         "radius": 2000,
         "polygon": ""
@@ -2568,11 +2768,13 @@
       },
       "lesezeichen": {
         "vorraetig": false,
-        "bestand": 0
+        "bestand": 0,
+        "nummer": ""
       },
       "klappkarte": {
         "vorraetig": false,
-        "bestand": null
+        "bestand": null,
+        "nummer": ""
       },
       "bildLesezeichen": "",
       "ort": {
@@ -2581,6 +2783,7 @@
           "de": "vor dem Friedrichshulder See",
           "en": "In front of Friedrichshulder See"
         },
+        "region": "",
         "koordinaten": "53.60933, 9.82227",
         "radius": 2000,
         "polygon": ""
