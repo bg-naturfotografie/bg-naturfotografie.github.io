@@ -941,6 +941,108 @@ singletons:
       value_type: float
       min: 0
       step: 0.01
+  - name: marktpreise
+    label: Marktpreise (gelten im Shop nur mit Gutscheincode „Marktpreise“)
+    widget: object
+    required: false
+    hint: 'Dieselben Preise wie am Marktstand. Wer einen Gutscheincode der Art „Marktpreise“ einlöst, zahlt im Shop diese Staffel statt der normalen. Poster bleiben beim Shoppreis.'
+    fields:
+    - name: postkarte
+      label: Postkarten
+      widget: list
+      label_singular: Stufe
+      summary: '{{fields.abMenge}} Stück für {{fields.fuer}} €'
+      fields:
+      - name: abMenge
+        label: Stück
+        widget: number
+        value_type: int
+        min: 1
+      - name: fuer
+        label: zusammen für (€)
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+    - name: lesezeichen
+      label: Lesezeichen
+      widget: list
+      label_singular: Stufe
+      summary: '{{fields.abMenge}} Stück für {{fields.fuer}} €'
+      fields:
+      - name: abMenge
+        label: Stück
+        widget: number
+        value_type: int
+        min: 1
+      - name: fuer
+        label: zusammen für (€)
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+    - name: klappkarte
+      label: Klappkarten
+      widget: list
+      label_singular: Stufe
+      summary: '{{fields.abMenge}} Stück für {{fields.fuer}} €'
+      fields:
+      - name: abMenge
+        label: Stück
+        widget: number
+        value_type: int
+        min: 1
+      - name: fuer
+        label: zusammen für (€)
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+  - name: gutscheine
+    label: Gutscheincodes
+    widget: list
+    required: false
+    label_singular: Gutschein
+    summary: '{{fields.name}} · {{fields.art}} · bis {{fields.gueltigBis}}'
+    hint: 'NEUE Codes bitte über den Knopf „🎟 Gutscheine“ unten links anlegen (admin/gutscheine.html): Nur dort wird der Code verschlüsselt eingetragen. Hier kannst du Codes ausschalten, das Ablaufdatum ändern oder löschen.'
+    fields:
+    - name: name
+      label: Wofür (nur für dich)
+      widget: string
+    - name: art
+      label: Art
+      widget: select
+      options:
+      - label: Marktpreise
+        value: marktpreise
+      - label: Prozent auf die Ware
+        value: prozent
+    - name: prozent
+      label: Prozent (nur bei Art „Prozent“)
+      widget: number
+      value_type: float
+      min: 0
+      max: 90
+      required: false
+    - name: gueltigBis
+      label: Gültig bis einschließlich (leer = unbegrenzt)
+      widget: datetime
+      type: date
+      format: YYYY-MM-DD
+      required: false
+    - name: aktiv
+      label: Aktiv
+      widget: boolean
+      default: true
+      required: false
+    - name: anfang
+      label: Code beginnt mit
+      widget: string
+      required: false
+      hint: Nur zur Erinnerung, die ersten zwei Zeichen.
+    - name: pruefwert
+      label: Prüfwert (nicht ändern)
+      widget: hidden
   - name: produktbilder
     label: Produktfotos
     widget: object
@@ -1672,6 +1774,20 @@ singletons:
       - name: en
         label: English
         widget: text
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
+          „⚠ Übersetzung fehlt“.
+    - name: gutscheinFrage
+      label: 'Kasse: Aufklapper Gutscheincode'
+      widget: object
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: true
+      - name: en
+        label: English
+        widget: string
         required: false
         hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
           „⚠ Übersetzung fehlt“.

@@ -229,6 +229,32 @@ Stand. Die Nummern stehen auch im Motiv-Formular bei Postkarte,
 Lesezeichen und Klappkarte; der alte Code M-01 … bleibt nur zum
 Nachschauen stehen.
 
+### Gutscheincodes (Knopf „🎟 Gutscheine“ unten links)
+
+Seit 07.12.2026. Zwei Arten:
+
+- **Marktpreise**: Im Shop gelten dieselben Preise wie am Stand
+  (Postkarten/Lesezeichen 1 = 2 €, 3 = 5 €, 4 = 6,50 €, 5 = 7,50 €;
+  Klappkarten 1 = 3 €, 2 = 5 €). Ändern unter „Shop: Preise & Versand“
+  → „Marktpreise“. Poster und Downloads bleiben beim Shoppreis.
+- **Prozent**: z. B. 10 % auf alle Produkte, nicht auf den Versand.
+
+Anlegen: „🎟 Gutscheine“ → Art wählen → Code ausdenken oder
+„🎲 Vorschlag“ → optional „gültig bis“ → „Gutschein anlegen“. Danach
+zeigt die Seite den Code, einen Link, der ihn gleich einlöst
+(`…/produkte-bestellen.html?code=CODE`), und einen fertigen Text für
+den WhatsApp-Status. **Code notieren**: In der Datei steht nur ein
+verschlüsselter Prüfwert und „beginnt mit …“, nicht der Code selbst.
+Ausschalten oder löschen: auf derselben Seite oder im Admin unter
+„Shop: Preise & Versand“ → „Gutscheincodes“.
+
+Versandkostenfrei ab 30 € zählt der Betrag **nach** Gutschein. In deiner
+Bestellmail stehen der Code im Betreff, oben bei „Gutschein:“ und in der
+Produktliste. Ehrlich: Eine Webseite ohne eigenen Server kann einen Code
+nie ganz absichern. Wer sich auskennt, könnte Preise im Browser
+verändern. Deshalb vor dem Verschicken kurz prüfen, ob Code und Betrag
+passen.
+
 ### Ort auf der Karte
 
 Die Karte zeigt über der Karte Ortsknöpfe („Halstenbek“, „Schenefeld“,

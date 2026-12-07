@@ -102,6 +102,10 @@ export default {
     const zahlweg = d.zahlweg === 'bar' ? 'bar' : 'ueberweisung';   // PayPal seit 19.11.2026 abgeschaltet
     const liefer = sauber(d.lieferart, 80) || 'Versand';
     const en = d.sprache === 'en';
+    /* Gutschein (seit Dez. 2026): nur ein Hinweistext wie
+       „MARKT26 · Marktpreise“. Die Preise in den Positionen sind
+       schon die Gutschein-Preise. Fehlt das Feld, passiert nichts. */
+    const gutschein = sauber(d.gutschein, 60);
 
     const positionen = (Array.isArray(d.positionen) ? d.positionen : []).slice(0, MAX_POSITIONEN).map(p => ({
       menge: Math.max(1, Math.min(99, parseInt(p.menge, 10) || 1)),
@@ -167,6 +171,7 @@ export default {
       T('Bestellnummer: ', 'Order number: ') + nr + '\n' +
       T('Lieferung: ', 'Delivery: ') + liefer + '\n\n' +
       posText + '\n' +
+      (gutschein ? T('Gutschein: ', 'Voucher: ') + gutschein + '\n' : '') +
       (versand ? T('Versand: ', 'Shipping: ') + euro(versand) + '\n' : '') +
       T('Gesamt: ', 'Total: ') + euro(gesamt) + '\n' +
       T('Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.', 'No VAT is charged under § 19 UStG (small business).') + '\n\n' +
@@ -182,6 +187,7 @@ export default {
       '<p>' + T('vielen Dank für deine Bestellung! Hier noch einmal alles zum Nachlesen.', 'thank you for your order! Here is everything again for your records.') + '</p>' +
       '<p><strong>' + T('Bestellnummer', 'Order number') + ': ' + nr + '</strong><br>' + T('Lieferung', 'Delivery') + ': ' + esc(liefer) + '</p>' +
       '<table cellpadding="4" style="border-collapse:collapse;width:100%">' + posHtml +
+      (gutschein ? '<tr><td></td><td>' + T('Gutschein', 'Voucher') + ': ' + esc(gutschein) + '</td><td></td></tr>' : '') +
       (versand ? '<tr><td></td><td>' + T('Versand', 'Shipping') + '</td><td style="text-align:right">' + euro(versand) + '</td></tr>' : '') +
       '<tr><td></td><td><strong>' + T('Gesamt', 'Total') + '</strong></td><td style="text-align:right"><strong>' + euro(gesamt) + '</strong></td></tr></table>' +
       '<p style="font-size:13px;color:#555">' + T('Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.', 'No VAT is charged under § 19 UStG (small business).') + '</p>' +

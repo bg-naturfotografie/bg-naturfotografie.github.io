@@ -301,6 +301,18 @@
       }).sort(function (a, b) { return a.abMenge - b.abMenge; });
     });
     global.STAFFEL = staffel;
+    // Marktpreise: gelten im Shop nur mit einem Gutscheincode der Art
+    // „Marktpreise“ (Admin → Shop → Marktpreise / Gutscheine).
+    var markt = {};
+    Object.keys(json.marktpreise || {}).forEach(function (typ) {
+      var stufen = (json.marktpreise[typ] || []).map(function (s) {
+        return { abMenge: Number(s.abMenge), fuer: Number(s.fuer) };
+      }).filter(function (s) { return s.abMenge > 0; })
+        .sort(function (a, b) { return a.abMenge - b.abMenge; });
+      if (stufen.length) markt[typ] = stufen;
+    });
+    global.MARKT_STAFFEL = markt;
+    global.GUTSCHEINE = (json.gutscheine || []).filter(function (g) { return g && g.pruefwert; });
     global.STAFFEL_GRUPPEN = json.kartenMischbar ? { karten: ['postkarte', 'lesezeichen'] } : {};
     global.MAX_MENGE = Number(json.maxMenge) || 50;
     var v = json.versand || {};

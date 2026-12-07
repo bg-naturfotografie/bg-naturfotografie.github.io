@@ -197,6 +197,10 @@
     "barText": {
       "de": "Nur bei Abholung. Passend wäre schön, Wechselgeld habe ich aber dabei.",
       "en": "Only for pick-up. Exact change is nice — but I'll bring change anyway."
+    },
+    "gutscheinFrage": {
+      "de": "Hast du einen Gutscheincode?",
+      "en": "Do you have a voucher code?"
     }
   },
   "laeden": {

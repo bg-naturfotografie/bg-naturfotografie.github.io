@@ -136,3 +136,14 @@ Seit 19.06.2026 muss jeder Onlineshop einen Knopf **„Vertrag widerrufen“** h
 - **AGB geändert?** Dann muss auch das PDF neu: `agb.html` im Browser öffnen → Drucken → „Als PDF speichern“ → auf GitHub in den Ordner `dokumente/` hochladen und `agb-und-widerruf.pdf` ersetzen. (Oder sag Claude Bescheid.)
 - **IBAN ändern:** nur bei Cloudflare (Schritt 12). Zusätzlich wie gehabt den verschlüsselten Block in `danke.html` mit `zahlungsdaten-verschluesseln.html` erneuern.
 - **Ausschalten:** in `produkte-bestellen.html` die beiden Werte wieder leeren (`''`).
+
+## Update 07.12.2026: Gutschein in der Kundenmail (freiwillig)
+
+Der Shop schickt jetzt bei eingelöstem Gutschein den Code mit. Damit er
+auch in der Kundenmail steht, einmal den Worker aktualisieren:
+Cloudflare → Workers & Pages → `bestellmail` → **Edit code** → alles
+ersetzen durch den Inhalt von `werkzeuge/cloudflare-bestellmail.js` →
+**Deploy**. Einstellungen und Secrets bleiben erhalten. Machst du das
+nicht, funktioniert alles trotzdem: Die Kundenmail zeigt dann die
+Gutschein-Preise, nur ohne die Zeile „Gutschein: …“.
+

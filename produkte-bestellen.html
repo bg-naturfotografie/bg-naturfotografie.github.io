@@ -636,6 +636,33 @@
   .versand-hinweis{ font-size:.8rem; color:var(--text-muted); margin:.4rem 0 0; }
   .versand-hinweis b{ color:var(--accent-soft); font-weight:500; }
 
+  /* Gutscheincode (Kasse + Schublade) und Hinweis über dem Raster */
+  .gutschein-feld{ margin-top:.8rem; font-size:.84rem; }
+  .gutschein-feld summary{ cursor:pointer; color:var(--accent-soft); list-style:none; }
+  .gutschein-feld summary::-webkit-details-marker{ display:none; }
+  .gutschein-zeile{ display:flex; gap:.5rem; margin-top:.5rem; }
+  .gutschein-zeile input{
+    flex:1 1 auto; min-width:0; text-transform:uppercase; letter-spacing:.06em;
+    font-family:'JetBrains Mono', monospace; font-size:.9rem;
+    padding:.5rem .7rem; border:1px solid var(--line-strong); border-radius:8px;
+    background:transparent; color:var(--text-light);
+  }
+  .gutschein-zeile button{
+    border:1px solid var(--accent); background:var(--accent); color:var(--bg-deep);
+    border-radius:8px; padding:.5rem .9rem; cursor:pointer; font:inherit; font-weight:500;
+  }
+  .gutschein-meldung{ margin:.4rem 0 0; font-size:.8rem; color:var(--text-muted); }
+  .gutschein-meldung.ok{ color:#7fae86; }
+  .gutschein-meldung.fehler{ color:#d98b6a; }
+  .gutschein-weg{ background:none; border:0; padding:0; margin-left:.4rem; color:var(--text-muted); text-decoration:underline; cursor:pointer; font:inherit; }
+  .summe-zeile.gutschein span:last-child{ color:#7fae86; }
+  .gutschein-band{
+    margin:0 0 .9rem; padding:.6rem .9rem; border-radius:10px;
+    border:1px solid rgba(127,174,134,.45); background:rgba(127,174,134,.12);
+    color:var(--text-light); font-size:.88rem;
+  }
+  .gutschein-band[hidden]{ display:none; }
+
   /* ============================================================
      ANFRAGEFORMULAR (unverändert übernommen)
      ============================================================ */
@@ -978,6 +1005,9 @@
   </div>
 
   <div class="wrap">
+    <!-- Erscheint nur, wenn ein Gutscheincode aktiv ist (z. B. über
+         den Link aus dem WhatsApp-Status: produkte-bestellen.html?code=…) -->
+    <p class="gutschein-band" id="gutschein-band" role="status" hidden></p>
     <div class="sk-kopf">
       <p class="sk-preise" id="shop-produkt-info"></p>
       <p class="shop-treffer" id="shop-treffer" role="status" aria-live="polite"></p>
@@ -1173,8 +1203,17 @@
         <ul class="auswahl-liste" id="auswahl-liste"></ul>
         <p class="auswahl-leer" id="auswahl-leer" data-en="Your basket is empty — tap the round + on a motif.">Dein Warenkorb ist leer — tippe bei einem Motiv auf das runde +.</p>
         <div class="auswahl-summe" id="auswahl-summe"></div>
+        <details class="gutschein-feld" id="af-gutschein">
+          <summary data-txt="shop.gutscheinFrage">Hast du einen Gutscheincode?</summary>
+          <div class="gutschein-zeile">
+            <input type="text" class="gutschein-eingabe" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Gutscheincode" data-en-aria-label="Voucher code" placeholder="CODE">
+            <button type="button" class="gutschein-einloesen" data-en="Redeem">Einlösen</button>
+          </div>
+          <p class="gutschein-meldung" aria-live="polite"></p>
+        </details>
       </div>
       <input type="hidden" name="Ausgewählte Produkte" id="auswahl-hidden-field" value="">
+      <input type="hidden" name="Gutschein" id="af-gutschein" value="keiner">
       <input type="hidden" name="Bestellnummer" id="af-bestellnummer" value="">
       <!-- Ergebnis der automatischen Kundenmail (siehe BESTELLMAIL unten).
            Steht in deiner Formspree-Mail als „Kundenmail: …“. -->
@@ -1420,6 +1459,14 @@
   </div>
   <ul class="auswahl-liste" id="sk-korb-liste"></ul>
   <div class="auswahl-summe" id="sk-korb-summe"></div>
+  <details class="gutschein-feld" id="sk-gutschein">
+    <summary data-txt="shop.gutscheinFrage">Hast du einen Gutscheincode?</summary>
+    <div class="gutschein-zeile">
+      <input type="text" class="gutschein-eingabe" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Gutscheincode" data-en-aria-label="Voucher code" placeholder="CODE">
+      <button type="button" class="gutschein-einloesen" data-en="Redeem">Einlösen</button>
+    </div>
+    <p class="gutschein-meldung" aria-live="polite"></p>
+  </details>
   <div class="sk-schublade-fuss">
     <button type="button" class="btn btn-outline" data-schliessen data-en="Keep browsing">Weiter stöbern</button>
     <a class="btn btn-fill" href="#kasse" id="sk-schublade-weiter" data-kasse-oeffnen data-en="Checkout">Zur Kasse</a>
@@ -1486,6 +1533,8 @@ BG.bereit(function () {
      zahlt damit den 3er-Paketpreis (3 für 5 €) auf alle drei.
      ============================================================ */
   var auswahl = [];
+  /* Eingelöster Gutschein (siehe GUTSCHEINCODES ganz unten) oder null */
+  var GUTSCHEIN = null;
 
   function findePosition(key) {
     for (var i = 0; i < auswahl.length; i++) {
@@ -1617,6 +1666,19 @@ BG.bereit(function () {
      gemischten Postkarten + Lesezeichen.
      Beispiel 2 Postkarten + 1 Lesezeichen: 3,33 € + 1,67 € = 5,00 € */
   function zeilenSumme(pos) {
+    /* Prozent-Gutschein: je Zeile auf ganze Cent gerundet, damit
+       Zeilen, Summe und Kundenmail exakt zusammenpassen. */
+    var brutto = zeilenSummeOhneRabatt(pos);
+    if (!GUTSCHEIN || GUTSCHEIN.art !== 'prozent') { return brutto; }
+    return Math.round(brutto * (100 - GUTSCHEIN.prozent)) / 100;
+  }
+  /* Typsumme VOR dem Prozent-Gutschein (für die Staffelzeilen). */
+  function typSummeOhneRabatt(typ) {
+    return auswahl.reduce(function (n, pos) {
+      return n + (pos.typ === typ ? zeilenSummeOhneRabatt(pos) : 0);
+    }, 0);
+  }
+  function zeilenSummeOhneRabatt(pos) {
     if (pos.typ === 'download') { return PREISE.download * pos.menge; }
     if (pos.typ === 'sticker') { return (pos.festpreis || 0) * pos.menge; }
     var gruppe = gruppeVon(pos.typ);
@@ -1853,6 +1915,7 @@ BG.bereit(function () {
     /* ---- Zusammenfassung mit Staffelpreisen ---- */
     var zeilen = '';
     var gesamt = 0;
+    var bruttoGesamt = 0;
     /* Anzeigenamen der Typen — auch für gemischte Gruppenzeilen. */
     var NAME = {
       postkarte: BG.t('Postkarten', 'Postcards'), poster: 'Poster ' + POSTER_FORMAT, lesezeichen: BG.t('Lesezeichen', 'Bookmarks'),
@@ -1873,6 +1936,8 @@ BG.bereit(function () {
         .map(function (t) { return NAME[t]; }).join(' & ');
       /* Summe über alle Typen der Gruppe (Cent-genau, siehe typSumme). */
       var summe = gruppe.reduce(function (n, t) { return n + typSumme(t, gesamtMenge(t)); }, 0);
+      var summeAnzeige = gruppe.reduce(function (n, t) { return n + typSummeOhneRabatt(t); }, 0);
+      bruttoGesamt += summeAnzeige;
       var label;
       if (typ === 'sticker') {
         label = menge + ' × ' + name;
@@ -1885,8 +1950,11 @@ BG.bereit(function () {
         label = menge + ' × ' + name + ' · ' + stufeKurz(aktiveStufe(typ, menge));
       }
       gesamt += summe;
-      zeilen += '<span class="summe-zeile"><span>' + label + '</span><span>' + euro(summe) + '</span></span>';
+      zeilen += '<span class="summe-zeile"><span>' + label + '</span><span>' + euro(summeAnzeige) + '</span></span>';
     });
+    /* Gutschein-Zeile: Prozent zieht ab, Marktpreise zeigen die Ersparnis */
+    var gutscheinZeile = gutscheinZusammenfassung(bruttoGesamt, gesamt);
+    zeilen += gutscheinZeile.html;
 
     var hinweise = '';
     /* Wortformen für den "Noch X mehr"-Hinweis: [Einzahl, Mehrzahl].
@@ -1981,9 +2049,12 @@ BG.bereit(function () {
       var satz = stufe
         ? (stufeGlatt(stufe) ? stufeKurz(stufe) : 'Staffel ' + stufeKurz(stufe))
         : 'je ' + euro(stueckPreis(pos.typ, pos.menge, pos));
+      if (GUTSCHEIN && GUTSCHEIN.art === 'prozent') { satz += ' −' + String(GUTSCHEIN.prozent).replace('.', ',') + ' %'; }
       return pos.menge + '× ' + pos.motiv + ' — ' + pos.bezeichnung + ' (' + satz + ' = ' + euro(zeilenSumme(pos)) + ')';
     }).join('\n');
 
+    if (gutscheinZeile.text) { text += '\n\n' + gutscheinZeile.text; }
+    document.getElementById('af-gutschein').value = gutscheinZeile.text || 'keiner';
     text += '\n\nZwischensumme: ' + euro(gesamt);
     if (zustand.lieferart === 'abholung') {
       text += '\nVersand: entfällt (Abholung in Halstenbek)';
@@ -3267,12 +3338,13 @@ BG.bereit(function () {
 
       /* Betreff: im Postfach sofort sichtbar, was zu tun ist */
       document.getElementById('anfrage-subject').value = '[BESTELLUNG ' + nr + '] ' + euro(gesamt) + ' · ' +
-        (zahlEl ? zahlEl.value : '') + ' · ' + lieferText(z, liefEl) + ' — BG Naturfotografie';
+        (zahlEl ? zahlEl.value : '') + ' · ' + lieferText(z, liefEl) + (GUTSCHEIN ? ' · Gutschein ' + GUTSCHEIN.code : '') + ' — BG Naturfotografie';
 
       /* Kopf der Mail mit allen Eckdaten, danach die Positionen */
       var kopf = 'VERBINDLICHE BESTELLUNG ' + nr + '\n' +
         'Lieferung: ' + (z.hatPhysisches ? lieferText(z, liefEl) : 'entfällt (nur Downloads)') + '\n' +
         'Zahlweg: ' + (zahlEl ? zahlEl.value : '') + '\n' +
+        (GUTSCHEIN ? 'Gutschein: ' + document.getElementById('af-gutschein').value + '\n' : '') +
         'Gesamt: ' + gesamt.toFixed(2).replace('.', ',') + ' €\n\n' +
         'Ausgewählte Produkte:\n' + document.getElementById('auswahl-hidden-field').value + '\n\n';
       var anmerkung = nachrichtEl.value.indexOf('VERBINDLICHE BESTELLUNG') === 0 ? nachrichtEl.value.split('\n\n').slice(-1)[0] : nachrichtEl.value;
@@ -3295,6 +3367,7 @@ BG.bereit(function () {
         zahlweg: z.zahlweg || 'ueberweisung',
         versand: versandKosten(warenwertMail, z.lieferart),
         sprache: BG.sprache === 'en' ? 'en' : 'de',
+        gutschein: GUTSCHEIN ? gutscheinKurz() : '',
         positionen: auswahl.map(function (pos) {
           return { menge: pos.menge, text: [pos.motiv, pos.bezeichnung].filter(Boolean).join(' · '), summe: zeilenSumme(pos) };
         })
@@ -3510,7 +3583,8 @@ BG.bereit(function () {
 
   /* Staffel-Tabelle im Aufklapper "Preise, Staffelrabatt & Versand"
      und Druckpartner-Namen aus daten/shop.json einsetzen */
-  (function preisInfosAusDaten() {
+  preisInfosAusDaten();
+  function preisInfosAusDaten() {
     var cols = document.getElementById('staffel-cols');
     if (cols) {
       cols.innerHTML = ['postkarte', 'poster', 'lesezeichen', 'klappkarte'].map(function (typ) {
@@ -3546,7 +3620,186 @@ BG.bereit(function () {
         'Alles wird vorab in Auflage gedruckt: Postkarten bei ' + DRUCKPARTNER.postkarte + ', ' + POSTER_FORMAT + '-Poster als Fotoabzug bei ' + DRUCKPARTNER.poster + ', Lesezeichen bei ' + DRUCKPARTNER.lesezeichen + ', Klappkarten (stets mit eigenem Umschlag) bei ' + (DRUCKPARTNER.klappkarte || DRUCKPARTNER.postkarte) + '. Verpackt und verschickt wird alles von mir aus Halstenbek — die Druckereien bekommen deine Daten nie zu sehen.',
         'Everything is printed in advance in runs: postcards by ' + DRUCKPARTNER.postkarte + ', ' + POSTER_FORMAT + ' posters as photo prints by ' + DRUCKPARTNER.poster + ', bookmarks by ' + DRUCKPARTNER.lesezeichen + ', folded cards (always with their own envelope) by ' + (DRUCKPARTNER.klappkarte || DRUCKPARTNER.postkarte) + '. I pack and ship everything myself from Halstenbek — the printers never see your data.');
     }
-  })();
+  }
+
+  /* ============================================================
+     GUTSCHEINCODES
+     ============================================================
+     Angelegt werden Codes im Admin-Bereich (Knopf „🎟 Gutscheine“,
+     admin/gutscheine.html). In daten/shop.json steht NICHT der Code
+     selbst, sondern nur ein Prüfwert (SHA-256 von „bg-gutschein:“ +
+     CODE). Wer die Datei liest, sieht also keine Codes.
+     Zwei Arten:
+       marktpreise  Postkarten, Lesezeichen und Klappkarten kosten so
+                    viel wie am Marktstand (shop.json → marktpreise).
+       prozent      X % auf den Warenwert (nicht auf den Versand).
+     Versandkostenfrei-Grenze: zählt der Betrag NACH Gutschein, also
+     das, was wirklich bezahlt wird.
+     Einlösen: Feld in Kasse/Auswahl oder Link …/produkte-bestellen.html?code=CODE
+     Gespeichert wird nichts im Browser; der Code steht nach dem
+     Einlösen nur in der Adresszeile, damit Neuladen ihn behält.
+     Ehrlich: Ein Code auf einer Webseite ohne Server lässt sich nie
+     ganz absichern. Die Bestellmail zeigt deshalb immer den Code,
+     du siehst also, wer ihn benutzt hat.
+     ============================================================ */
+  var STAFFEL_SHOP = {};
+  Object.keys(STAFFEL).forEach(function (typ) { STAFFEL_SHOP[typ] = STAFFEL[typ]; });
+
+  function codeNormal(code) {
+    return String(code || '').toUpperCase().replace(/[^A-Z0-9ÄÖÜ]/g, '').slice(0, 20);
+  }
+  function pruefwert(code) {
+    if (!(window.crypto && crypto.subtle && window.TextEncoder)) { return Promise.resolve(''); }
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode('bg-gutschein:' + code)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function heute() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  /* Sucht den Code. Ergebnis: { ok, eintrag } oder { ok:false, grund } */
+  function gutscheinSuchen(code) {
+    if (!code) { return Promise.resolve({ ok: false, grund: 'leer' }); }
+    return pruefwert(code).then(function (wert) {
+      var e = (window.GUTSCHEINE || []).filter(function (g) { return g.pruefwert === wert; })[0];
+      if (!e || e.aktiv === false) { return { ok: false, grund: 'unbekannt' }; }
+      if (e.gueltigBis && String(e.gueltigBis).slice(0, 10) < heute()) { return { ok: false, grund: 'abgelaufen', eintrag: e }; }
+      if (e.art === 'marktpreise' && !Object.keys(MARKT_STAFFEL || {}).length) { return { ok: false, grund: 'unbekannt' }; }
+      if (e.art === 'prozent' && !(Number(e.prozent) > 0 && Number(e.prozent) < 100)) { return { ok: false, grund: 'unbekannt' }; }
+      return { ok: true, eintrag: e };
+    });
+  }
+
+  function gutscheinKurz() {
+    if (!GUTSCHEIN) { return ''; }
+    return GUTSCHEIN.code + ' · ' + (GUTSCHEIN.art === 'marktpreise'
+      ? BG.t('Marktpreise', 'market prices')
+      : '−' + String(GUTSCHEIN.prozent).replace('.', ',') + ' %');
+  }
+
+  /* Warenwert, als ob die normalen Shop-Preise gälten (für „du sparst“) */
+  function warenwertMitShopPreisen() {
+    var jetzt = {};
+    Object.keys(STAFFEL).forEach(function (t) { jetzt[t] = STAFFEL[t]; STAFFEL[t] = STAFFEL_SHOP[t]; });
+    var merk = GUTSCHEIN; GUTSCHEIN = null;
+    var wert = warenwertGesamt();
+    GUTSCHEIN = merk;
+    Object.keys(jetzt).forEach(function (t) { STAFFEL[t] = jetzt[t]; });
+    return wert;
+  }
+
+  /* Zeile für die Zusammenfassung + Text für die Bestellmail */
+  function gutscheinZusammenfassung(brutto, netto) {
+    if (!GUTSCHEIN || !auswahl.length) { return { html: '', text: '' }; }
+    var ersparnis, titel;
+    if (GUTSCHEIN.art === 'prozent') {
+      ersparnis = Math.round((brutto - netto) * 100) / 100;
+      titel = BG.t('Gutschein ', 'Voucher ') + GUTSCHEIN.code + ' · −' + String(GUTSCHEIN.prozent).replace('.', ',') + ' %';
+      return {
+        html: '<span class="summe-zeile gutschein"><span>' + escapeHtml(titel) + '</span><span>−' + euro(ersparnis) + '</span></span>',
+        text: GUTSCHEIN.code + ' (−' + String(GUTSCHEIN.prozent).replace('.', ',') + ' % auf die Ware = −' + euro(ersparnis) + ')'
+      };
+    }
+    ersparnis = Math.max(0, Math.round((warenwertMitShopPreisen() - netto) * 100) / 100);
+    titel = BG.t('Gutschein ', 'Voucher ') + GUTSCHEIN.code + BG.t(' · Marktpreise', ' · market prices');
+    return {
+      html: '<span class="summe-zeile gutschein"><span>' + escapeHtml(titel) + '</span><span>' +
+        (ersparnis > 0 ? BG.t('du sparst ', 'you save ') + euro(ersparnis) : BG.t('aktiv', 'active')) + '</span></span>',
+      text: GUTSCHEIN.code + ' (Marktpreise' + (ersparnis > 0 ? ', gespart ' + euro(ersparnis) + ' gegenüber Shoppreis' : '') + ')'
+    };
+  }
+
+  function gutscheinAnzeigen(meldung, klasse) {
+    var band = document.getElementById('gutschein-band');
+    if (GUTSCHEIN) {
+      band.innerHTML = '🎟 ' + (GUTSCHEIN.art === 'marktpreise'
+        ? BG.t('Gutschein <b>' + escapeHtml(GUTSCHEIN.code) + '</b> ist aktiv: Du zahlst hier dieselben Preise wie an meinem Marktstand.',
+               'Voucher <b>' + escapeHtml(GUTSCHEIN.code) + '</b> is active: you pay the same prices as at my market stall.')
+        : BG.t('Gutschein <b>' + escapeHtml(GUTSCHEIN.code) + '</b> ist aktiv: ' + String(GUTSCHEIN.prozent).replace('.', ',') + ' % auf deinen Einkauf.',
+               'Voucher <b>' + escapeHtml(GUTSCHEIN.code) + '</b> is active: ' + GUTSCHEIN.prozent + ' % off your order.')) +
+        (GUTSCHEIN.gueltigBis ? ' ' + BG.t('Gültig bis ', 'Valid until ') + String(GUTSCHEIN.gueltigBis).slice(0, 10).split('-').reverse().join('.') + '.' : '');
+      band.hidden = false;
+    } else {
+      band.hidden = true;
+    }
+    document.querySelectorAll('.gutschein-feld').forEach(function (feld) {
+      var m = feld.querySelector('.gutschein-meldung');
+      var eingabe = feld.querySelector('.gutschein-eingabe');
+      if (GUTSCHEIN) {
+        feld.open = true;
+        eingabe.value = GUTSCHEIN.code;
+        m.className = 'gutschein-meldung ok';
+        m.innerHTML = '✓ ' + escapeHtml(gutscheinKurz()) + ' ' + BG.t('eingelöst.', 'redeemed.') +
+          '<button type="button" class="gutschein-weg">' + BG.t('entfernen', 'remove') + '</button>';
+      } else {
+        m.className = 'gutschein-meldung' + (klasse ? ' ' + klasse : '');
+        m.textContent = meldung || '';
+      }
+    });
+  }
+
+  function gutscheinSetzen(eintrag, code) {
+    GUTSCHEIN = eintrag ? {
+      code: code, art: eintrag.art === 'prozent' ? 'prozent' : 'marktpreise',
+      prozent: Number(eintrag.prozent) || 0, gueltigBis: eintrag.gueltigBis || ''
+    } : null;
+    Object.keys(STAFFEL_SHOP).forEach(function (t) { STAFFEL[t] = STAFFEL_SHOP[t]; });
+    if (GUTSCHEIN && GUTSCHEIN.art === 'marktpreise') {
+      Object.keys(MARKT_STAFFEL).forEach(function (t) { STAFFEL[t] = MARKT_STAFFEL[t]; });
+    }
+    /* Code in der Adresszeile halten (Neuladen, Teilen) — ohne Speicher im Browser */
+    try {
+      var url = new URL(window.location.href);
+      if (GUTSCHEIN) { url.searchParams.set('code', code); } else { url.searchParams.delete('code'); }
+      history.replaceState(history.state, '', url.toString());
+    } catch (e) { /* alte Browser: egal */ }
+    renderFilter();
+    renderShop();
+    preisInfosAusDaten();
+    auswahlGeaendert();
+    gutscheinAnzeigen();
+  }
+
+  function gutscheinEinloesen(roh, stumm) {
+    var code = codeNormal(roh);
+    if (!code) { gutscheinAnzeigen(BG.t('Bitte einen Code eingeben.', 'Please enter a code.'), 'fehler'); return; }
+    gutscheinSuchen(code).then(function (erg) {
+      if (erg.ok) {
+        gutscheinSetzen(erg.eintrag, code);
+        if (window.umami && umami.track) { try { umami.track('Shop: Gutschein eingelöst'); } catch (e) {} }
+        return;
+      }
+      if (stumm) { return; }
+      gutscheinAnzeigen(erg.grund === 'abgelaufen'
+        ? BG.t('Dieser Code ist leider abgelaufen.', 'Sorry, this code has expired.')
+        : BG.t('Diesen Code kenne ich nicht. Tippfehler?', 'I don\'t know this code. Typo?'), 'fehler');
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var knopf = e.target.closest('.gutschein-einloesen');
+    if (knopf) {
+      gutscheinEinloesen(knopf.closest('.gutschein-feld').querySelector('.gutschein-eingabe').value);
+      return;
+    }
+    if (e.target.closest('.gutschein-weg')) {
+      e.preventDefault();
+      gutscheinSetzen(null);
+      document.querySelectorAll('.gutschein-eingabe').forEach(function (i) { i.value = ''; });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('gutschein-eingabe')) {
+      e.preventDefault();   /* nicht das Bestellformular abschicken */
+      gutscheinEinloesen(e.target.value);
+    }
+  });
+
+  /* Link aus dem WhatsApp-Status: ?code=MARKT26 */
+  var startCode = new URLSearchParams(window.location.search).get('code');
+  if (startCode) { gutscheinEinloesen(startCode, false); }
 
 }); // Ende BG.bereit
 </script>

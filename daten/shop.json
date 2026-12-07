@@ -97,5 +97,64 @@
     "postkarte": 2.5,
     "lesezeichen": 2.5,
     "klappkarte": 3
-  }
+  },
+  "marktpreise": {
+    "postkarte": [
+      {
+        "abMenge": 1,
+        "fuer": 2
+      },
+      {
+        "abMenge": 3,
+        "fuer": 5
+      },
+      {
+        "abMenge": 4,
+        "fuer": 6.5
+      },
+      {
+        "abMenge": 5,
+        "fuer": 7.5
+      }
+    ],
+    "lesezeichen": [
+      {
+        "abMenge": 1,
+        "fuer": 2
+      },
+      {
+        "abMenge": 3,
+        "fuer": 5
+      },
+      {
+        "abMenge": 4,
+        "fuer": 6.5
+      },
+      {
+        "abMenge": 5,
+        "fuer": 7.5
+      }
+    ],
+    "klappkarte": [
+      {
+        "abMenge": 1,
+        "fuer": 3
+      },
+      {
+        "abMenge": 2,
+        "fuer": 5
+      }
+    ]
+  },
+  "gutscheine": [
+    {
+      "name": "Marktpreise WhatsApp-Status (Dez. 2026)",
+      "art": "marktpreise",
+      "prozent": 0,
+      "gueltigBis": "",
+      "aktiv": true,
+      "pruefwert": "14d7f96265c86ac26542aedf30ea2b10a7a62e00cf820ddba455629727a58ce9",
+      "anfang": "MA"
+    }
+  ]
 }

@@ -4,6 +4,7 @@
    ============================================================
      📋 Bestand & Nummern      → admin/uebersicht.html
      📖 3 ohne Geschichte      → admin/uebersicht.html#geschichten
+     🎟 Gutscheine             → admin/gutscheine.html (Codes anlegen)
 
    Die Zahl „ohne Geschichte“ zählt Motive, die im Shop als Druck
    vorrätig sind (Lesezeichen, Postkarte, Klappkarte oder Poster mit
@@ -28,6 +29,7 @@
   var box = document.createElement('div');
   box.id = 'bg-zusatz';
   box.innerHTML = '<a href="uebersicht.html#bestand">📋 Bestand &amp; Nummern</a>' +
+    '<a href="gutscheine.html">🎟 Gutscheine</a>' +
     '<a href="uebersicht.html#geschichten" class="geschichten">📖 Geschichten prüfen …</a>';
   var link = box.querySelector('.geschichten');
 
