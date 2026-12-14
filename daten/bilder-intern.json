@@ -10,7 +10,12 @@
         "photocircle": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Red squirrel eating a nut in a snowy tree fork, looking at the camera"
     },
@@ -23,7 +28,12 @@
         "photocircle": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Sleepy red squirrel resting with closed eyes on a branch, warm backlight"
     },
@@ -36,6 +46,7 @@
         "calvendo": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Red squirrel climbing head first down a tree trunk in the forest"
     },
@@ -47,7 +58,14 @@
         "imagebroker": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt",
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen",
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Curious red squirrel among yellow autumn leaves in a tree"
     },
@@ -59,7 +77,12 @@
         "imagebroker": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Red squirrel sitting on a birch branch in spring, looking down"
     },
@@ -72,7 +95,12 @@
         "photocircle": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Great spotted woodpecker on a snow-covered tree trunk in winter"
     },
@@ -84,6 +112,7 @@
         "imagebroker": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "Art prüfen: Buntspecht (jung?) – Hausbesichtigung",
       "titelEn": "Young woodpecker looking out of its nest hole in a tree trunk"
     },
@@ -96,6 +125,7 @@
         "photocircle": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Close-up of a mallard duckling looking straight into the camera with water droplets"
     },
@@ -109,6 +139,7 @@
         "calvendo": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Fluffy gosling sleeping in the grass between daisies"
     },
@@ -119,7 +150,14 @@
         "adobe": "gut",
         "imagebroker": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt",
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen",
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Female mallard stretching its wings in the water, splashing droplets"
     },
@@ -131,7 +169,12 @@
         "imagebroker": "gut",
         "photocircle": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Grey heron standing on a frozen snowy lake in winter"
     },
@@ -144,6 +187,7 @@
         "photocircle": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Eurasian coot swimming head-on with its reflection in dark water"
     },
@@ -157,6 +201,7 @@
         "calvendo": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Male bullfinch on a frosty branch in winter"
     },
@@ -169,6 +214,7 @@
         "photocircle": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Long-tailed tit perched on a twig, fluffy and curious"
     },
@@ -179,7 +225,12 @@
         "adobe": "gut",
         "imagebroker": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Long-tailed tit taking off with spread wings against a green background"
     },
@@ -191,7 +242,14 @@
         "imagebroker": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt",
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen",
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Young blackcap perched in a cherry tree next to ripe red cherries"
     },
@@ -203,6 +261,7 @@
         "imagebroker": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Song thrush singing in a fir tree"
     },
@@ -213,7 +272,12 @@
         "adobe": "gut",
         "imagebroker": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Great tit among fresh green leaves and blossom buds in spring"
     },
@@ -226,6 +290,7 @@
         "calvendo": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Blue tit on a willow branch with catkins against a blue sky"
     },
@@ -237,7 +302,12 @@
         "imagebroker": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Wren singing on top of a green shoot against blue sky"
     },
@@ -248,7 +318,14 @@
         "adobe": "gut",
         "imagebroker": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt",
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen",
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Common whitethroat singing in a bush in spring"
     },
@@ -259,7 +336,12 @@
         "adobe": "gut",
         "imagebroker": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "European robin perched between bare branches"
     },
@@ -271,6 +353,7 @@
         "imagebroker": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "European robin on a thin branch, seen from below, soft background"
     },
@@ -282,6 +365,7 @@
         "imagebroker": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Blue tit in a leafless tree with buds against a blue winter sky"
     },
@@ -294,7 +378,12 @@
         "photocircle": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Hazel catkins covered in hoarfrost against a blue winter background"
     },
@@ -305,7 +394,12 @@
         "adobe": "gut",
         "imagebroker": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Pine needles and cone covered in hoarfrost"
     },
@@ -316,6 +410,7 @@
         "adobe": "geht"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Atlantic puffin on a grassy rock at a breeding colony in Scotland"
     },
@@ -325,7 +420,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Two mallard ducklings resting together on the ground"
     },
@@ -335,7 +435,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Grey heron standing in a pond in winter with snowy branches"
     },
@@ -345,7 +450,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Grey heron with reflection in a dark green pond"
     },
@@ -356,6 +466,7 @@
         "adobe": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Grey heron perched in a willow tree"
     },
@@ -365,7 +476,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Mallard flapping its wings on calm water in a bog"
     },
@@ -375,7 +491,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Blue tit perched in a thuja branch against blue sky"
     },
@@ -386,6 +507,7 @@
         "adobe": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Eurasian jay cracking food on a wooden fence post"
     },
@@ -395,7 +517,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Long-tailed tit among bare twigs"
     },
@@ -405,7 +532,12 @@
       "geeignet": {
         "adobe": "geht"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "Art prüfen: Sumpfmeise – Wurzelwerk",
       "titelEn": "Marsh tit on a mossy root"
     },
@@ -416,6 +548,7 @@
         "adobe": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Peacock butterfly feeding on white blossom"
     },
@@ -425,7 +558,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Peacock butterfly on white blossom against blue sky"
     },
@@ -436,6 +574,7 @@
         "adobe": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "European robin singing behind a green leaf"
     },
@@ -445,7 +584,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Yellowhammer singing on a mound in a meadow"
     },
@@ -456,6 +600,7 @@
         "adobe": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Long-tailed tit in flight against a soft green background"
     },
@@ -465,7 +610,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Male bullfinch perched on a branch"
     },
@@ -475,7 +625,14 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt",
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen",
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Male chaffinch among wild plants on the Scottish coast"
     },
@@ -486,7 +643,12 @@
         "adobe": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Blue cornflower among wheat at the edge of a field"
     },
@@ -497,6 +659,7 @@
         "adobe": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "",
       "titelEn": "Young blackcap hidden in a cherry tree"
     },
@@ -506,7 +669,14 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt",
+        "alamy": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen",
+        "alamy": "angenommen"
+      },
       "notiz": "",
       "titelEn": "European robin on a branch with soft green bokeh"
     },
@@ -517,6 +687,7 @@
         "adobe": "gut"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "Art prüfen: Gartenbaumläufer – am Birkenstamm",
       "titelEn": "Treecreeper climbing a white birch trunk"
     },
@@ -526,7 +697,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Lone birch tree with fresh green leaves in a heathland bog"
     },
@@ -540,6 +716,7 @@
         "imagebroker": "nein"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "Art prüfen: Wacholderdrossel (nicht Singdrossel!) – Apfel Dilemma",
       "titelEn": "Fieldfare in color against desaturated grey branches"
     },
@@ -552,7 +729,12 @@
         "adobe": "nein",
         "imagebroker": "nein"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Eurasian coot head-on in black water with reflection, minimalist dark"
     },
@@ -566,6 +748,7 @@
         "imagebroker": "nein"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "Silhouette: als transparentes PNG für Shirt/Beutel",
       "titelEn": "Silhouette of a robin, black on white"
     },
@@ -579,6 +762,7 @@
         "imagebroker": "nein"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "Silhouette: als transparentes PNG für Shirt/Beutel",
       "titelEn": "Silhouette of a thrush on a branch, black on white"
     },
@@ -592,6 +776,7 @@
         "imagebroker": "nein"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "Silhouette: als transparentes PNG für Shirt/Beutel",
       "titelEn": "Silhouette of two starlings fighting on a branch"
     },
@@ -605,6 +790,7 @@
         "imagebroker": "nein"
       },
       "hochgeladen": {},
+      "status": {},
       "notiz": "Silhouette: als transparentes PNG für Shirt/Beutel",
       "titelEn": "Silhouette of a wren with fanned wings on a branch"
     },
@@ -616,7 +802,12 @@
         "adobe": "nein",
         "imagebroker": "nein"
       },
-      "hochgeladen": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "angenommen"
+      },
       "notiz": "",
       "titelEn": "Black cat hiding in dark grass, only its eyes visible"
     }

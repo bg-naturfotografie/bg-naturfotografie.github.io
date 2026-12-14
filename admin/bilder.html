@@ -83,6 +83,10 @@
   .chip.gut{border-color:#7fc28b; color:#b9e6c0;}
   .chip.geht{border-color:#d8b44a; color:#f0d98a; border-style:dashed;}
   .chip.nein{opacity:.45; text-decoration:line-through;}
+  .chip.abgelehnt{background:#8a2a22; border-color:#8a2a22; color:#fff;}
+  .chip.wartet{border-color:#d8b44a; color:#f0d98a;}
+  .editor .seg button.an.abgelehnt{background:#8a2a22; border-color:#8a2a22;}
+  .editor .seg button.an.angenommen{background:#2f6b3a; border-color:#2f6b3a;}
   .notiz{margin:.4rem 0 0; font-size:.8rem; color:var(--frost); white-space:pre-wrap;}
   .karte-fuss{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:.5rem;}
   .karte-fuss .datum{font-size:.72rem; color:var(--text-muted); font-family:'JetBrains Mono',monospace;}
@@ -157,6 +161,7 @@
       <summary style="cursor:pointer;">So geht's (kurz)</summary>
       <p style="margin:.5rem 0 0;">Unter jedem Foto auf <b>✎ Markieren</b> tippen. Dort je Plattform:
         <b>gut / geht / nein</b> = wie gut geeignet, und Haken <b>„schon hochgeladen“</b> (Datum wird von selbst heute).
+        Bei Adobe, Alamy, imageBROKER und Photocircle zusätzlich <b>wartet / angenommen / abgelehnt</b>. Abgelehnte stehen rot, Filter Zustand „abgelehnt“ zeigt sie alle.
         Unten erscheint dann <b>Speichern</b>. Oben filtern, z. B. Plattform „imageBROKER“ + „geeignet, noch nicht drauf“ = deine To-do-Liste.
         Postkarte, Lesezeichen, Klappkarte und eigener Shop werden automatisch aus deinem Bestand erkannt.</p>
     </details>
@@ -173,6 +178,9 @@
       <label class="feld">Zustand <select id="f-zustand">
         <option value="offen">geeignet, noch nicht drauf</option>
         <option value="drauf">schon drauf</option>
+        <option value="abgelehnt">abgelehnt (Agentur)</option>
+        <option value="wartet">eingereicht, wartet (Agentur)</option>
+        <option value="angenommen">angenommen (Agentur)</option>
         <option value="nichtdrauf">noch nicht drauf</option>
         <option value="gut">gut geeignet</option>
         <option value="geht">geht (mit Abstrichen)</option>
@@ -260,10 +268,10 @@
   /* Plattformen. Neue einfach unten anhängen (id = kurzer Name ohne Leerzeichen).
      auto = wird aus dem Bestand erkannt, nicht von Hand abgehakt. */
   var PLATTFORMEN = [
-    { id: 'adobe',       name: 'Adobe Stock' },
-    { id: 'imagebroker', name: 'imageBROKER' },
-    { id: 'alamy',       name: 'Alamy' },
-    { id: 'photocircle', name: 'Photocircle' },
+    { id: 'adobe',       name: 'Adobe Stock', pruefung: true },
+    { id: 'imagebroker', name: 'imageBROKER', pruefung: true },
+    { id: 'alamy',       name: 'Alamy',       pruefung: true },
+    { id: 'photocircle', name: 'Photocircle', pruefung: true },
     { id: 'calvendo',    name: 'Calvendo' },
     { id: 'displate',    name: 'Displate' },
     { id: 'spreadshirt', name: 'Spreadshirt' },
@@ -284,6 +292,8 @@
     { id: 'klappkarte',  name: 'Klappkarte',  praefix: 'K' }
   ];
   var STUFEN = ['A', 'B', 'Kunst'];
+  /* Prüfstatus bei Agenturen (pruefung: true) */
+  var STATUS = [{ id: 'eingereicht', text: 'wartet' }, { id: 'angenommen', text: 'angenommen' }, { id: 'abgelehnt', text: 'abgelehnt' }];
   var GEEIGNET = [{ id: 'gut', text: 'gut' }, { id: 'geht', text: 'geht' }, { id: 'nein', text: 'nein' }];
 
   var zustand = {
@@ -300,7 +310,7 @@
   }
   function normal(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function heute() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-  function datumDe(iso) { if (!iso) return ''; var t = String(iso).split('-'); return t.length === 3 ? t[2] + '.' + t[1] + '.' + t[0] : iso; }
+  function datumDe(iso) { if (!iso) return ''; if (!/^\d{4}-\d\d-\d\d$/.test(iso)) return 'Datum unbekannt'; var t = String(iso).split('-'); return t.length === 3 ? t[2] + '.' + t[1] + '.' + t[0] : iso; }
   function kopie(o) { return JSON.parse(JSON.stringify(o)); }
 
   /* ---- Anmeldung aus dem Admin-Bereich (gleicher Browser) ---- */
@@ -364,11 +374,11 @@
   window.bgGrossesBild = function (img) { img.onerror = null; img.src = img.getAttribute('data-gross'); };
 
   /* ---- Interne Daten eines Bildes (Arbeitskopie) ---- */
-  function leererEintrag() { return { stufe: '', hinzugefuegt: '', geeignet: {}, hochgeladen: {}, notiz: '' }; }
+  function leererEintrag() { return { stufe: '', hinzugefuegt: '', geeignet: {}, hochgeladen: {}, status: {}, notiz: '' }; }
   function eintrag(id) {
     if (!zustand.arbeit[id]) zustand.arbeit[id] = leererEintrag();
     var e = zustand.arbeit[id];
-    e.geeignet = e.geeignet || {}; e.hochgeladen = e.hochgeladen || {};
+    e.geeignet = e.geeignet || {}; e.hochgeladen = e.hochgeladen || {}; e.status = e.status || {};
     return e;
   }
   function geaendertIds() {
@@ -390,7 +400,9 @@
     return o;
   }
 
-  function istDrauf(m, p) { return p.auto ? p.auto(m) : !!eintrag(m.id).hochgeladen[p.id]; }
+  /* „drauf“ = hochgeladen und nicht abgelehnt */
+  function istDrauf(m, p) { return p.auto ? p.auto(m) : (!!eintrag(m.id).hochgeladen[p.id] && pstatus(m, p) !== 'abgelehnt'); }
+  function pstatus(m, p) { return p.pruefung ? (eintrag(m.id).status[p.id] || '') : ''; }
   function eignung(m, p) { return eintrag(m.id).geeignet[p.id] || ''; }
   function anzahlDrauf(m) { return PLATTFORMEN.filter(function (p) { return istDrauf(m, p); }).length; }
   function titel(m) { return { art: (m.art && m.art.de) || m.id, zusatz: (m.zusatz && m.zusatz.de) || '' }; }
@@ -472,7 +484,8 @@
       if (p) {
         var drauf = istDrauf(m, p), g = eignung(m, p);
         var ok = {
-          offen: !drauf && (g === 'gut' || g === 'geht'),
+          offen: !drauf && pstatus(m, p) !== 'abgelehnt' && (g === 'gut' || g === 'geht'),
+          wartet: pstatus(m, p) === 'eingereicht', angenommen: pstatus(m, p) === 'angenommen', abgelehnt: pstatus(m, p) === 'abgelehnt',
           drauf: drauf, nichtdrauf: !drauf,
           gut: g === 'gut', geht: g === 'geht', nein: g === 'nein', unbewertet: !g
         }[f.zustand];
@@ -506,7 +519,9 @@
   /* ============ GALERIE ============ */
   function chipsHtml(m) {
     return PLATTFORMEN.map(function (p) {
-      var drauf = istDrauf(m, p), g = eignung(m, p);
+      var drauf = istDrauf(m, p), g = eignung(m, p), st = pstatus(m, p);
+      if (st === 'abgelehnt') return '<span class="chip abgelehnt" title="' + esc(p.name) + ': abgelehnt">✗ ' + esc(p.name) + ' abgelehnt</span>';
+      if (st === 'eingereicht') return '<span class="chip wartet" title="' + esc(p.name) + ': eingereicht, wartet auf Prüfung">⏳ ' + esc(p.name) + '</span>';
       if (drauf) return '<span class="chip drauf" title="' + esc(p.name) + ': ' + (p.drauf || 'schon drauf') +
         (eintrag(m.id).hochgeladen[p.id] ? ' seit ' + datumDe(eintrag(m.id).hochgeladen[p.id]) : '') + '">✓ ' + esc(p.name) + '</span>';
       if (g === 'gut') return '<span class="chip gut" title="gut geeignet, noch nicht drauf">' + esc(p.name) + '</span>';
@@ -533,7 +548,13 @@
       } else {
         var d = e.hochgeladen[p.id] || '';
         html += '<label class="hoch"><input type="checkbox" data-aktion="hoch" data-p="' + p.id + '"' + (d ? ' checked' : '') + '> ' +
-          (p.drauf || 'schon hochgeladen') + (d ? ' am <input type="date" data-aktion="hochdatum" data-p="' + p.id + '" value="' + esc(d) + '">' : '') + '</label>';
+          (p.drauf || (p.pruefung ? 'eingereicht' : 'schon hochgeladen')) + (d ? ' am <input type="date" data-aktion="hochdatum" data-p="' + p.id + '" value="' + esc(/^\d{4}-/.test(d) ? d : '') + '">' : '') + '</label>';
+        if (p.pruefung) {
+          var st = e.status[p.id] || '';
+          html += '<span class="hoch">Ergebnis: <span class="seg">' + STATUS.map(function (x) {
+            return '<button type="button" data-aktion="status" data-p="' + p.id + '" data-wert="' + x.id + '" class="' + (st === x.id ? 'an ' + x.id : '') + '">' + x.text + '</button>';
+          }).join('') + '</span></span>';
+        }
       }
       html += '</div>';
     });
@@ -597,6 +618,10 @@
     var e = eintrag(id), aktion = b.getAttribute('data-aktion'), wert = b.getAttribute('data-wert'), p = b.getAttribute('data-p');
     if (aktion === 'auf') { zustand.offen[id] = !zustand.offen[id]; }
     else if (aktion === 'stufe') { e.stufe = wert; }
+    else if (aktion === 'status') {
+      if (e.status[p] === wert) delete e.status[p]; else e.status[p] = wert;
+      if (e.status[p] && !e.hochgeladen[p]) e.hochgeladen[p] = heute();
+    }
     else if (aktion === 'geeignet') { if (e.geeignet[p] === wert) delete e.geeignet[p]; else e.geeignet[p] = wert; }
     else return;
     karteNeu(id);
@@ -604,7 +629,7 @@
   $('galerie').addEventListener('change', function (ev) {
     var f = ev.target, aktion = f.getAttribute('data-aktion'); if (!aktion) return;
     var id = f.closest('.m-item').getAttribute('data-id'), e = eintrag(id), p = f.getAttribute('data-p');
-    if (aktion === 'hoch') { if (f.checked) e.hochgeladen[p] = heute(); else delete e.hochgeladen[p]; }
+    if (aktion === 'hoch') { if (f.checked) e.hochgeladen[p] = heute(); else { delete e.hochgeladen[p]; delete e.status[p]; } }
     else if (aktion === 'hochdatum') { if (f.value) e.hochgeladen[p] = f.value; }
     else if (aktion === 'datum') { e.hinzugefuegt = f.value; }
     else if (aktion === 'notiz') { e.notiz = f.value; }
@@ -656,10 +681,11 @@
   }
   /* Feste Reihenfolge der Felder in der Datei, leere Häkchen weg */
   function sauberSpeichern(e) {
-    var o = { stufe: e.stufe || '', hinzugefuegt: e.hinzugefuegt || '', geeignet: {}, hochgeladen: {}, notiz: e.notiz || '' };
+    var o = { stufe: e.stufe || '', hinzugefuegt: e.hinzugefuegt || '', geeignet: {}, hochgeladen: {}, status: {}, notiz: e.notiz || '' };
     PLATTFORMEN.forEach(function (p) {
       if ((e.geeignet || {})[p.id]) o.geeignet[p.id] = e.geeignet[p.id];
       if ((e.hochgeladen || {})[p.id]) o.hochgeladen[p.id] = e.hochgeladen[p.id];
+      if ((e.status || {})[p.id]) o.status[p.id] = e.status[p.id];
     });
     Object.keys(e).forEach(function (k) { if (!(k in o)) o[k] = e[k]; }); // z. B. titelEn behalten
     return o;
