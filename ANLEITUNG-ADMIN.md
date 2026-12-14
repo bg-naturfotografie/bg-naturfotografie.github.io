@@ -229,6 +229,27 @@ Stand. Die Nummern stehen auch im Motiv-Formular bei Postkarte,
 Lesezeichen und Klappkarte; der alte Code M-01 … bleibt nur zum
 Nachschauen stehen.
 
+### Bilder-Übersicht und „＋ Neues Foto“ (Knöpfe unten links)
+
+- **🖼 Bilder-Übersicht** (admin/bilder.html): alle Fotos groß wie in
+  der Galerie, darunter Titel, Tag (waldleben2 …), Nummern (L/M/K),
+  „seit“-Datum, Stufe A/B/Kunst, Geschichte ja/nein und je Plattform
+  ✓ schon drauf / gut / geht. **✎ Markieren** → je Plattform
+  gut/geht/nein und Haken „schon hochgeladen“ (Datum = heute), Notiz.
+  Unten **Speichern**. Filter: z. B. Plattform „imageBROKER“ +
+  „geeignet, noch nicht drauf“ = To-do-Liste. Postkarte, Lesezeichen,
+  Klappkarte und eigener Shop erkennt die Seite selbst aus dem Bestand.
+  Gespeichert wird in `daten/bilder-intern.json`; die öffentliche
+  Webseite zeigt davon nichts an (die Datei ist wie das ganze Repo
+  aber technisch öffentlich lesbar – nichts Geheimes reinschreiben).
+- **＋ Neues Foto** (admin/bilder.html#neu): Foto wählen, Serie wählen →
+  Tag wird automatisch vergeben (höchste Zahl der Serie + 1, also nie
+  doppelt und nie ein alter QR-Code). Produkte anhaken → L…/M…/K…
+  automatisch (höchste + 1). Speichert Foto, Motiv und interne Daten in
+  einem Schritt. Englisch, Ort und Karte danach im Admin ergänzen.
+- In **📋 Bestand & Nummern** gilt jetzt: wird ein Produkt „vorrätig“
+  und hat noch keine Nummer, vergibt die Seite die nächste freie.
+
 ### Gutscheincodes (Knopf „🎟 Gutscheine“ unten links)
 
 Seit 07.12.2026. Zwei Arten:

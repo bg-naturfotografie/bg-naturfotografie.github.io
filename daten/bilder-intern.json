@@ -1,0 +1,624 @@
+{
+  "_hinweis": "Nur für den Admin-Bereich (admin/bilder.html). Die öffentliche Webseite liest diese Datei nicht. Bearbeiten am besten über die Bilder-Übersicht.",
+  "bilder": {
+    "waldleben2": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-08-01",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "photocircle": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Red squirrel eating a nut in a snowy tree fork, looking at the camera"
+    },
+    "waldleben3": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-08-01",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "photocircle": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Sleepy red squirrel resting with closed eyes on a branch, warm backlight"
+    },
+    "waldleben1": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-08-01",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Red squirrel climbing head first down a tree trunk in the forest"
+    },
+    "waldleben10": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-10-30",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Curious red squirrel among yellow autumn leaves in a tree"
+    },
+    "waldleben11": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-10-30",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Red squirrel sitting on a birch branch in spring, looking down"
+    },
+    "waldleben6": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-08-07",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "photocircle": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Great spotted woodpecker on a snow-covered tree trunk in winter"
+    },
+    "waldleben4": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-08-01",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "Art prüfen: Buntspecht (jung?) – Hausbesichtigung",
+      "titelEn": "Young woodpecker looking out of its nest hole in a tree trunk"
+    },
+    "teichleben1": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "photocircle": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Close-up of a mallard duckling looking straight into the camera with water droplets"
+    },
+    "teichleben2": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "photocircle": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Fluffy gosling sleeping in the grass between daisies"
+    },
+    "teichleben4": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Female mallard stretching its wings in the water, splashing droplets"
+    },
+    "teichleben11": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-10-24",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "photocircle": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Grey heron standing on a frozen snowy lake in winter"
+    },
+    "teichleben7": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "photocircle": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Eurasian coot swimming head-on with its reflection in dark water"
+    },
+    "gartenleben19": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "photocircle": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Male bullfinch on a frosty branch in winter"
+    },
+    "gartenleben8": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "photocircle": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Long-tailed tit perched on a twig, fluffy and curious"
+    },
+    "gartenleben6": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Long-tailed tit taking off with spread wings against a green background"
+    },
+    "gartenleben24": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-08-10",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Young blackcap perched in a cherry tree next to ripe red cherries"
+    },
+    "gartenleben21": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Song thrush singing in a fir tree"
+    },
+    "gartenleben2": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Great tit among fresh green leaves and blossom buds in spring"
+    },
+    "gartenleben4": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Blue tit on a willow branch with catkins against a blue sky"
+    },
+    "gartenleben9": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Wren singing on top of a green shoot against blue sky"
+    },
+    "gartenleben17": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Common whitethroat singing in a bush in spring"
+    },
+    "gartenleben14": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "European robin perched between bare branches"
+    },
+    "gartenleben1": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "European robin on a thin branch, seen from below, soft background"
+    },
+    "gartenleben26": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-12-07",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Blue tit in a leafless tree with buds against a blue winter sky"
+    },
+    "pflanzenleben2": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-10-30",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut",
+        "photocircle": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Hazel catkins covered in hoarfrost against a blue winter background"
+    },
+    "pflanzenleben1": {
+      "stufe": "A",
+      "hinzugefuegt": "2026-10-24",
+      "geeignet": {
+        "adobe": "gut",
+        "imagebroker": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Pine needles and cone covered in hoarfrost"
+    },
+    "teichleben8": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-08-01",
+      "geeignet": {
+        "adobe": "geht"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Atlantic puffin on a grassy rock at a breeding colony in Scotland"
+    },
+    "teichleben3": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Two mallard ducklings resting together on the ground"
+    },
+    "teichleben5": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Grey heron standing in a pond in winter with snowy branches"
+    },
+    "teichleben6": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-08-01",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Grey heron with reflection in a dark green pond"
+    },
+    "teichleben9": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-08-27",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Grey heron perched in a willow tree"
+    },
+    "teichleben10": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-08-28",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Mallard flapping its wings on calm water in a bog"
+    },
+    "gartenleben3": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Blue tit perched in a thuja branch against blue sky"
+    },
+    "gartenleben5": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Eurasian jay cracking food on a wooden fence post"
+    },
+    "gartenleben7": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Long-tailed tit among bare twigs"
+    },
+    "gartenleben10": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "geht"
+      },
+      "hochgeladen": {},
+      "notiz": "Art prüfen: Sumpfmeise – Wurzelwerk",
+      "titelEn": "Marsh tit on a mossy root"
+    },
+    "gartenleben11": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Peacock butterfly feeding on white blossom"
+    },
+    "gartenleben12": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Peacock butterfly on white blossom against blue sky"
+    },
+    "gartenleben13": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "European robin singing behind a green leaf"
+    },
+    "gartenleben16": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Yellowhammer singing on a mound in a meadow"
+    },
+    "gartenleben18": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Long-tailed tit in flight against a soft green background"
+    },
+    "gartenleben20": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Male bullfinch perched on a branch"
+    },
+    "gartenleben22": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-08-01",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Male chaffinch among wild plants on the Scottish coast"
+    },
+    "gartenleben23": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-08-01",
+      "geeignet": {
+        "adobe": "gut",
+        "calvendo": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Blue cornflower among wheat at the edge of a field"
+    },
+    "gartenleben25": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-08-01",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Young blackcap hidden in a cherry tree"
+    },
+    "waldleben8": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-08-10",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "European robin on a branch with soft green bokeh"
+    },
+    "waldleben9": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-10-30",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "Art prüfen: Gartenbaumläufer – am Birkenstamm",
+      "titelEn": "Treecreeper climbing a white birch trunk"
+    },
+    "waldleben5": {
+      "stufe": "B",
+      "hinzugefuegt": "2026-08-03",
+      "geeignet": {
+        "adobe": "gut"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Lone birch tree with fresh green leaves in a heathland bog"
+    },
+    "reduktion5": {
+      "stufe": "Kunst",
+      "hinzugefuegt": "2026-08-01",
+      "geeignet": {
+        "photocircle": "gut",
+        "displate": "gut",
+        "adobe": "nein",
+        "imagebroker": "nein"
+      },
+      "hochgeladen": {},
+      "notiz": "Art prüfen: Wacholderdrossel (nicht Singdrossel!) – Apfel Dilemma",
+      "titelEn": "Fieldfare in color against desaturated grey branches"
+    },
+    "reduktion6": {
+      "stufe": "Kunst",
+      "hinzugefuegt": "2026-08-03",
+      "geeignet": {
+        "photocircle": "gut",
+        "displate": "gut",
+        "adobe": "nein",
+        "imagebroker": "nein"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Eurasian coot head-on in black water with reflection, minimalist dark"
+    },
+    "reduktion1": {
+      "stufe": "Kunst",
+      "hinzugefuegt": "2026-08-03",
+      "geeignet": {
+        "displate": "gut",
+        "spreadshirt": "geht",
+        "adobe": "nein",
+        "imagebroker": "nein"
+      },
+      "hochgeladen": {},
+      "notiz": "Silhouette: als transparentes PNG für Shirt/Beutel",
+      "titelEn": "Silhouette of a robin, black on white"
+    },
+    "reduktion2": {
+      "stufe": "Kunst",
+      "hinzugefuegt": "2026-08-03",
+      "geeignet": {
+        "displate": "gut",
+        "spreadshirt": "geht",
+        "adobe": "nein",
+        "imagebroker": "nein"
+      },
+      "hochgeladen": {},
+      "notiz": "Silhouette: als transparentes PNG für Shirt/Beutel",
+      "titelEn": "Silhouette of a thrush on a branch, black on white"
+    },
+    "reduktion3": {
+      "stufe": "Kunst",
+      "hinzugefuegt": "2026-08-03",
+      "geeignet": {
+        "displate": "gut",
+        "spreadshirt": "geht",
+        "adobe": "nein",
+        "imagebroker": "nein"
+      },
+      "hochgeladen": {},
+      "notiz": "Silhouette: als transparentes PNG für Shirt/Beutel",
+      "titelEn": "Silhouette of two starlings fighting on a branch"
+    },
+    "reduktion4": {
+      "stufe": "Kunst",
+      "hinzugefuegt": "2026-08-03",
+      "geeignet": {
+        "displate": "gut",
+        "spreadshirt": "geht",
+        "adobe": "nein",
+        "imagebroker": "nein"
+      },
+      "hochgeladen": {},
+      "notiz": "Silhouette: als transparentes PNG für Shirt/Beutel",
+      "titelEn": "Silhouette of a wren with fanned wings on a branch"
+    },
+    "gartenleben15": {
+      "stufe": "Kunst",
+      "hinzugefuegt": "2026-06-25",
+      "geeignet": {
+        "displate": "gut",
+        "adobe": "nein",
+        "imagebroker": "nein"
+      },
+      "hochgeladen": {},
+      "notiz": "",
+      "titelEn": "Black cat hiding in dark grass, only its eyes visible"
+    }
+  }
+}

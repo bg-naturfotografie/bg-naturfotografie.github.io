@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ============================================================
+     BILDER-ÜBERSICHT — bg-naturfotografie.de/admin/bilder.html
+     ============================================================
+     Nur für dich. Alle Fotos wie in der Galerie, groß, und darunter:
+       - Titel, Tag (waldleben2 …), Kürzel (L7, M21, K9 …)
+       - seit wann das Foto auf der Webseite ist
+       - Stufe A / B / Kunst
+       - je Plattform: wie gut geeignet (gut / geht / nein) und ob
+         es dort schon hochgeladen ist (mit Datum)
+       - ob es schon eine Geschichte gibt
+       - eine Notiz
+     Alles filter- und sortierbar.
+
+     Gespeichert wird in daten/bilder-intern.json (eigene Datei, die
+     die öffentliche Webseite nicht anzeigt). Die Motive selbst
+     (daten/motive.json) ändert diese Seite nur beim
+     „＋ Neues Foto“-Formular.
+
+     ＋ NEUES FOTO
+     Foto auswählen, Serie wählen → der Tag (z. B. waldleben12) wird
+     automatisch vergeben, ebenso L…, M…, K… für angehakte Produkte.
+     Immer die höchste vorhandene Zahl + 1, damit nie etwas doppelt
+     ist und kein alter QR-Code auf ein neues Foto zeigt.
+
+     ANMELDUNG
+     Wie die anderen Admin-Seiten: nutzt die Anmeldung aus dem
+     Admin-Bereich (gleicher Browser). Ohne Anmeldung nur ansehen.
+     ============================================================ -->
+<meta name="robots" content="noindex, nofollow">
+<title>Bilder-Übersicht · Admin</title>
+<link rel="icon" href="../bilder/logo.png" type="image/png">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{padding-bottom:110px;}
+  .kopfleiste{position:sticky; top:0; z-index:20; background:rgba(14,17,12,.96); border-bottom:1px solid var(--line); padding:10px 0;}
+  .kopfleiste .wrap{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center;}
+  .kopfleiste h1{font-size:1.15rem; margin:0; flex:1 1 auto; font-family:'Fraunces',serif; font-weight:500;}
+  .kopfleiste a{color:var(--accent-soft);}
+  .reiter{display:flex; gap:6px;}
+  .knopf, .reiter button, .wahl button{border:1px solid var(--line-strong); background:transparent; color:var(--text-light); border-radius:999px;
+    padding:6px 13px; cursor:pointer; font:inherit; font-size:.9rem; line-height:1.3;}
+  .reiter button[aria-selected="true"], .wahl button.an{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .knopf.voll{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600;}
+  .knopf:disabled{opacity:.5; cursor:default;}
+  main.wrap{padding-top:1rem;}
+  .hinweis{background:var(--bg-panel-2); border-left:3px solid var(--accent); padding:.7rem 1rem; margin:0 0 1rem; font-size:.92rem;}
+  .hinweis.warn{border-left-color:#ff8a80;}
+  .filter{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin:0 0 .6rem; font-size:.9rem;}
+  .filter .feld{display:flex; gap:6px; align-items:center; color:var(--text-muted);}
+  .filter select, .filter input[type=search], .formular input[type=text], .formular input[type=number], .formular select, textarea, input[type=date]{
+    background:var(--bg-panel); color:var(--text-light); border:1px solid var(--line-strong); border-radius:var(--radius); padding:6px 8px; font:inherit; font-size:.9rem;}
+  .filter input[type=search]{min-width:200px; flex:1 1 200px; max-width:320px;}
+  .wahl{display:flex; gap:4px; flex-wrap:wrap;}
+  .wahl button{padding:4px 11px; font-size:.85rem;}
+  .zaehler{color:var(--text-muted); font-size:.9rem; margin:.4rem 0 0;}
+  .naechste{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--text-muted);}
+  .naechste b{color:var(--accent-soft); font-weight:500;}
+
+  .masonry.klein{column-count:5;}
+  @media (max-width:1100px){ .masonry.klein{column-count:3;} }
+  @media (max-width:760px){ .masonry.klein{column-count:2; column-gap:10px;} }
+  .m-item{background:var(--bg-panel);}
+  .m-item.geaendert{outline:2px solid #e6c34a;}
+  .m-item figcaption{font-family:'Work Sans',Arial,sans-serif; font-size:.85rem; letter-spacing:0; color:var(--text-light);}
+  .m-item figcaption .titel b{color:var(--text-light); font-weight:600;}
+  .codes{font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--text-muted); margin:.25rem 0 .35rem; display:flex; flex-wrap:wrap; gap:4px 8px;}
+  .codes .tag{color:var(--accent-soft);}
+  .codes .kz{border:1px solid var(--line-strong); padding:0 5px; border-radius:3px; color:var(--text-light);}
+  .stufe{position:absolute; top:8px; left:8px; z-index:2; min-width:28px; height:28px; padding:0 7px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:.85rem; color:#fff; background:rgba(14,17,12,.7); border:1px solid rgba(237,231,214,.35);}
+  .stufe.A{background:#2f6b3a;} .stufe.B{background:#3b5f80;} .stufe.Kunst{background:#6b4a80;}
+  .gesch{position:absolute; top:8px; right:8px; z-index:2; height:28px; padding:0 9px; border-radius:14px; display:flex; align-items:center; gap:4px;
+    font-size:.78rem; background:rgba(14,17,12,.7); border:1px solid rgba(237,231,214,.35); color:var(--text-light);}
+  .gesch.nein{opacity:.75; border-style:dashed;}
+  .chips{display:flex; flex-wrap:wrap; gap:4px;}
+  .chip{font-size:.72rem; border-radius:999px; padding:1px 8px; border:1px solid var(--line-strong); white-space:nowrap;}
+  .chip.drauf{background:#2f6b3a; border-color:#2f6b3a; color:#fff;}
+  .chip.gut{border-color:#7fc28b; color:#b9e6c0;}
+  .chip.geht{border-color:#d8b44a; color:#f0d98a; border-style:dashed;}
+  .chip.nein{opacity:.45; text-decoration:line-through;}
+  .notiz{margin:.4rem 0 0; font-size:.8rem; color:var(--frost); white-space:pre-wrap;}
+  .karte-fuss{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:.5rem;}
+  .karte-fuss .datum{font-size:.72rem; color:var(--text-muted); font-family:'JetBrains Mono',monospace;}
+  .bearbeiten-knopf{border:1px solid var(--line-strong); background:transparent; color:var(--accent-soft); border-radius:999px; padding:3px 11px; cursor:pointer; font:inherit; font-size:.8rem;}
+  .editor{border-top:1px solid var(--line); margin-top:.6rem; padding-top:.6rem; display:grid; gap:.55rem;}
+  .editor .zeile{display:grid; grid-template-columns:minmax(92px,1fr) auto; gap:4px 8px; align-items:center;}
+  .editor .zeile .name{font-size:.82rem;}
+  .editor .seg{display:flex; gap:2px;}
+  .editor .seg button{border:1px solid var(--line-strong); background:transparent; color:var(--text-light); padding:2px 6px; font-size:.75rem; cursor:pointer; border-radius:3px; font-family:inherit;}
+  .editor .seg button.an{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .editor .hoch{grid-column:1 / -1; display:flex; gap:6px; align-items:center; font-size:.78rem; color:var(--text-muted); padding-left:4px; margin-bottom:4px;}
+  .editor .hoch input[type=date]{padding:1px 4px; font-size:.75rem;}
+  .editor .auto{grid-column:1 / -1; font-size:.75rem; color:var(--text-muted); padding-left:4px; margin-bottom:4px;}
+  .editor textarea{width:100%; min-height:3.2em;}
+  .editor .titel-zeile{font-size:.82rem; color:var(--text-muted);}
+  .masonry.klein .editor .zeile{grid-template-columns:1fr;}
+
+  /* Lightbox */
+  .gross{position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.92); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2vh 2vw; cursor:zoom-out;}
+  .gross[hidden]{display:none;}
+  .gross img{max-width:96vw; max-height:88vh; object-fit:contain;}
+  .gross p{color:var(--text-light); margin:.6rem 0 0; font-size:.9rem; text-align:center;}
+
+  /* Speicherleiste */
+  .speichern{position:fixed; left:0; right:0; bottom:0; z-index:30; background:var(--bg-panel-2); border-top:1px solid var(--line-strong);
+    padding:12px 16px; display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap;}
+  .speichern[hidden]{display:none;}
+  .meldung.ok{color:#7fc28b;} .meldung.warn{color:#ff8a80;}
+
+  /* Neues Foto */
+  .formular{max-width:640px; display:grid; gap:1rem;}
+  .formular label.block{display:grid; gap:4px; font-size:.92rem;}
+  .formular small{color:var(--text-muted); font-size:.8rem;}
+  .formular input[type=text]{width:100%;}
+  .vorschau{max-width:100%; max-height:340px; display:block; margin-top:6px;}
+  .gross-code{font-family:'JetBrains Mono',monospace; font-size:1.3rem; color:var(--accent-soft);}
+  .produktwahl{display:grid; gap:8px;}
+  .produktwahl .p{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; border:1px solid var(--line); padding:8px 10px;}
+  .produktwahl .p .nr{font-family:'JetBrains Mono',monospace; color:var(--accent-soft);}
+  .produktwahl .p input[type=number]{width:80px;}
+  .leer{color:var(--text-muted); font-style:italic;}
+  /* Seiten-Stil (styles.css) macht label/input breit – hier zurücknehmen */
+  label{display:inline; margin:0; font-size:inherit; color:inherit;}
+  label.block{display:grid; color:var(--text-light);}
+  label.feld{display:flex;}
+  input[type=checkbox]{width:auto; display:inline-block; margin:0 4px 0 0; vertical-align:middle; accent-color:var(--accent);}
+  .formular .p label, .formular > label{display:inline-flex; align-items:center; gap:6px; color:var(--text-light);}
+  .editor label.hoch{display:flex;}
+  .editor label.titel-zeile{display:grid; gap:3px;}
+  input[type=date]{width:auto;}
+</style>
+</head>
+<body>
+
+<div class="kopfleiste">
+  <div class="wrap">
+    <h1>Bilder-Übersicht</h1>
+    <div class="reiter" role="tablist">
+      <button type="button" role="tab" data-reiter="bilder" aria-selected="true">Alle Bilder</button>
+      <button type="button" role="tab" data-reiter="neu" aria-selected="false">＋ Neues Foto</button>
+    </div>
+    <a href="./">← Admin</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="anmelde-hinweis" class="hinweis warn" hidden></div>
+
+  <!-- ============ REITER 1: ALLE BILDER ============ -->
+  <div id="reiter-bilder">
+    <details class="hinweis" style="margin-bottom:.8rem;">
+      <summary style="cursor:pointer;">So geht's (kurz)</summary>
+      <p style="margin:.5rem 0 0;">Unter jedem Foto auf <b>✎ Markieren</b> tippen. Dort je Plattform:
+        <b>gut / geht / nein</b> = wie gut geeignet, und Haken <b>„schon hochgeladen“</b> (Datum wird von selbst heute).
+        Unten erscheint dann <b>Speichern</b>. Oben filtern, z. B. Plattform „imageBROKER“ + „geeignet, noch nicht drauf“ = deine To-do-Liste.
+        Postkarte, Lesezeichen, Klappkarte und eigener Shop werden automatisch aus deinem Bestand erkannt.</p>
+    </details>
+    <div class="filter">
+      <input type="search" id="suche" placeholder="Suchen: Tier, Tag, L7, Notiz …" aria-label="Bilder durchsuchen">
+      <span class="feld">Serie <span class="wahl" id="f-serie"></span></span>
+    </div>
+    <div class="filter">
+      <span class="feld">Stufe <span class="wahl" id="f-stufe"></span></span>
+      <span class="feld">Geschichte <span class="wahl" id="f-gesch"></span></span>
+    </div>
+    <div class="filter">
+      <label class="feld">Plattform <select id="f-plattform"></select></label>
+      <label class="feld">Zustand <select id="f-zustand">
+        <option value="offen">geeignet, noch nicht drauf</option>
+        <option value="drauf">schon drauf</option>
+        <option value="nichtdrauf">noch nicht drauf</option>
+        <option value="gut">gut geeignet</option>
+        <option value="geht">geht (mit Abstrichen)</option>
+        <option value="nein">nicht geeignet</option>
+        <option value="unbewertet">noch nicht bewertet</option>
+      </select></label>
+      <label class="feld">Sortieren <select id="f-sort">
+        <option value="">wie im Admin</option>
+        <option value="neu">neueste zuerst</option>
+        <option value="alt">älteste zuerst</option>
+        <option value="titel">Titel A–Z</option>
+        <option value="tag">Tag (Serie + Nummer)</option>
+        <option value="stufe">Stufe (A zuerst)</option>
+        <option value="viel">auf den meisten Plattformen</option>
+        <option value="wenig">auf den wenigsten Plattformen</option>
+      </select></label>
+      <span class="wahl" id="f-groesse"><button type="button" data-groesse="gross" class="an">groß</button><button type="button" data-groesse="klein">klein</button></span>
+      <button type="button" class="knopf" id="f-reset">Filter zurücksetzen</button>
+    </div>
+    <p class="zaehler" id="zaehler"></p>
+    <div class="masonry" id="galerie"><p class="leer">Lade Bilder …</p></div>
+  </div>
+
+  <!-- ============ REITER 2: NEUES FOTO ============ -->
+  <div id="reiter-neu" hidden>
+    <p class="hinweis">Hier legst du ein neues Foto an. <b>Tag</b> (z. B. waldleben12) und <b>Nummern</b> (L…, M…, K…) vergibt die Seite selbst:
+      immer die höchste vorhandene Zahl + 1, nie doppelt. Englisch, Aufnahmeort und Karte ergänzt du danach wie gewohnt im Admin.</p>
+    <p class="naechste" id="naechste-codes"></p>
+    <form class="formular" id="neu-form" autocomplete="off">
+      <label class="block">Foto
+        <input type="file" id="n-datei" accept="image/*" required>
+        <small>Wird automatisch verkleinert (max. 1600 px, WebP) – wie beim Hochladen im Admin.</small>
+        <img id="n-vorschau" class="vorschau" alt="" hidden>
+      </label>
+      <label class="block">Serie (Galerie)
+        <select id="n-serie" required></select>
+        <span>Tag: <span class="gross-code" id="n-id">–</span></span>
+      </label>
+      <label class="block">Tierart / Titel (fett) *
+        <input type="text" id="n-art" required placeholder="z. B. Rotkehlchen">
+      </label>
+      <label class="block">Zusatz hinter dem Punkt
+        <input type="text" id="n-zusatz" placeholder="z. B. im Schnee">
+      </label>
+      <label class="block">Bildbeschreibung (Alt-Text) *
+        <input type="text" id="n-alt" required placeholder="z. B. Rotkehlchen sitzt auf einem verschneiten Ast">
+        <small>Ein sachlicher Satz für Screenreader und Google.</small>
+      </label>
+      <div class="block">Produkte (Nummer kommt automatisch)
+        <div class="produktwahl" id="n-produkte"></div>
+      </div>
+      <label class="block">Stufe (nur für dich)
+        <select id="n-stufe"><option value="">noch offen</option><option>A</option><option>B</option><option>Kunst</option></select>
+      </label>
+      <label class="block">Notiz (nur für dich)
+        <textarea id="n-notiz" rows="2"></textarea>
+      </label>
+      <label><input type="checkbox" id="n-versteckt"> Erst mal ausblenden (noch nicht auf der Webseite zeigen)</label>
+      <div><button type="submit" class="knopf voll" id="n-los">Foto anlegen &amp; speichern</button></div>
+      <p class="meldung" id="n-meldung"></p>
+    </form>
+  </div>
+</main>
+
+<div class="gross" id="gross" hidden><img alt=""><p></p></div>
+
+<div class="speichern" id="speicherleiste" hidden>
+  <span class="meldung" id="meldung"></span>
+  <button type="button" class="knopf" id="verwerfen">Verwerfen</button>
+  <button type="button" class="knopf voll" id="speichern">Speichern</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- Einstellungen ---- */
+  var REPO = 'bg-naturfotografie/bg-naturfotografie.github.io';
+  var ZWEIG = 'main';
+  var DATEI_MOTIVE = 'daten/motive.json';
+  var DATEI_INTERN = 'daten/bilder-intern.json';
+  var DATEI_GESCHICHTEN = 'daten/geschichten.json';
+  var FOTO_ORDNER = 'bilder/fotos/';
+
+  /* Plattformen. Neue einfach unten anhängen (id = kurzer Name ohne Leerzeichen).
+     auto = wird aus dem Bestand erkannt, nicht von Hand abgehakt. */
+  var PLATTFORMEN = [
+    { id: 'adobe',       name: 'Adobe Stock' },
+    { id: 'imagebroker', name: 'imageBROKER' },
+    { id: 'alamy',       name: 'Alamy' },
+    { id: 'photocircle', name: 'Photocircle' },
+    { id: 'calvendo',    name: 'Calvendo' },
+    { id: 'displate',    name: 'Displate' },
+    { id: 'spreadshirt', name: 'Spreadshirt' },
+    { id: 'society',     name: 'Society Handmade' },
+    { id: 'instagram',   name: 'Instagram' },
+    { id: 'vgbild',      name: 'VG Bild-Kunst', drauf: 'gemeldet' },
+    { id: 'shop',        name: 'Eigener Shop', auto: function (m) { return m.imShop !== false && !m.versteckt; } },
+    { id: 'postkarte',   name: 'Postkarte',    auto: produktDa('postkarte') },
+    { id: 'lesezeichen', name: 'Lesezeichen',  auto: produktDa('lesezeichen') },
+    { id: 'klappkarte',  name: 'Klappkarte',   auto: produktDa('klappkarte') }
+  ];
+  function produktDa(art) {
+    return function (m) { var o = m[art] || {}; return !!(String(o.nummer || '').trim() || o.vorraetig === true); };
+  }
+  var PRODUKTE = [
+    { id: 'lesezeichen', name: 'Lesezeichen', praefix: 'L' },
+    { id: 'postkarte',   name: 'Postkarte',   praefix: 'M' },
+    { id: 'klappkarte',  name: 'Klappkarte',  praefix: 'K' }
+  ];
+  var STUFEN = ['A', 'B', 'Kunst'];
+  var GEEIGNET = [{ id: 'gut', text: 'gut' }, { id: 'geht', text: 'geht' }, { id: 'nein', text: 'nein' }];
+
+  var zustand = {
+    motive: [], serien: [], intern: {}, arbeit: {}, mitGeschichte: {}, geschichtenIds: [],
+    offen: {}, token: null,
+    filter: { suche: '', serie: '', stufe: '', gesch: '', plattform: '', zustand: 'offen', sort: '', groesse: 'gross' }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function normal(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function heute() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function datumDe(iso) { if (!iso) return ''; var t = String(iso).split('-'); return t.length === 3 ? t[2] + '.' + t[1] + '.' + t[0] : iso; }
+  function kopie(o) { return JSON.parse(JSON.stringify(o)); }
+
+  /* ---- Anmeldung aus dem Admin-Bereich (gleicher Browser) ---- */
+  function tokenHolen() {
+    try {
+      var u = JSON.parse(localStorage.getItem('sveltia-cms.user') || 'null');
+      return (u && u.backendName === 'github' && u.token) ? u.token : null;
+    } catch (e) { return null; }
+  }
+  function b64NachText(b64) {
+    var bin = atob(b64.replace(/\n/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function bytesNachB64(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function textNachB64(text) { return bytesNachB64(new TextEncoder().encode(text)); }
+  function api(pfad, optionen) {
+    optionen = optionen || {};
+    optionen.headers = Object.assign({ 'Authorization': 'token ' + zustand.token, 'Accept': 'application/vnd.github+json' }, optionen.headers || {});
+    if (optionen.body) optionen.headers['Content-Type'] = 'application/json';
+    optionen.cache = 'no-store';
+    return fetch('https://api.github.com/repos/' + REPO + pfad, optionen);
+  }
+  function apiJson(pfad, optionen) {
+    return api(pfad, optionen).then(function (r) {
+      if (r.status === 401) throw new Error('anmeldung');
+      if (!r.ok) { var e = new Error('GitHub antwortet mit ' + r.status); e.status = r.status; throw e; }
+      return r.json();
+    });
+  }
+  /* Mit Anmeldung frisch von GitHub, sonst von der Webseite */
+  function dateiLesen(pfad, leerErlaubt) {
+    if (zustand.token) {
+      return api('/contents/' + pfad + '?ref=' + ZWEIG).then(function (r) {
+        if (r.status === 401) throw new Error('anmeldung');
+        if (r.status === 404 && leerErlaubt) return null;
+        if (!r.ok) throw new Error('GitHub antwortet mit ' + r.status);
+        return r.json();
+      }).then(function (j) { return j ? { daten: JSON.parse(b64NachText(j.content)), sha: j.sha } : { daten: null, sha: null }; });
+    }
+    return fetch('../' + pfad, { cache: 'no-cache' }).then(function (r) {
+      if (r.status === 404 && leerErlaubt) return null;
+      if (!r.ok) throw new Error(pfad);
+      return r.json();
+    }).then(function (d) { return { daten: d, sha: null }; });
+  }
+
+  /* ---- Bilder ---- */
+  function bildPfad(p) { return p ? '..' + (p.charAt(0) === '/' ? '' : '/') + p : ''; }
+  function kleinPfad(p) {
+    if (!p) return p;
+    var s = String(p).replace(/^\//, '');
+    if (s.indexOf('bilder/') !== 0 || s.indexOf('bilder/klein/') === 0) return bildPfad(p);
+    return '../bilder/klein/' + s.slice('bilder/'.length);
+  }
+  window.bgGrossesBild = function (img) { img.onerror = null; img.src = img.getAttribute('data-gross'); };
+
+  /* ---- Interne Daten eines Bildes (Arbeitskopie) ---- */
+  function leererEintrag() { return { stufe: '', hinzugefuegt: '', geeignet: {}, hochgeladen: {}, notiz: '' }; }
+  function eintrag(id) {
+    if (!zustand.arbeit[id]) zustand.arbeit[id] = leererEintrag();
+    var e = zustand.arbeit[id];
+    e.geeignet = e.geeignet || {}; e.hochgeladen = e.hochgeladen || {};
+    return e;
+  }
+  function geaendertIds() {
+    return Object.keys(zustand.arbeit).filter(function (id) {
+      return JSON.stringify(sauber(zustand.arbeit[id])) !== JSON.stringify(sauber(zustand.intern[id] || leererEintrag()));
+    });
+  }
+  /* Leere Felder weglassen, damit „nichts“ und „leer“ gleich zählen */
+  function sauber(e) {
+    var o = {};
+    Object.keys(e || {}).sort().forEach(function (k) {
+      var v = e[k];
+      if (v && typeof v === 'object') {
+        var inner = {};
+        Object.keys(v).sort().forEach(function (k2) { if (v[k2]) inner[k2] = v[k2]; });
+        if (Object.keys(inner).length) o[k] = inner;
+      } else if (v !== '' && v != null) o[k] = v;
+    });
+    return o;
+  }
+
+  function istDrauf(m, p) { return p.auto ? p.auto(m) : !!eintrag(m.id).hochgeladen[p.id]; }
+  function eignung(m, p) { return eintrag(m.id).geeignet[p.id] || ''; }
+  function anzahlDrauf(m) { return PLATTFORMEN.filter(function (p) { return istDrauf(m, p); }).length; }
+  function titel(m) { return { art: (m.art && m.art.de) || m.id, zusatz: (m.zusatz && m.zusatz.de) || '' }; }
+  function nummern(m) { return PRODUKTE.map(function (a) { return String((m[a.id] || {}).nummer || '').trim(); }).filter(Boolean); }
+  function tagTeile(id) { var t = /^(.*?)(\d+)$/.exec(id); return t ? [t[1], parseInt(t[2], 10)] : [id, 0]; }
+
+  /* ---- Nächste freie Codes ---- */
+  function naechsteId(serie) {
+    var praefix = String(serie || '').toLowerCase();
+    var max = 0, re = new RegExp('^' + praefix.replace(/[^a-z0-9]/g, '') + '(\\d+)$');
+    zustand.motive.map(function (m) { return m.id; }).concat(zustand.geschichtenIds, Object.keys(zustand.intern)).forEach(function (id) {
+      var t = re.exec(id || ''); if (t) max = Math.max(max, parseInt(t[1], 10));
+    });
+    return praefix + (max + 1);
+  }
+  function naechsteNummer(art) {
+    var p = PRODUKTE.filter(function (a) { return a.id === art; })[0];
+    var max = 0, re = new RegExp('^' + p.praefix + '(\\d+)$', 'i');
+    zustand.motive.forEach(function (m) { var t = re.exec(String((m[art] || {}).nummer || '').trim()); if (t) max = Math.max(max, parseInt(t[1], 10)); });
+    return p.praefix + (max + 1);
+  }
+  function naechsteZeigen() {
+    $('naechste-codes').innerHTML = 'Nächste freie: ' + zustand.serien.map(function (s) { return '<b>' + esc(naechsteId(s.id)) + '</b>'; }).join(' · ') +
+      ' · ' + PRODUKTE.map(function (a) { return '<b>' + esc(naechsteNummer(a.id)) + '</b>'; }).join(' · ');
+  }
+
+  /* ============ FILTER ============ */
+  function wahlZeichnen(ziel, optionen, wert, schluessel) {
+    $(ziel).innerHTML = optionen.map(function (o) {
+      return '<button type="button" data-f="' + schluessel + '" data-wert="' + esc(o.wert) + '" class="' + (o.wert === wert ? 'an' : '') + '">' + esc(o.text) + '</button>';
+    }).join('');
+  }
+  function filterZeichnen() {
+    var f = zustand.filter;
+    wahlZeichnen('f-serie', [{ wert: '', text: 'alle' }].concat(zustand.serien.map(function (s) { return { wert: s.id, text: (s.name && s.name.de) || s.id }; })), f.serie, 'serie');
+    wahlZeichnen('f-stufe', [{ wert: '', text: 'alle' }, { wert: 'A', text: 'A' }, { wert: 'B', text: 'B' }, { wert: 'Kunst', text: 'Kunst' }, { wert: '-', text: 'ohne' }], f.stufe, 'stufe');
+    wahlZeichnen('f-gesch', [{ wert: '', text: 'egal' }, { wert: 'ja', text: 'hat eine' }, { wert: 'nein', text: 'noch keine' }], f.gesch, 'gesch');
+    $('f-plattform').innerHTML = '<option value="">– alle –</option>' + PLATTFORMEN.map(function (p) {
+      return '<option value="' + p.id + '"' + (p.id === f.plattform ? ' selected' : '') + '>' + esc(p.name) + '</option>';
+    }).join('');
+    $('f-zustand').value = f.zustand;
+    $('f-zustand').disabled = !f.plattform;
+    $('f-sort').value = f.sort;
+    $('suche').value = f.suche;
+    Array.prototype.forEach.call($('f-groesse').children, function (b) { b.className = b.getAttribute('data-groesse') === f.groesse ? 'an' : ''; });
+  }
+  function filterMerken() { try { localStorage.setItem('bg-bilder-filter', JSON.stringify(zustand.filter)); } catch (e) {} }
+  function filterLaden() {
+    try { Object.assign(zustand.filter, JSON.parse(localStorage.getItem('bg-bilder-filter') || '{}')); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-f]'); if (!b) return;
+    zustand.filter[b.getAttribute('data-f')] = b.getAttribute('data-wert');
+    neuZeichnen();
+  });
+  $('f-groesse').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-groesse]'); if (!b) return;
+    zustand.filter.groesse = b.getAttribute('data-groesse'); neuZeichnen();
+  });
+  $('suche').addEventListener('input', function () { zustand.filter.suche = this.value; galerieZeichnen(); filterMerken(); });
+  $('f-plattform').addEventListener('change', function () { zustand.filter.plattform = this.value; neuZeichnen(); });
+  $('f-zustand').addEventListener('change', function () { zustand.filter.zustand = this.value; neuZeichnen(); });
+  $('f-sort').addEventListener('change', function () { zustand.filter.sort = this.value; neuZeichnen(); });
+  $('f-reset').addEventListener('click', function () {
+    var g = zustand.filter.groesse;
+    zustand.filter = { suche: '', serie: '', stufe: '', gesch: '', plattform: '', zustand: 'offen', sort: '', groesse: g };
+    neuZeichnen();
+  });
+  function neuZeichnen() { filterZeichnen(); galerieZeichnen(); filterMerken(); }
+
+  function passt(m) {
+    var f = zustand.filter, e = eintrag(m.id);
+    if (f.serie && m.kategorie !== f.serie) return false;
+    if (f.stufe === '-' ? e.stufe : (f.stufe && e.stufe !== f.stufe)) return false;
+    if (f.gesch === 'ja' && !zustand.mitGeschichte[m.id]) return false;
+    if (f.gesch === 'nein' && zustand.mitGeschichte[m.id]) return false;
+    if (f.plattform) {
+      var p = PLATTFORMEN.filter(function (x) { return x.id === f.plattform; })[0];
+      if (p) {
+        var drauf = istDrauf(m, p), g = eignung(m, p);
+        var ok = {
+          offen: !drauf && (g === 'gut' || g === 'geht'),
+          drauf: drauf, nichtdrauf: !drauf,
+          gut: g === 'gut', geht: g === 'geht', nein: g === 'nein', unbewertet: !g
+        }[f.zustand];
+        if (!ok) return false;
+      }
+    }
+    if (f.suche) {
+      var t = titel(m);
+      var heu = [t.art, t.zusatz, m.id, m.code, e.notiz, e.titelEn, m.kategorie].concat(nummern(m)).join(' ');
+      if (normal(heu).indexOf(normal(f.suche)) === -1) return false;
+    }
+    return true;
+  }
+  function sortieren(liste) {
+    var s = zustand.filter.sort;
+    if (!s) return liste;
+    var datum = function (m) { return eintrag(m.id).hinzugefuegt || ''; };
+    var stufeRang = function (m) { var i = STUFEN.indexOf(eintrag(m.id).stufe); return i === -1 ? 9 : i; };
+    var cmp = {
+      neu: function (a, b) { return datum(b).localeCompare(datum(a)); },
+      alt: function (a, b) { return (datum(a) || '9').localeCompare(datum(b) || '9'); },
+      titel: function (a, b) { return (titel(a).art + titel(a).zusatz).localeCompare(titel(b).art + titel(b).zusatz, 'de'); },
+      tag: function (a, b) { var x = tagTeile(a.id), y = tagTeile(b.id); return x[0].localeCompare(y[0]) || x[1] - y[1]; },
+      stufe: function (a, b) { return stufeRang(a) - stufeRang(b); },
+      viel: function (a, b) { return anzahlDrauf(b) - anzahlDrauf(a); },
+      wenig: function (a, b) { return anzahlDrauf(a) - anzahlDrauf(b); }
+    }[s];
+    return cmp ? liste.slice().sort(cmp) : liste;
+  }
+
+  /* ============ GALERIE ============ */
+  function chipsHtml(m) {
+    return PLATTFORMEN.map(function (p) {
+      var drauf = istDrauf(m, p), g = eignung(m, p);
+      if (drauf) return '<span class="chip drauf" title="' + esc(p.name) + ': ' + (p.drauf || 'schon drauf') +
+        (eintrag(m.id).hochgeladen[p.id] ? ' seit ' + datumDe(eintrag(m.id).hochgeladen[p.id]) : '') + '">✓ ' + esc(p.name) + '</span>';
+      if (g === 'gut') return '<span class="chip gut" title="gut geeignet, noch nicht drauf">' + esc(p.name) + '</span>';
+      if (g === 'geht') return '<span class="chip geht" title="geht mit Abstrichen, noch nicht drauf">' + esc(p.name) + ' ?</span>';
+      if (g === 'nein' && zustand.filter.plattform === p.id) return '<span class="chip nein">' + esc(p.name) + '</span>';
+      return '';
+    }).join('');
+  }
+  function editorHtml(m) {
+    var e = eintrag(m.id);
+    var html = '<div class="editor" data-id="' + esc(m.id) + '">' +
+      '<div class="zeile"><span class="name"><b>Stufe</b></span><span class="seg">' +
+      STUFEN.concat(['']).map(function (s) {
+        return '<button type="button" data-aktion="stufe" data-wert="' + s + '" class="' + (e.stufe === s ? 'an' : '') + '">' + (s || '–') + '</button>';
+      }).join('') + '</span></div>';
+    PLATTFORMEN.forEach(function (p) {
+      var g = e.geeignet[p.id] || '';
+      html += '<div class="zeile"><span class="name">' + esc(p.name) + '</span><span class="seg">' +
+        GEEIGNET.map(function (x) {
+          return '<button type="button" data-aktion="geeignet" data-p="' + p.id + '" data-wert="' + x.id + '" class="' + (g === x.id ? 'an' : '') + '">' + x.text + '</button>';
+        }).join('') + '</span>';
+      if (p.auto) {
+        html += '<span class="auto">' + (p.auto(m) ? '✓ ist da (aus Bestand/Shop)' : 'noch nicht da (aus Bestand/Shop)') + '</span>';
+      } else {
+        var d = e.hochgeladen[p.id] || '';
+        html += '<label class="hoch"><input type="checkbox" data-aktion="hoch" data-p="' + p.id + '"' + (d ? ' checked' : '') + '> ' +
+          (p.drauf || 'schon hochgeladen') + (d ? ' am <input type="date" data-aktion="hochdatum" data-p="' + p.id + '" value="' + esc(d) + '">' : '') + '</label>';
+      }
+      html += '</div>';
+    });
+    html += '<label class="titel-zeile">Seit wann auf der Webseite <input type="date" data-aktion="datum" value="' + esc(e.hinzugefuegt || '') + '"></label>' +
+      '<label class="titel-zeile">Notiz<textarea data-aktion="notiz" rows="2">' + esc(e.notiz || '') + '</textarea></label>' +
+      (e.titelEn ? '<span class="titel-zeile">Englischer Titel (Agenturen): ' + esc(e.titelEn) + '</span>' : '') +
+      '<a class="titel-zeile" href="./#/collections/_singletons/entries/motive" style="color:var(--accent-soft)">Motiv im Admin bearbeiten →</a>' +
+      '</div>';
+    return html;
+  }
+  function karteHtml(m) {
+    var t = titel(m), e = eintrag(m.id), gesch = !!zustand.mitGeschichte[m.id];
+    var geaendert = geaendertIds().indexOf(m.id) !== -1;
+    return '<figure class="m-item' + (geaendert ? ' geaendert' : '') + '" data-id="' + esc(m.id) + '">' +
+      (e.stufe ? '<span class="stufe ' + esc(e.stufe) + '" title="Stufe ' + esc(e.stufe) + '">' + esc(e.stufe) + '</span>' : '') +
+      (gesch ? '<a class="gesch" href="../geschichte.html?id=' + encodeURIComponent(m.id) + '" target="_blank" title="Geschichte ansehen">📖 Geschichte</a>'
+        : '<span class="gesch nein" title="noch keine Geschichte">📖 –</span>') +
+      '<img loading="lazy" src="' + esc(kleinPfad(m.bild)) + '" data-gross="' + esc(bildPfad(m.bild)) + '" onerror="bgGrossesBild(this)" alt="' + esc((m.alt && m.alt.de) || '') + '">' +
+      '<figcaption>' +
+        '<div class="titel"><b>' + esc(t.art) + '</b>' + (t.zusatz ? ' · ' + esc(t.zusatz) : '') + '</div>' +
+        '<div class="codes"><span class="tag" title="Tag / ID (steht in QR-Codes)">' + esc(m.id) + '</span>' +
+          nummern(m).map(function (n) { return '<span class="kz">' + esc(n) + '</span>'; }).join('') +
+          (m.code ? '<span title="alter Inventar-Code">alt ' + esc(m.code) + '</span>' : '') +
+          (m.versteckt ? '<span>· ausgeblendet</span>' : '') + '</div>' +
+        '<div class="chips">' + chipsHtml(m) + '</div>' +
+        (e.notiz ? '<p class="notiz">' + esc(e.notiz) + '</p>' : '') +
+        '<div class="karte-fuss"><span class="datum">' + (e.hinzugefuegt ? 'seit ' + datumDe(e.hinzugefuegt) : '') + '</span>' +
+          '<button type="button" class="bearbeiten-knopf" data-aktion="auf">' + (zustand.offen[m.id] ? 'fertig ✓' : '✎ Markieren') + '</button></div>' +
+        (zustand.offen[m.id] ? editorHtml(m) : '') +
+      '</figcaption></figure>';
+  }
+  function galerieZeichnen() {
+    var liste = sortieren(zustand.motive.filter(passt));
+    var gal = $('galerie');
+    gal.className = 'masonry' + (zustand.filter.groesse === 'klein' ? ' klein' : '');
+    gal.innerHTML = liste.length ? liste.map(karteHtml).join('') : '<p class="leer">Keine Bilder passen zu diesem Filter.</p>';
+    $('zaehler').textContent = liste.length + ' von ' + zustand.motive.length + ' Bildern';
+    leisteAktualisieren();
+  }
+  function karteNeu(id) {
+    var alt = $('galerie').querySelector('figure[data-id="' + CSS.escape(id) + '"]');
+    var m = zustand.motive.filter(function (x) { return x.id === id; })[0];
+    if (!alt || !m) return;
+    var tmp = document.createElement('div'); tmp.innerHTML = karteHtml(m);
+    alt.parentNode.replaceChild(tmp.firstChild, alt);
+    leisteAktualisieren();
+  }
+
+  /* Klicks in der Galerie */
+  $('galerie').addEventListener('click', function (ev) {
+    var img = ev.target.closest('img');
+    if (img && img.closest('.m-item') && !ev.target.closest('.editor')) {
+      var fig = img.closest('.m-item');
+      var m = zustand.motive.filter(function (x) { return x.id === fig.getAttribute('data-id'); })[0];
+      var g = $('gross'); g.querySelector('img').src = bildPfad(m.bild);
+      g.querySelector('p').textContent = titel(m).art + (titel(m).zusatz ? ' · ' + titel(m).zusatz : '') + '  ·  ' + m.id;
+      g.hidden = false; return;
+    }
+    var b = ev.target.closest('[data-aktion]'); if (!b || b.tagName === 'INPUT' || b.tagName === 'TEXTAREA') return;
+    var id = b.closest('.m-item').getAttribute('data-id');
+    var e = eintrag(id), aktion = b.getAttribute('data-aktion'), wert = b.getAttribute('data-wert'), p = b.getAttribute('data-p');
+    if (aktion === 'auf') { zustand.offen[id] = !zustand.offen[id]; }
+    else if (aktion === 'stufe') { e.stufe = wert; }
+    else if (aktion === 'geeignet') { if (e.geeignet[p] === wert) delete e.geeignet[p]; else e.geeignet[p] = wert; }
+    else return;
+    karteNeu(id);
+  });
+  $('galerie').addEventListener('change', function (ev) {
+    var f = ev.target, aktion = f.getAttribute('data-aktion'); if (!aktion) return;
+    var id = f.closest('.m-item').getAttribute('data-id'), e = eintrag(id), p = f.getAttribute('data-p');
+    if (aktion === 'hoch') { if (f.checked) e.hochgeladen[p] = heute(); else delete e.hochgeladen[p]; }
+    else if (aktion === 'hochdatum') { if (f.value) e.hochgeladen[p] = f.value; }
+    else if (aktion === 'datum') { e.hinzugefuegt = f.value; }
+    else if (aktion === 'notiz') { e.notiz = f.value; }
+    else return;
+    karteNeu(id);
+  });
+  $('gross').addEventListener('click', function () { this.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('gross').hidden = true; });
+
+  /* ============ SPEICHERN ============ */
+  function leisteAktualisieren(meldung, klasse) {
+    var n = geaendertIds().length;
+    $('speicherleiste').hidden = !n && !meldung;
+    $('speichern').disabled = !n || !zustand.token;
+    $('verwerfen').hidden = !n;
+    var el = $('meldung');
+    if (meldung) { el.textContent = meldung; el.className = 'meldung ' + (klasse || ''); return; }
+    el.className = 'meldung';
+    el.textContent = n + (n === 1 ? ' Bild geändert' : ' Bilder geändert') + (!zustand.token ? ' · zum Speichern bitte erst im Admin anmelden' : '');
+  }
+  function speichern(versuch) {
+    versuch = versuch || 1;
+    var ids = geaendertIds();
+    $('speichern').disabled = true;
+    leisteAktualisieren('Speichere …');
+    return dateiLesen(DATEI_INTERN, true).then(function (f) {
+      var daten = f.daten || { bilder: {} };
+      daten.bilder = daten.bilder || {};
+      ids.forEach(function (id) { daten.bilder[id] = sauberSpeichern(zustand.arbeit[id]); });
+      var body = { message: 'Admin: Bilder-Übersicht geändert (' + ids.length + (ids.length === 1 ? ' Bild)' : ' Bilder)'),
+        content: textNachB64(JSON.stringify(daten, null, 2) + '\n'), branch: ZWEIG };
+      if (f.sha) body.sha = f.sha;
+      return api('/contents/' + DATEI_INTERN, { method: 'PUT', body: JSON.stringify(body) }).then(function (r) {
+        if ((r.status === 409 || r.status === 422) && versuch < 3) return speichern(versuch + 1);
+        if (r.status === 401) throw new Error('anmeldung');
+        if (!r.ok) throw new Error('GitHub antwortet mit ' + r.status);
+        zustand.intern = kopie(daten.bilder);
+        zustand.arbeit = kopie(daten.bilder);
+        galerieZeichnen();
+        leisteAktualisieren('✓ Gespeichert.', 'ok');
+        setTimeout(function () { if (!geaendertIds().length) $('speicherleiste').hidden = true; }, 4000);
+      });
+    }).catch(function (e) {
+      $('speichern').disabled = false;
+      leisteAktualisieren(e.message === 'anmeldung'
+        ? 'Anmeldung abgelaufen. Bitte im Admin neu anmelden, dann hier nochmal speichern (Seite offen lassen).'
+        : 'Speichern hat nicht geklappt (' + e.message + '). Bitte nochmal versuchen.', 'warn');
+    });
+  }
+  /* Feste Reihenfolge der Felder in der Datei, leere Häkchen weg */
+  function sauberSpeichern(e) {
+    var o = { stufe: e.stufe || '', hinzugefuegt: e.hinzugefuegt || '', geeignet: {}, hochgeladen: {}, notiz: e.notiz || '' };
+    PLATTFORMEN.forEach(function (p) {
+      if ((e.geeignet || {})[p.id]) o.geeignet[p.id] = e.geeignet[p.id];
+      if ((e.hochgeladen || {})[p.id]) o.hochgeladen[p.id] = e.hochgeladen[p.id];
+    });
+    Object.keys(e).forEach(function (k) { if (!(k in o)) o[k] = e[k]; }); // z. B. titelEn behalten
+    return o;
+  }
+  $('speichern').addEventListener('click', function () { speichern(1); });
+  $('verwerfen').addEventListener('click', function () { zustand.arbeit = kopie(zustand.intern); galerieZeichnen(); });
+  window.addEventListener('beforeunload', function (e) { if (geaendertIds().length) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* Fehlt bei einem Foto das Datum (z. B. im Admin neu angelegt)?
+     Dann bei GitHub nachsehen, wann die Bilddatei hochgeladen wurde.
+     Wird als Änderung vorgemerkt und beim nächsten Speichern mitgespeichert. */
+  function datenNachtragen() {
+    if (!zustand.token) return;
+    var fehlen = zustand.motive.filter(function (m) { return !eintrag(m.id).hinzugefuegt && m.bild; }).slice(0, 15);
+    fehlen.reduce(function (kette, m) {
+      return kette.then(function () {
+        return apiJson('/commits?sha=' + ZWEIG + '&per_page=100&path=' + encodeURIComponent(String(m.bild).replace(/^\//, ''))).then(function (liste) {
+          if (liste && liste.length) {
+            eintrag(m.id).hinzugefuegt = String(liste[liste.length - 1].commit.author.date).slice(0, 10);
+            karteNeu(m.id);
+          }
+        }).catch(function () {});
+      });
+    }, Promise.resolve());
+  }
+
+  /* ============ NEUES FOTO ============ */
+  function formularVorbereiten() {
+    $('n-serie').innerHTML = zustand.serien.map(function (s) {
+      return '<option value="' + esc(s.id) + '">' + esc((s.name && s.name.de) || s.id) + '</option>';
+    }).join('');
+    $('n-produkte').innerHTML = PRODUKTE.map(function (a) {
+      return '<div class="p" data-art="' + a.id + '"><label><input type="checkbox" data-nimm> ' + esc(a.name) + '</label>' +
+        '<span class="nr" hidden></span>' +
+        '<label class="stk" hidden>Stück <input type="number" min="0" step="1" inputmode="numeric" data-stueck placeholder="0"></label></div>';
+    }).join('');
+    codesAnzeigen();
+    naechsteZeigen();
+  }
+  function codesAnzeigen() {
+    $('n-id').textContent = naechsteId($('n-serie').value);
+    Array.prototype.forEach.call($('n-produkte').children, function (box) {
+      var an = box.querySelector('[data-nimm]').checked;
+      var nr = box.querySelector('.nr');
+      nr.hidden = !an; box.querySelector('.stk').hidden = !an;
+      nr.textContent = an ? '→ ' + naechsteNummer(box.getAttribute('data-art')) : '';
+    });
+  }
+  $('n-serie').addEventListener('change', codesAnzeigen);
+  $('n-produkte').addEventListener('change', codesAnzeigen);
+  $('n-datei').addEventListener('change', function () {
+    var f = this.files[0], v = $('n-vorschau');
+    if (!f) { v.hidden = true; return; }
+    v.src = URL.createObjectURL(f); v.hidden = false;
+  });
+
+  function dateiname(name, endung) {
+    var s = String(name || '').toLowerCase().replace(/\.[a-z0-9]+$/, '')
+      .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
+    return (s || 'foto') + '.' + endung;
+  }
+  /* Verkleinern wie im Admin: max. 1600 px, WebP 82 % (falls der Browser
+     kein WebP kann: JPEG) */
+  function verkleinern(datei) {
+    return new Promise(function (ok, fehler) {
+      var img = new Image();
+      img.onload = function () {
+        var f = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * f); c.height = Math.round(img.naturalHeight * f);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) {
+          if (b && b.type === 'image/webp') return ok({ blob: b, endung: 'webp' });
+          c.toBlob(function (j) { j ? ok({ blob: j, endung: 'jpg' }) : fehler(new Error('Bild konnte nicht umgewandelt werden')); }, 'image/jpeg', 0.86);
+        }, 'image/webp', 0.82);
+      };
+      img.onerror = function () { fehler(new Error('Bild konnte nicht gelesen werden')); };
+      img.src = URL.createObjectURL(datei);
+    });
+  }
+  function meldenNeu(text, klasse) { var el = $('n-meldung'); el.textContent = text; el.className = 'meldung ' + (klasse || ''); }
+
+  $('neu-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!zustand.token) { meldenNeu('Bitte zuerst im Admin anmelden (gleicher Browser), dann diese Seite neu laden.', 'warn'); return; }
+    var datei = $('n-datei').files[0];
+    if (!datei) return;
+    $('n-los').disabled = true;
+    meldenNeu('Verkleinere Foto …');
+    var bild, bildPfadNeu, blobSha;
+    verkleinern(datei).then(function (r) {
+      bild = r;
+      return r.blob.arrayBuffer();
+    }).then(function (buf) {
+      meldenNeu('Lade Foto hoch …');
+      return apiJson('/git/blobs', { method: 'POST', body: JSON.stringify({ content: bytesNachB64(new Uint8Array(buf)), encoding: 'base64' }) });
+    }).then(function (b) {
+      blobSha = b.sha;
+      return eintragen(1);
+    }).then(function (neu) {
+      meldenNeu('✓ Angelegt: ' + neu.id + (neu.nummern.length ? ' (' + neu.nummern.join(', ') + ')' : '') +
+        '. In 1–2 Minuten ist es auf der Webseite. Englisch, Ort und Karte ergänzt du im Admin unter Motive.', 'ok');
+      $('neu-form').reset(); $('n-vorschau').hidden = true;
+      return laden().then(function () { codesAnzeigen(); naechsteZeigen(); });
+    }).catch(function (e) {
+      meldenNeu(e.message === 'anmeldung' ? 'Anmeldung abgelaufen. Bitte im Admin neu anmelden und hier nochmal „Anlegen“ drücken.'
+        : 'Hat nicht geklappt (' + e.message + '). Bitte nochmal versuchen.', 'warn');
+    }).then(function () { $('n-los').disabled = false; });
+
+    /* Alles in EINEM Schritt speichern: Foto + motive.json + bilder-intern.json.
+       Codes werden mit dem frischesten Stand von GitHub berechnet. */
+    function eintragen(versuch) {
+      meldenNeu('Vergebe Codes und speichere …');
+      var ref, basisTree, motive, intern;
+      return apiJson('/git/ref/heads/' + ZWEIG).then(function (r) {
+        ref = r.object.sha;
+        return apiJson('/git/commits/' + ref);
+      }).then(function (c) {
+        basisTree = c.tree.sha;
+        return Promise.all([dateiLesen(DATEI_MOTIVE), dateiLesen(DATEI_INTERN, true), dateiLesen(DATEI_GESCHICHTEN, true)]);
+      }).then(function (r) {
+        motive = r[0].daten; intern = r[1].daten || { bilder: {} }; intern.bilder = intern.bilder || {};
+        zustand.motive = motive.motive || []; zustand.serien = motive.serien || [];
+        zustand.geschichtenIds = ((r[2].daten || {}).geschichten || []).map(function (g) { return g.id; });
+        zustand.intern = kopie(intern.bilder);
+        // Dateiname frei?
+        var name = dateiname(datei.name, bild.endung), n = 1;
+        var belegt = {}; zustand.motive.forEach(function (m) { belegt[String(m.bild).replace(/^\//, '')] = true; });
+        bildPfadNeu = FOTO_ORDNER + name;
+        var pruefen = function () {
+          return api('/contents/' + bildPfadNeu + '?ref=' + ZWEIG, { method: 'HEAD' }).then(function (x) {
+            if (x.status === 404 && !belegt[bildPfadNeu]) return;
+            if (x.status === 401) throw new Error('anmeldung');
+            if (x.status !== 200 && x.status !== 404) throw new Error('GitHub antwortet mit ' + x.status);
+            if (n > 50) throw new Error('kein freier Dateiname');
+            n++; bildPfadNeu = FOTO_ORDNER + name.replace(/\.(\w+)$/, '-' + n + '.$1');
+            return pruefen();
+          });
+        };
+        return pruefen();
+      }).then(function () {
+        var id = naechsteId($('n-serie').value);
+        var stk = {}, nummernNeu = [];
+        var m = {
+          id: id, code: '', kategorie: $('n-serie').value, bild: '/' + bildPfadNeu,
+          art: { de: $('n-art').value.trim(), en: '' }, zusatz: { de: $('n-zusatz').value.trim(), en: '' },
+          alt: { de: $('n-alt').value.trim(), en: '' },
+          imShop: true, versteckt: $('n-versteckt').checked,
+          postkarte: { vorraetig: false, bestand: null, nummer: '' }, poster: { vorraetig: false, bestand: null },
+          lesezeichen: { vorraetig: false, bestand: null, nummer: '' }, klappkarte: { vorraetig: false, bestand: null, nummer: '' },
+          bildLesezeichen: '', ort: null
+        };
+        Array.prototype.forEach.call($('n-produkte').children, function (box) {
+          if (!box.querySelector('[data-nimm]').checked) return;
+          var art = box.getAttribute('data-art'), nr = naechsteNummer(art);
+          var s = parseInt(box.querySelector('[data-stueck]').value, 10);
+          m[art].nummer = nr; nummernNeu.push(nr);
+          if (s > 0) { m[art].bestand = s; m[art].vorraetig = true; }
+        });
+        motive.motive.unshift(m);
+        intern.bilder[id] = sauberSpeichern({ stufe: $('n-stufe').value, hinzugefuegt: heute(), geeignet: {}, hochgeladen: {}, notiz: $('n-notiz').value.trim() });
+        return apiJson('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: basisTree, tree: [
+          { path: bildPfadNeu, mode: '100644', type: 'blob', sha: blobSha },
+          { path: DATEI_MOTIVE, mode: '100644', type: 'blob', content: JSON.stringify(motive, null, 2) + '\n' },
+          { path: DATEI_INTERN, mode: '100644', type: 'blob', content: JSON.stringify(intern, null, 2) + '\n' }
+        ] }) }).then(function (t) {
+          return apiJson('/git/commits', { method: 'POST', body: JSON.stringify({
+            message: 'Admin: Motive „' + id + '“ angelegt (' + m.art.de + (nummernNeu.length ? ', ' + nummernNeu.join(', ') : '') + ')',
+            tree: t.sha, parents: [ref] }) });
+        }).then(function (c) {
+          return api('/git/refs/heads/' + ZWEIG, { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
+        }).then(function (r) {
+          if ((r.status === 409 || r.status === 422) && versuch < 3) return eintragen(versuch + 1);
+          if (r.status === 401) throw new Error('anmeldung');
+          if (!r.ok) throw new Error('GitHub antwortet mit ' + r.status);
+          return { id: id, nummern: nummernNeu };
+        });
+      });
+    }
+  });
+
+  /* ============ REITER ============ */
+  function reiterZeigen(name) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-reiter]'), function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-reiter') === name ? 'true' : 'false');
+    });
+    $('reiter-bilder').hidden = name !== 'bilder';
+    $('reiter-neu').hidden = name !== 'neu';
+  }
+  document.querySelector('.reiter').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-reiter]'); if (!b) return;
+    var name = b.getAttribute('data-reiter');
+    history.replaceState(null, '', name === 'neu' ? '#neu' : '#');
+    reiterZeigen(name);
+  });
+
+  /* ============ LADEN ============ */
+  function laden() {
+    return Promise.all([dateiLesen(DATEI_MOTIVE), dateiLesen(DATEI_INTERN, true), dateiLesen(DATEI_GESCHICHTEN, true)]).then(function (r) {
+      zustand.motive = r[0].daten.motive || [];
+      zustand.serien = r[0].daten.serien || [];
+      var intern = ((r[1] && r[1].daten) || {}).bilder || {};
+      var offeneAenderungen = {};
+      geaendertIds().forEach(function (id) { offeneAenderungen[id] = zustand.arbeit[id]; });
+      zustand.intern = kopie(intern);
+      zustand.arbeit = Object.assign(kopie(intern), offeneAenderungen);
+      zustand.mitGeschichte = {}; zustand.geschichtenIds = [];
+      (((r[2] && r[2].daten) || {}).geschichten || []).forEach(function (g) {
+        if (!g || !g.id) return;
+        zustand.geschichtenIds.push(g.id);
+        if (g.geschichte && String(g.geschichte.de || '').trim()) zustand.mitGeschichte[g.id] = true;
+      });
+      neuZeichnen();
+    });
+  }
+
+  zustand.token = tokenHolen();
+  if (!zustand.token) {
+    $('anmelde-hinweis').hidden = false;
+    $('anmelde-hinweis').innerHTML = 'Du bist hier nicht angemeldet – du kannst alles ansehen, aber nicht speichern. ' +
+      '<a href="./">Im Admin anmelden</a> (gleicher Browser), dann diese Seite neu laden.';
+  }
+  filterLaden();
+  if (location.hash === '#neu') reiterZeigen('neu');
+  laden().then(function () {
+    formularVorbereiten();
+    datenNachtragen();
+  }).catch(function (e) {
+    $('galerie').innerHTML = '<p class="leer">' + (e.message === 'anmeldung'
+      ? 'Anmeldung abgelaufen. Bitte im Admin neu anmelden, dann diese Seite neu laden.'
+      : 'Konnte die Daten nicht laden (' + esc(e.message) + ').') + '</p>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -173,8 +173,8 @@ singletons:
       pattern:
       - ^[a-z0-9-]+$
       - Nur Kleinbuchstaben, Zahlen und Bindestrich
-      hint: Steht in den gedruckten QR-Codes (geschichte.html?id=…). NIE ändern, sobald etwas gedruckt ist. Neues
-        Motiv z. B. gartenleben26.
+      hint: Steht in den gedruckten QR-Codes (geschichte.html?id=…). NIE ändern, sobald etwas gedruckt ist. Einfacher
+        neue Fotos über „＋ Neues Foto“ (Knopf unten links) anlegen, dort werden ID und L/M/K-Nummern automatisch vergeben.
     - name: code
       label: Alter Inventar-Code (M-01 …, nur noch zum Nachschauen)
       widget: string

@@ -2,6 +2,8 @@
    ZUSATZ-KNÖPFE im Admin-Bereich (unten links, über dem
    Übersetzungs-Hinweis)
    ============================================================
+     🖼 Bilder-Übersicht       → admin/bilder.html (Plattformen, Stufe, Notizen)
+     ＋ Neues Foto             → admin/bilder.html#neu (Tag + L/M/K automatisch)
      📋 Bestand & Nummern      → admin/uebersicht.html
      📖 3 ohne Geschichte      → admin/uebersicht.html#geschichten
      🎟 Gutscheine             → admin/gutscheine.html (Codes anlegen)
@@ -28,7 +30,9 @@
 
   var box = document.createElement('div');
   box.id = 'bg-zusatz';
-  box.innerHTML = '<a href="uebersicht.html#bestand">📋 Bestand &amp; Nummern</a>' +
+  box.innerHTML = '<a href="bilder.html">🖼 Bilder-Übersicht</a>' +
+    '<a href="bilder.html#neu">＋ Neues Foto (Codes automatisch)</a>' +
+    '<a href="uebersicht.html#bestand">📋 Bestand &amp; Nummern</a>' +
     '<a href="gutscheine.html">🎟 Gutscheine</a>' +
     '<a href="uebersicht.html#geschichten" class="geschichten">📖 Geschichten prüfen …</a>';
   var link = box.querySelector('.geschichten');

@@ -144,7 +144,7 @@
       Nach einem Markt: Zahl ins Feld <b>±</b> tippen und auf <b>−</b> (verkauft) oder <b>+</b> (nachgeliefert) – die Seite rechnet selbst.
       Sortieren nach Nummer: auf die Spaltenüberschrift klicken (Lesezeichen, Postkarte, Klappkarte).
       <b>Inventarliste als PDF</b> nimmt die gewählte Produktart (bei „Alle Produkte“ alle, jede auf eigener Seite).
-      Geänderte Felder werden gelb. Unten auf <b>Speichern</b> – nach 1–2 Minuten ist es auf der Webseite.</p>
+      Wird etwas „vorrätig“ und hat noch keine Nummer, vergibt die Seite die nächste freie (z. B. L15) von selbst. Geänderte Felder werden gelb. Unten auf <b>Speichern</b> – nach 1–2 Minuten ist es auf der Webseite.</p>
     <div class="filter">
       <div class="gruppe" id="art-filter"></div>
       <input type="search" id="suche" placeholder="Suchen: Tier, Nummer, ID …" aria-label="Motive durchsuchen">
@@ -345,6 +345,25 @@
     });
     return doppelt;
   }
+  /* Nächste freie Nummer je Produktart: höchste vorhandene + 1 (nie doppelt) */
+  function naechsteNummer(artId) {
+    var art = ARTEN.filter(function (a) { return a.id === artId; })[0];
+    if (!art || !art.praefix) return '';
+    var max = 0, re = new RegExp('^' + art.praefix + '(\\d+)$', 'i');
+    zustand.motive.forEach(function (m) {
+      var t = re.exec(String(wert(m, artId, 'nummer') || '').trim());
+      if (t) max = Math.max(max, parseInt(t[1], 10));
+    });
+    return art.praefix + (max + 1);
+  }
+  /* Wird ein Produkt „vorrätig“ und hat noch keine Nummer → automatisch vergeben */
+  function vorraetigSetzen(m, artId) {
+    if (wert(m, artId, 'vorraetig') !== true) setzen(m.id, artId, 'vorraetig', true);
+    if (!String(wert(m, artId, 'nummer') || '').trim()) {
+      var n = naechsteNummer(artId);
+      if (n) setzen(m.id, artId, 'nummer', n);
+    }
+  }
   function nummerGueltig(art, n) {
     if (!n) return true;
     return new RegExp('^' + art.praefix + '[0-9]{1,3}$').test(n);
@@ -444,7 +463,7 @@
     var alt = parseInt(wert(m, art, 'bestand'), 10) || 0;
     var neu = Math.max(0, alt + richtung * anzahl);
     setzen(id, art, 'bestand', neu);
-    if (neu > 0 && wert(m, art, 'vorraetig') !== true) setzen(id, art, 'vorraetig', true);
+    if (neu > 0) vorraetigSetzen(m, art);
     var scrollY = window.scrollY;
     tabelleZeichnen();
     window.scrollTo(0, scrollY);
@@ -465,12 +484,15 @@
     var box = e.target.closest('.produkt');
     var id = box.getAttribute('data-id'), art = box.getAttribute('data-art');
     var neu;
-    if (feld === 'vorraetig') neu = e.target.checked;
+    if (feld === 'vorraetig') {
+      neu = e.target.checked;
+      if (neu) { vorraetigSetzen(zustand.motive.filter(function (x) { return x.id === id; })[0], art); }
+    }
     else if (feld === 'bestand') {
       neu = e.target.value === '' ? null : Math.max(0, parseInt(e.target.value, 10) || 0);
       // Stückzahl eingetragen, aber noch nicht „vorrätig“? Dann gleich anhaken.
       var m = zustand.motive.filter(function (x) { return x.id === id; })[0];
-      if (neu > 0 && wert(m, art, 'vorraetig') !== true) setzen(id, art, 'vorraetig', true);
+      if (neu > 0) vorraetigSetzen(m, art);
     } else neu = e.target.value.trim().toUpperCase();
     setzen(id, art, feld, neu);
     var scrollY = window.scrollY;
