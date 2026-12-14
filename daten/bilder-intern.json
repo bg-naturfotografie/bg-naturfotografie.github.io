@@ -11,10 +11,12 @@
         "calvendo": "gut"
       },
       "hochgeladen": {
-        "alamy": "unbekannt"
+        "alamy": "unbekannt",
+        "adobe": "unbekannt"
       },
       "status": {
-        "alamy": "angenommen"
+        "alamy": "angenommen",
+        "adobe": "abgelehnt"
       },
       "notiz": "",
       "titelEn": "Red squirrel eating a nut in a snowy tree fork, looking at the camera"
@@ -29,10 +31,12 @@
         "calvendo": "gut"
       },
       "hochgeladen": {
-        "alamy": "unbekannt"
+        "alamy": "unbekannt",
+        "adobe": "unbekannt"
       },
       "status": {
-        "alamy": "angenommen"
+        "alamy": "angenommen",
+        "adobe": "abgelehnt"
       },
       "notiz": "",
       "titelEn": "Sleepy red squirrel resting with closed eyes on a branch, warm backlight"
@@ -45,8 +49,12 @@
         "imagebroker": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
-      "status": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "abgelehnt"
+      },
       "notiz": "",
       "titelEn": "Red squirrel climbing head first down a tree trunk in the forest"
     },
@@ -78,10 +86,12 @@
         "calvendo": "gut"
       },
       "hochgeladen": {
-        "alamy": "unbekannt"
+        "alamy": "unbekannt",
+        "adobe": "unbekannt"
       },
       "status": {
-        "alamy": "angenommen"
+        "alamy": "angenommen",
+        "adobe": "abgelehnt"
       },
       "notiz": "",
       "titelEn": "Red squirrel sitting on a birch branch in spring, looking down"
@@ -111,8 +121,12 @@
         "adobe": "gut",
         "imagebroker": "gut"
       },
-      "hochgeladen": {},
-      "status": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "abgelehnt"
+      },
       "notiz": "Art prüfen: Buntspecht (jung?) – Hausbesichtigung",
       "titelEn": "Young woodpecker looking out of its nest hole in a tree trunk"
     },
@@ -138,8 +152,12 @@
         "photocircle": "gut",
         "calvendo": "gut"
       },
-      "hochgeladen": {},
-      "status": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "abgelehnt"
+      },
       "notiz": "",
       "titelEn": "Fluffy gosling sleeping in the grass between daisies"
     },
@@ -213,8 +231,12 @@
         "imagebroker": "gut",
         "photocircle": "gut"
       },
-      "hochgeladen": {},
-      "status": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "abgelehnt"
+      },
       "notiz": "",
       "titelEn": "Long-tailed tit perched on a twig, fluffy and curious"
     },
@@ -303,10 +325,12 @@
         "calvendo": "gut"
       },
       "hochgeladen": {
-        "alamy": "unbekannt"
+        "alamy": "unbekannt",
+        "adobe": "unbekannt"
       },
       "status": {
-        "alamy": "angenommen"
+        "alamy": "angenommen",
+        "adobe": "abgelehnt"
       },
       "notiz": "",
       "titelEn": "Wren singing on top of a green shoot against blue sky"
@@ -364,8 +388,12 @@
         "adobe": "gut",
         "imagebroker": "gut"
       },
-      "hochgeladen": {},
-      "status": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "abgelehnt"
+      },
       "notiz": "",
       "titelEn": "Blue tit in a leafless tree with buds against a blue winter sky"
     },
@@ -395,10 +423,12 @@
         "imagebroker": "gut"
       },
       "hochgeladen": {
-        "alamy": "unbekannt"
+        "alamy": "unbekannt",
+        "adobe": "unbekannt"
       },
       "status": {
-        "alamy": "angenommen"
+        "alamy": "angenommen",
+        "adobe": "abgelehnt"
       },
       "notiz": "",
       "titelEn": "Pine needles and cone covered in hoarfrost"
@@ -409,8 +439,12 @@
       "geeignet": {
         "adobe": "geht"
       },
-      "hochgeladen": {},
-      "status": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "abgelehnt"
+      },
       "notiz": "",
       "titelEn": "Atlantic puffin on a grassy rock at a breeding colony in Scotland"
     },
@@ -547,8 +581,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
-      "status": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "abgelehnt"
+      },
       "notiz": "",
       "titelEn": "Peacock butterfly feeding on white blossom"
     },
@@ -658,8 +696,12 @@
       "geeignet": {
         "adobe": "gut"
       },
-      "hochgeladen": {},
-      "status": {},
+      "hochgeladen": {
+        "adobe": "unbekannt"
+      },
+      "status": {
+        "adobe": "abgelehnt"
+      },
       "notiz": "",
       "titelEn": "Young blackcap hidden in a cherry tree"
     },
