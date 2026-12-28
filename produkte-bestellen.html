@@ -922,7 +922,7 @@
     {
       "@type": "Question",
       "name": "Gibt es ein Widerrufsrecht?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Postkarten, Klappkarten, Poster und Lesezeichen sind vorgefertigte Standardware, daf\u00fcr gilt das gesetzliche Widerrufsrecht von 14 Tagen \u2014 auch wenn ein Motiv gerade vergriffen ist und nachgedruckt wird. Ausgeschlossen ist es nur bei echten Sonderanfertigungen." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Postkarten, Klappkarten, Poster und Lesezeichen sind vorgefertigte Standardware, daf\u00fcr gilt das gesetzliche Widerrufsrecht von 14 Tagen \u2014 auch wenn ein Motiv gerade vergriffen ist und nachgedruckt wird. Ausgeschlossen ist es nur bei echten Sonderanfertigungen. Bei Downloads erlischt es, sobald sie mit deiner Zustimmung vor Ablauf der Frist bereitgestellt werden." }
     },
     {
       "@type": "Question",
@@ -1154,7 +1154,7 @@
         <div class="fold-body">
           <p id="herstellung-text" data-en="Everything is printed in advance in runs: postcards by WIRmachenDRUCK, A4 posters as photo prints by Saal Digital, bookmarks by Peterprint. I pack and ship everything myself from Halstenbek — the printers never see your data.">Alles wird vorab in Auflage gedruckt: Postkarten bei WIRmachenDRUCK, A4-Poster als Fotoabzug bei Saal Digital, Lesezeichen bei Peterprint, Klappkarten (stets mit eigenem Umschlag) bei WIRmachenDRUCK. Verpackt und verschickt wird alles von mir aus Halstenbek — die Druckereien bekommen deine Daten nie zu sehen.</p>
           <p data-en="Larger formats and other materials are ordered directly in my &lt;a href=&quot;#grossformate&quot;&gt;Saal Digital shop&lt;/a&gt;. There, Saal Digital is your contractual partner and prints and delivers directly to you.">Größere Formate und andere Materialien bestellst du direkt in meinem <a href="#grossformate">Saal-Digital-Shop</a>. Dort ist Saal Digital dein Vertragspartner, druckt und liefert direkt an dich.</p>
-          <p data-en="Since these are ready-made standard goods, the statutory &lt;b&gt;14-day right of withdrawal&lt;/b&gt; applies to postcards, folded cards, posters and bookmarks — even if a motif is currently sold out and being reprinted. It is excluded only for genuine custom-made items such as merchandise made to order.">Weil es sich um vorgefertigte Standardware handelt, gilt für Postkarten, Klappkarten, Poster und Lesezeichen das gesetzliche <b>Widerrufsrecht von 14 Tagen</b> — auch dann, wenn ein Motiv gerade vergriffen ist und nachgedruckt wird. Ausgeschlossen ist es nur bei echten Sonderanfertigungen wie Merch auf Wunsch.</p>
+          <p data-en="Since these are ready-made standard goods, the statutory &lt;b&gt;14-day right of withdrawal&lt;/b&gt; applies to postcards, folded cards, posters and bookmarks — even if a motif is currently sold out and being reprinted. It is excluded only for genuine custom-made items such as merchandise made to order. For downloads it expires once I provide them, with your consent, before the period ends.">Weil es sich um vorgefertigte Standardware handelt, gilt für Postkarten, Klappkarten, Poster und Lesezeichen das gesetzliche <b>Widerrufsrecht von 14 Tagen</b> — auch dann, wenn ein Motiv gerade vergriffen ist und nachgedruckt wird. Ausgeschlossen ist es nur bei echten Sonderanfertigungen wie Merch auf Wunsch. Bei Downloads erlischt es, sobald ich sie mit deiner Zustimmung vor Ablauf der Frist bereitstelle.</p>
           <p class="fold-note" data-en="All details in the &lt;a href=&quot;agb.html&quot;&gt;terms &amp;amp; cancellation policy&lt;/a&gt; (German).">Alle Details in den <a href="agb.html">AGB &amp; der Widerrufsbelehrung</a>.</p>
         </div>
       </details>
@@ -1203,7 +1203,7 @@
         <ul class="auswahl-liste" id="auswahl-liste"></ul>
         <p class="auswahl-leer" id="auswahl-leer" data-en="Your basket is empty — tap the round + on a motif.">Dein Warenkorb ist leer — tippe bei einem Motiv auf das runde +.</p>
         <div class="auswahl-summe" id="auswahl-summe"></div>
-        <details class="gutschein-feld" id="af-gutschein">
+        <details class="gutschein-feld">
           <summary data-txt="shop.gutscheinFrage">Hast du einen Gutscheincode?</summary>
           <div class="gutschein-zeile">
             <input type="text" class="gutschein-eingabe" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Gutscheincode" data-en-aria-label="Voucher code" placeholder="CODE">
@@ -1215,6 +1215,10 @@
       <input type="hidden" name="Ausgewählte Produkte" id="auswahl-hidden-field" value="">
       <input type="hidden" name="Gutschein" id="af-gutschein" value="keiner">
       <input type="hidden" name="Bestellnummer" id="af-bestellnummer" value="">
+      <!-- Nur bei Bestellungen mit Downloads: Link für DICH. Nach dem
+           Zahlungseingang anklicken → Codes und Kundenmail gehen raus.
+           Siehe ANLEITUNG-DOWNLOADS.md -->
+      <input type="hidden" name="Download freigeben (erst nach Zahlungseingang anklicken)" id="af-freigabe" value="" disabled>
       <!-- Ergebnis der automatischen Kundenmail (siehe BESTELLMAIL unten).
            Steht in deiner Formspree-Mail als „Kundenmail: …“. -->
       <input type="hidden" name="Kundenmail" id="af-kundenmail" value="aus (nicht eingerichtet)">
@@ -1335,6 +1339,17 @@
           <label for="af-agb"><span data-en="I have read and accept the &lt;a href=&quot;agb.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;terms and cancellation policy&lt;/a&gt;.">Ich habe die <a href="agb.html" target="_blank" rel="noopener">AGB und die Widerrufsbelehrung</a> gelesen und akzeptiere sie.</span> <abbr class="pflicht" title="Pflichtangabe" data-en-title="Required">*</abbr></label>
         </div>
         <p class="feld-fehler" id="af-agb-fehler"></p>
+      </div>
+
+      <!-- DOWNLOADS: ausdrückliche Zustimmung nach § 356 Abs. 5 BGB.
+           Nur sichtbar und Pflicht, wenn ein Download im Korb liegt.
+           Muss zu den AGB (Punkt 7.3) passen. Nie vorab ankreuzen. -->
+      <div id="download-check-block" hidden>
+        <div class="feld-check" data-feld>
+          <input type="checkbox" id="af-downloadzustimmung" name="Zustimmung Download" value="sofortige Bereitstellung gewünscht, Verlust des Widerrufsrechts bekannt">
+          <label for="af-downloadzustimmung"><span data-en="I expressly agree that you start providing the downloads before the withdrawal period ends. I know that I thereby lose my right of withdrawal for the downloads.">Ich stimme ausdrücklich zu, dass du mit der Bereitstellung der Downloads vor Ablauf der Widerrufsfrist beginnst. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht für die Downloads verliere.</span> <abbr class="pflicht" title="Pflichtangabe" data-en-title="Required">*</abbr></label>
+        </div>
+        <p class="feld-fehler" id="af-downloadzustimmung-fehler"></p>
       </div>
 
       <div class="kasse-gesamt" id="kasse-gesamt"></div>
@@ -3024,6 +3039,13 @@ BG.bereit(function () {
       stern.hidden = !adressPflicht;
     });
 
+    /* --- Downloads: Zustimmung zum Widerrufsrecht nur dann Pflicht --- */
+    var hatDownload = auswahl.some(function (pos) { return pos.typ === 'download'; });
+    var zustimmung = document.getElementById('af-downloadzustimmung');
+    document.getElementById('download-check-block').hidden = !hatDownload;
+    zustimmung.required = hatDownload;
+    if (!hatDownload) { zustimmung.checked = false; }
+
     /* --- Gesamtbetrag über dem Knopf und Hinweis darunter --- */
     var warenwert = warenwertGesamt();
     var gesamt = warenwert + versandKosten(warenwert, z.lieferart);
@@ -3119,6 +3141,7 @@ BG.bereit(function () {
     nachricht: BG.t('Bitte schreib kurz, worum es geht.', 'Please write briefly what it\'s about.'),
     datenschutz: BG.t('Bitte bestätige die Datenschutzerklärung.', 'Please confirm the privacy policy.'),
     agb: BG.t('Bitte bestätige AGB und Widerrufsbelehrung — ohne das kann ich die Bestellung nicht annehmen.', 'Please confirm the terms and cancellation policy — I can\'t accept the order without it.'),
+    downloadzustimmung: BG.t('Bitte bestätige das für die Downloads — sonst darf ich sie dir erst nach Ablauf der Widerrufsfrist schicken.', 'Please confirm this for the downloads — otherwise I may only send them after the withdrawal period ends.'),
     strasse: BG.t('Bitte trag Straße und Hausnummer ein.', 'Please enter street and house number.'),
     plz: BG.t('Bitte trag die Postleitzahl ein.', 'Please enter the postcode.'),
     ort: BG.t('Bitte trag den Ort ein.', 'Please enter the town.'),
@@ -3317,6 +3340,38 @@ BG.bereit(function () {
   });
 
   /* ============================================================
+     DOWNLOAD-FREIGABE: Link für deine Bestellmail
+     ============================================================
+     Der Link öffnet admin/downloads.html mit den Bestelldaten hinter
+     dem # (das wird nie an einen Server geschickt und nirgends
+     gespeichert). Dort klickst du nach dem Zahlungseingang auf
+     „Bezahlt“. Der Link allein gibt nichts frei: Das geht nur mit
+     deiner Anmeldung. */
+  function freigabeLinkSetzen(nr, gesamt) {
+    var feld = document.getElementById('af-freigabe');
+    var motive = [];
+    auswahl.forEach(function (pos) {
+      var id = String(pos.key).split('|')[0];
+      if (pos.typ === 'download' && motive.indexOf(id) === -1) { motive.push(id); }
+    });
+    feld.disabled = !motive.length;
+    feld.value = '';
+    if (!motive.length) { return; }
+    var bytes = new TextEncoder().encode(JSON.stringify({
+      nr: nr,
+      name: document.getElementById('af-name').value.trim().slice(0, 80),
+      email: document.getElementById('af-email').value.trim(),
+      motive: motive,
+      gesamt: Math.round(gesamt * 100) / 100,
+      zustimmung: document.getElementById('af-downloadzustimmung').checked
+    }));
+    var bin = '';
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    feld.value = 'https://bg-naturfotografie.de/admin/downloads.html#freigabe=' +
+      btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  /* ============================================================
      KASSE: Absenden
      ============================================================ */
   function setupAnfrageForm() {
@@ -3349,6 +3404,7 @@ BG.bereit(function () {
       var nrZahl = String(Math.max(stunden, 0));
       var nr = 'BG-' + (nrZahl.length < 4 ? ('0000' + nrZahl).slice(-4) : nrZahl);
       document.getElementById('af-bestellnummer').value = nr;
+      freigabeLinkSetzen(nr, gesamt);
 
       /* Betreff: im Postfach sofort sichtbar, was zu tun ist */
       document.getElementById('anfrage-subject').value = '[BESTELLUNG ' + nr + '] ' + euro(gesamt) + ' · ' +

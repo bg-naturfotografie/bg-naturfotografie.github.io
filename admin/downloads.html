@@ -10,6 +10,9 @@
        deinem GitHub-Repository „bg-originale“, nie auf der Webseite)
      - Download-Codes erzeugen (1 Motiv, x Tage, x Downloads)
      - sehen, welchen Motiven das Original noch fehlt
+     - Bestellung freigeben: Der Link in deiner Bestellmail öffnet diese
+       Seite mit #freigabe=… → „Bezahlt“ erzeugt die Codes und schickt
+       sie dem Kunden (über den Bestellmail-Dienst)
      Kunden lösen den Code auf bg-naturfotografie.de/download.html ein.
 
      ANMELDUNG wie bei den anderen Admin-Seiten: Die Seite nutzt deine
@@ -99,6 +102,13 @@
   <div id="anmelde-hinweis" class="hinweis warn" hidden></div>
   <div id="stand" class="hinweis" hidden></div>
 
+  <section class="box" id="freigabe" hidden style="border:2px solid var(--accent)">
+    <h2 id="f-titel">Bestellung freigeben</h2>
+    <div id="f-inhalt"></div>
+    <div class="reihe" id="f-knoepfe" style="margin-top:12px"><button type="button" class="knopf" id="f-los" disabled>Bezahlt: Codes jetzt schicken</button></div>
+    <p class="meldung" id="f-meldung" role="status" aria-live="polite"></p>
+  </section>
+
   <div class="fertig" id="fertig" hidden>
     <b>✓ Code erzeugt.</b> Er funktioniert sofort.
     <div class="gross" id="fertig-code"></div>
@@ -106,6 +116,7 @@
     <p><b>Link, der den Code gleich einträgt:</b><br><a id="fertig-link" href="#" target="_blank" rel="noopener"></a></p>
     <b>Mailtext (Anrede ggf. mit Namen ergänzen):</b>
     <textarea id="fertig-text" style="min-height:220px"></textarea>
+    <p class="klein">Bei Privatkunden erst schicken, wenn sie per Mail zugestimmt haben: „Ich stimme ausdrücklich zu, dass Sie mit der Bereitstellung des Downloads vor Ablauf der Widerrufsfrist beginnen. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere.“ (Im Shop erledigt das ein Häkchen an der Kasse.)</p>
     <div class="reihe">
       <button type="button" class="knopf" id="text-kopieren">Text kopieren</button>
       <button type="button" class="knopf leise" id="link-kopieren">Nur Link kopieren</button>
@@ -114,7 +125,8 @@
   </div>
 
   <section class="box">
-    <h2>Download-Code erzeugen</h2>
+    <h2>Download-Code von Hand erzeugen</h2>
+    <p class="klein" style="margin-top:-6px">Für Bestellungen aus dem Shop brauchst du das nicht: Dort klickst du einfach auf den Freigabe-Link in der Bestellmail.</p>
     <div class="feld">
       <span>Motiv</span>
       <select id="c-motiv"><option value="">Lade …</option></select>
@@ -282,7 +294,7 @@
     }).join('') || '<p class="klein">Nichts gefunden.</p>';
     if (ziel && $('o-' + ziel) && !zustand.gesprungen) { zustand.gesprungen = true; $('o-' + ziel).scrollIntoView({ block: 'center' }); }
   }
-  function allesZeigen() { standZeigen(); auswahlZeigen(); codesZeigen(); originaleZeigen(); }
+  function allesZeigen() { standZeigen(); auswahlZeigen(); codesZeigen(); originaleZeigen(); freigabeZeigen(); }
 
   function neuLaden() {
     return dienst('/admin/status').then(function (s) { zustand.status = s; allesZeigen(); });
@@ -335,12 +347,12 @@
     }) }).then(function (j) {
       melden($('c-meldung'), '');
       var link = SEITE + '/download.html#' + j.code;
-      var bis = new Date(j.gueltigBis).toLocaleDateString('de-DE');
+      var bis = datumZeit(j.gueltigBis) + ' Uhr';
       $('fertig-code').textContent = j.code;
       $('fertig-link').textContent = link; $('fertig-link').href = link;
       $('fertig-text').value = 'Guten Tag,\n\nvielen Dank für Ihre Zahlung! Hier ist Ihr Foto „' + titel(m) + '“ in voller Auflösung.\n\n' +
         'So laden Sie es herunter:\n' + link + '\n\nFalls der Link nicht direkt funktioniert, gehen Sie bitte auf ' + SEITE + '/download.html und geben diesen Code ein:\n' + j.code + '\n\n' +
-        'Der Code gilt bis einschließlich ' + bis + ' und für ' + (j.maxDownloads === 1 ? 'einen Download' : j.maxDownloads + ' Downloads') + '. Speichern Sie die Datei am besten gleich auf Ihrem Rechner.\n\n' +
+        'Der Code gilt bis ' + bis + ' und für ' + (j.maxDownloads === 1 ? 'einen Download' : j.maxDownloads + ' Downloads') + '. Speichern Sie die Datei am besten gleich auf Ihrem Rechner.\n\n' +
         'Viel Freude mit dem Bild!\n\nMit freundlichen Grüßen\n\nBenedict Gertz\nBG Naturfotografie\nbg-naturfotografie.de';
       $('fertig').hidden = false; $('fertig').scrollIntoView({ block: 'start', behavior: 'smooth' });
       $('c-notiz').value = '';
@@ -355,6 +367,113 @@
     dienst('/admin/sperren', { method: 'POST', body: JSON.stringify({ id: id, gesperrt: e.target.getAttribute('data-wert') === '1' }) })
       .then(neuLaden).catch(function (err) { alert(fehlerText(err)); e.target.disabled = false; });
   });
+  /* ---- Bestellung freigeben (Link aus der Bestellmail) ----
+     Alles hinter #freigabe= kommt aus dem Shop-Formular, also von
+     außen: Es wird geprüft und nur als Text angezeigt. Freigegeben
+     wird erst mit deinem Klick und deiner Anmeldung. */
+  var MAILDIENST = String(window.BG_BESTELLMAIL_DIENST || '');
+  var FREIGABE_TAGE = 10, FREIGABE_DOWNLOADS = 3;
+  var preis = 0, erzeugt = {}, fLaeuft = false, fFertig = false;
+  var freigabe = freigabeLesen();
+  function freigabeLesen() {
+    var t = location.hash.match(/^#freigabe=([A-Za-z0-9_-]+)$/);
+    if (!t) return location.hash.indexOf('#freigabe=') === 0 ? { kaputt: true } : null;
+    try {
+      var bin = atob(t[1].replace(/-/g, '+').replace(/_/g, '/'));
+      var d = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, function (z) { return z.charCodeAt(0); })));
+      var motive = d.motive.filter(function (id, i, a) { return /^[a-z0-9-]{1,60}$/.test(id) && a.indexOf(id) === i; });
+      if (!/^BG-\d{4,6}$/.test(d.nr) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) || !motive.length || motive.length > 40) return { kaputt: true };
+      return { nr: d.nr, name: String(d.name || '').slice(0, 80), email: d.email, motive: motive, gesamt: Number(d.gesamt) || 0, zustimmung: d.zustimmung === true };
+    } catch (e) { return { kaputt: true }; }
+  }
+  function motivVon(id) { return zustand.motive.filter(function (m) { return m.id === id; })[0] || null; }
+  function euro(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+  function freigabeZeigen() {
+    if (!freigabe) return;
+    $('freigabe').hidden = false;
+    if (freigabe.kaputt) {
+      $('f-inhalt').innerHTML = '<p>Der Freigabe-Link ist unvollständig. Bitte kopier ihn ganz aus der Bestellmail, oder erzeuge die Codes unten von Hand.</p>';
+      $('f-knoepfe').hidden = true; return;
+    }
+    if (fFertig) return;
+    var f = freigabe, st = zustand.status, bereit = !!(st && zustand.motive.length);
+    var schon = st ? st.codes.filter(function (c) { return c.notiz === f.nr && f.motive.indexOf(c.motiv) !== -1 && !erzeugt[c.motiv]; }) : [];
+    $('f-titel').textContent = 'Bestellung ' + f.nr + ' freigeben';
+    var html = '<p style="margin:0 0 10px">Ist die Zahlung da? <b>' + euro(f.gesamt) + '</b> mit Verwendungszweck <b>' + esc(f.nr) + '</b>.<br>' +
+      '<span class="klein">Betrag für die ganze Bestellung, bitte mit deiner Bestellmail vergleichen. Darin ' + f.motive.length + (f.motive.length === 1 ? ' Download' : ' Downloads') +
+      (preis ? ', regulär je ' + euro(preis) : '') + '.</span></p>' +
+      '<p style="margin:0 0 10px">Mail geht an: <b>' + esc(f.name) + '</b> · ' + esc(f.email) + '</p>';
+    html += '<div class="zeilen">' + f.motive.map(function (id) {
+      var m = motivVon(id), o = originalVon(id);
+      if (zustand.motive.length && !m) bereit = false;
+      if (!o) bereit = false;
+      return '<div class="orig">' + (m ? '<img src="' + esc(kleinPfad(m.bild)) + '" alt="">' : '<span></span>') +
+        '<div>' + (m && nummern(m) ? '<span class="marke">' + esc(nummern(m)) + '</span> ' : '') + '<b>' + esc(m ? titel(m) : id) + '</b><br>' +
+        (zustand.motive.length && !m ? '<span class="marke rot">Motiv unbekannt</span>'
+          : !st ? '<span class="klein">prüfe Original …</span>'
+          : o ? '<span class="marke gruen">✓ Original da</span>' : '<span class="marke rot">Original fehlt noch</span>') + '</div>' +
+        '<div class="aktionen">' + (st && m && !o ? '<button type="button" class="zeilenknopf" data-hin="' + esc(id) + '">zum Hochladen ↓</button>' : '') + '</div></div>';
+    }).join('') + '</div>';
+    if (schon.length) html += '<p class="meldung warn">Achtung: Für ' + esc(f.nr) + ' wurden schon Codes erzeugt (zuletzt ' + datumZeit(schon[0].erstellt) + '). Nur nochmal schicken, wenn der Kunde neue Codes braucht.</p>';
+    if (!f.zustimmung) { bereit = false; html += '<p class="meldung warn">Die Zustimmung zum Widerrufsrecht fehlt in dieser Bestellung. Bitte erst per Mail einholen und die Codes dann unten von Hand erzeugen.</p>'; }
+    $('f-inhalt').innerHTML = html;
+    $('f-los').textContent = schon.length ? 'Trotzdem neue Codes schicken' : f.motive.length === 1 ? 'Bezahlt: Code jetzt schicken' : 'Bezahlt: ' + f.motive.length + ' Codes jetzt schicken';
+    $('f-los').disabled = !bereit || fLaeuft;
+  }
+  function maildienst(daten) {
+    return fetch(MAILDIENST, { method: 'POST', headers: { 'Authorization': 'token ' + zustand.token, 'Content-Type': 'application/json' }, body: JSON.stringify(daten) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); }, function () { throw new Error('maildienst'); })
+      .then(function (j) {
+        if (j.ok) return j;
+        throw new Error(j.grund === 'Spam-Schutz' ? 'maildienst' : j.grund || 'Mail nicht verschickt');
+      });
+  }
+  $('f-inhalt').addEventListener('click', function (e) {
+    var id = e.target.getAttribute('data-hin');
+    if (!id) return;
+    $('o-suche').value = ''; $('o-fehlend').checked = false; originaleZeigen();
+    $('o-' + id).scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+  $('f-los').addEventListener('click', function () {
+    var f = freigabe;
+    fLaeuft = true; $('f-los').disabled = true;
+    melden($('f-meldung'), 'Erzeuge Codes und schicke die Mail …');
+    /* Erst prüfen, ob die Mail rausgehen kann, dann nacheinander Codes
+       erzeugen (nacheinander, weil alle in derselben Datei stehen) */
+    maildienst({ typ: 'download', nurPruefen: true }).then(function () {
+      return f.motive.reduce(function (kette, id) {
+        return kette.then(function () {
+          if (erzeugt[id]) return;
+          var m = motivVon(id);
+          return dienst('/admin/code', { method: 'POST', body: JSON.stringify({
+            motiv: id, titel: titel(m), vorschau: m.bild || '', tage: FREIGABE_TAGE, downloads: FREIGABE_DOWNLOADS, notiz: f.nr
+          }) }).then(function (j) { erzeugt[id] = { titel: titel(m), code: j.code, bis: j.gueltigBis }; });
+        });
+      }, Promise.resolve());
+    }).then(function () {
+      var bilder = f.motive.map(function (id) { return erzeugt[id]; });
+      return maildienst({
+        typ: 'download', nr: f.nr, name: f.name, email: f.email, zustimmung: f.zustimmung, maxDownloads: FREIGABE_DOWNLOADS,
+        gueltigBis: bilder.map(function (b) { return b.bis; }).sort()[0],
+        bilder: bilder.map(function (b) { return { titel: b.titel, code: b.code }; })
+      });
+    }).then(function () {
+      fFertig = true;
+      $('f-titel').textContent = '✓ ' + f.nr + ' ist freigegeben';
+      $('f-inhalt').innerHTML = '<p>Die Mail mit ' + (f.motive.length === 1 ? 'dem Code' : f.motive.length + ' Codes') + ' ist an <b>' + esc(f.email) + '</b> raus, eine Kopie geht an dich. Gültig 10 Tage, je 3 Downloads.</p>' +
+        '<p>Jetzt fehlt nur noch deine Rechnung per Mail.</p>';
+      $('f-knoepfe').hidden = true;
+      melden($('f-meldung'), '');
+      neuLaden().catch(function () {});
+    }).catch(function (e) {
+      var codes = Object.keys(erzeugt).length;
+      var text = e.message === 'maildienst' ? 'Der Bestellmail-Dienst antwortet nicht oder ist noch nicht aktualisiert (ANLEITUNG-DOWNLOADS.md, Schritt 6).' : fehlerText(e);
+      melden($('f-meldung'), 'Mail NICHT verschickt: ' + text + (codes ? ' Die Codes sind schon erzeugt. Klick einfach nochmal, dann werden dieselben verschickt (Seite offen lassen).' : ' Es wurde nichts erzeugt, du kannst es gefahrlos nochmal versuchen.'), 'warn');
+      fLaeuft = false; freigabeZeigen();
+    });
+  });
+  window.addEventListener('hashchange', function () { if (location.hash.indexOf('#freigabe=') === 0) location.reload(); });
+
   function kopieren(text) {
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
       melden($('kopier-meldung'), '✓ Kopiert.', 'ok');
@@ -367,14 +486,19 @@
   zustand.token = tokenHolen();
   fetch('../daten/motive.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     zustand.motive = (d.motive || []).slice().sort(function (a, b) { return titel(a).localeCompare(titel(b), 'de'); });
-    originaleZeigen();
+    if (zustand.status) allesZeigen(); else { originaleZeigen(); freigabeZeigen(); }
   });
+  fetch('../daten/shop.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (s) {
+    preis = Number(s.preisDownload) || 0; freigabeZeigen();
+  }).catch(function () {});
+  freigabeZeigen();
   if (!DIENST) {
     $('anmelde-hinweis').textContent = 'Der Downloadbereich ist ausgeschaltet (download-dienst.js ist leer).';
     $('anmelde-hinweis').hidden = false; return;
   }
   if (!zustand.token) {
-    $('anmelde-hinweis').innerHTML = 'Du bist im Admin-Bereich nicht angemeldet. <a href="./">Zum Admin-Bereich</a>, dort mit GitHub anmelden, dann diese Seite neu laden.';
+    $('anmelde-hinweis').innerHTML = 'Du bist im Admin-Bereich nicht angemeldet. <a href="./">Zum Admin-Bereich</a>, dort mit GitHub anmelden, dann ' +
+      (freigabe ? 'den Freigabe-Link in der Bestellmail nochmal anklicken.' : 'diese Seite neu laden.');
     $('anmelde-hinweis').hidden = false; return;
   }
   neuLaden().catch(function (e) {

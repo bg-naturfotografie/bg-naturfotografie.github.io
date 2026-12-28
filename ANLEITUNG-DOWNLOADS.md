@@ -76,7 +76,29 @@ Name `bg-originale` → **Private** → Häkchen **Add a README file** → **Cre
 2. Bei einem Motiv **⬆ hochladen** → Original wählen → warten bis 100 %.
 3. Oben Motiv wählen → **Code erzeugen** → Link öffnen → **Jetzt herunterladen**.
 
-## Im Alltag: Download verkaufen
+### 6. Automatische Mail mit dem Code (seit 28.12.2026)
+
+Der vorhandene Worker **bestellmail** verschickt die Mail. Er braucht dafür nur den neuen Code:
+Cloudflare → **Workers & Pages** → `bestellmail` → **Edit code** → alles ersetzen durch den Inhalt von
+`werkzeuge/cloudflare-bestellmail.js` → **Deploy**. Einstellungen und Secrets bleiben, wie sie sind.
+
+## Im Alltag: Bestellung aus dem Shop
+
+1. In der Formspree-Bestellmail steht bei Downloads die Zeile **„Download freigeben“** mit einem Link.
+2. Zahlung auf dem Konto? Dann den Link anklicken (im Browser, in dem du im Admin angemeldet bist).
+3. Betrag und Motive kurz vergleichen → **Bezahlt: Code jetzt schicken**.
+4. Der Kunde bekommt die Mail mit Link und Code (10 Tage, 3 Downloads), du eine Kopie. Rechnung wie
+   immer selbst schicken.
+
+Fehlt ein Original, bleibt der Knopf grau, bis du es hochgeladen hast. Wurde die Bestellung schon
+freigegeben, warnt dich die Seite. Der Link allein gibt nichts frei, dafür braucht es deine Anmeldung.
+
+An der Kasse bestätigt der Kunde bei Downloads ein eigenes Häkchen zum Widerrufsrecht (AGB 7.3).
+Die Mail mit dem Code wiederholt diese Zustimmung.
+
+## Von Hand: Download außerhalb des Shops verkaufen
+
+Bei Privatkunden vorher die Zustimmung zum Widerrufsrecht per Mail holen (Text steht auf der Seite).
 
 1. Zahlung ist da → Admin → **⬇ Downloads**.
 2. Fehlt das Original noch: beim Motiv **⬆ hochladen**.
@@ -93,7 +115,7 @@ Name `bg-originale` → **Private** → Häkchen **Add a README file** → **Cre
 | „Anmeldung abgelaufen oder nicht erlaubt“ | Im Admin neu anmelden; `ADMIN_LOGIN` prüfen |
 | Kunde: „schon so oft heruntergeladen“ | Neuen Code erzeugen und schicken |
 
-## Später: Schritt 2 (Freigabe automatisch nach Zahlung)
+## Später: ganz ohne Klick
 
-Der Worker hat dafür schon eine eigene Funktion `codeAnlegen()`. Dazu kommt später nur ein geheimer
-Zusatz-Weg, über den ein Zahlungsdienst einen Code anlegen und per Brevo-Mail verschicken lässt.
+Das geht nur mit einem Online-Zahlungsdienst (z. B. Stripe, Gebühr je Verkauf), weil die Website
+Überweisungen nicht sehen kann. Der Worker hat dafür schon die eigene Funktion `codeAnlegen()`.

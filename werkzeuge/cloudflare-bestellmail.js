@@ -13,6 +13,9 @@
           steht dann in deiner Formspree-Bestellmail.
    Außerdem (seit Nov. 2026): Widerrufe von der Seite widerruf.html
    bekommen sofort eine Eingangsbestätigung (Pflicht nach § 356a BGB).
+   Und (seit 28.12.2026): Nach deinem Klick auf „Bezahlt“ im Admin
+   (admin/downloads.html) schickt er dem Kunden die Download-Codes.
+   Das geht nur mit deiner GitHub-Anmeldung.
    Die Bestellung selbst geht wie bisher über Formspree an dich.
    Fällt dieser Dienst aus, geht also keine Bestellung verloren,
    nur die Kundenmail fehlt (und deine Bestellmail sagt dir das).
@@ -30,6 +33,7 @@
      KOPIE_AN           wohin die BCC-Kopie geht                (Text)
      AGB_PDF            https://bg-naturfotografie.de/dokumente/agb-und-widerruf.pdf
      ERLAUBTE_SEITE     https://bg-naturfotografie.de           (Text)
+     ADMIN_LOGIN        freiwillig, sonst „bg-naturfotografie“  (Text)
 
    Was der Dienst bewusst NICHT tut:
      - Er speichert nichts. Keine Datenbank, kein Protokoll mit
@@ -58,7 +62,7 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': erlaubt,
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
       'Access-Control-Max-Age': '86400',
       'Vary': 'Origin',
     };
@@ -74,6 +78,9 @@ export default {
 
     let d;
     try { d = await request.json(); } catch (e) { return antwort(400, { ok: false, grund: 'kein JSON' }); }
+
+    /* ---------- DOWNLOAD-CODES (nur für dich, aus dem Admin) ---------- */
+    if (d.typ === 'download') return downloadCodesSchicken(d, request, env, antwort);
 
     /* ---------- 1. Spam-Schutz ---------- */
     const pruefung = new FormData();
@@ -293,4 +300,93 @@ async function widerrufBestaetigen(d, env, antwort) {
     return antwort(502, { ok: false, grund: 'Brevo: ' + fehler });
   }
   return antwort(200, { ok: true, zeit });
+}
+
+/* ============================================================
+   DOWNLOAD-CODES an den Kunden schicken
+   Aufruf nur aus admin/downloads.html. Statt des Spam-Schutzes
+   zählt hier deine GitHub-Anmeldung: Der Dienst fragt bei GitHub
+   nach, wer du bist, und lässt nur ADMIN_LOGIN durch.
+   Die Mail wiederholt die Zustimmung aus der Kasse, weil der Kunde
+   sie auf Dauer nachlesen können muss (§ 312f Abs. 3 BGB).
+   ============================================================ */
+async function downloadCodesSchicken(d, request, env, antwort) {
+  const token = (request.headers.get('Authorization') || '').replace(/^(token|Bearer)\s+/i, '').trim();
+  if (!token || token.length > 400) return antwort(401, { ok: false, grund: 'anmeldung' });
+  const wer = await fetch('https://api.github.com/user', {
+    headers: { 'Authorization': 'token ' + token, 'User-Agent': 'bg-bestellmail-worker', 'Accept': 'application/vnd.github+json' },
+  }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const login = String((wer && wer.login) || '').toLowerCase();
+  const erlaubt = String(env.ADMIN_LOGIN || 'bg-naturfotografie').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+  if (!login || !erlaubt.includes(login)) return antwort(401, { ok: false, grund: 'anmeldung' });
+
+  /* Der Admin fragt vor dem Erzeugen der Codes, ob der Dienst bereit ist */
+  if (d.nurPruefen) return antwort(200, { ok: true, bereit: true });
+
+  const sauber = (s, max) => String(s == null ? '' : s).replace(/https?:\/\/\S+|www\.\S+/gi, '')
+    .replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const email = String(d.email || '').trim().slice(0, 120);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return antwort(400, { ok: false, grund: 'E-Mail-Adresse ungültig' });
+  const nr = String(d.nr || '');
+  if (!/^BG-\d{4,6}$/.test(nr)) return antwort(400, { ok: false, grund: 'Bestellnummer ungültig' });
+  if (d.zustimmung !== true) return antwort(400, { ok: false, grund: 'Zustimmung zum Widerrufsrecht fehlt' });
+  const name = sauber(d.name, 80);
+  const ablauf = new Date(d.gueltigBis);
+  if (isNaN(ablauf)) return antwort(400, { ok: false, grund: 'Ablaufdatum fehlt' });
+  const anzahl = Math.max(1, Math.min(10, parseInt(d.maxDownloads, 10) || 1));
+  const bilder = (Array.isArray(d.bilder) ? d.bilder : []).slice(0, MAX_POSITIONEN)
+    .map(b => ({ titel: sauber(b.titel, 120), code: String(b.code || '') }))
+    .filter(b => b.titel && /^BG-[2-9A-Z]{4}-[2-9A-Z]{4}-[2-9A-Z]{4}$/.test(b.code));
+  if (!bilder.length || bilder.length !== (d.bilder || []).length) return antwort(400, { ok: false, grund: 'Codes unvollständig' });
+
+  const seite = (env.ERLAUBTE_SEITE || 'https://bg-naturfotografie.de').replace(/\/$/, '') + '/download.html';
+  const bis = ablauf.toLocaleString('de-DE', {
+    timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+  }) + ' Uhr';
+  const eins = bilder.length === 1;
+  const anrede = 'Guten Tag' + (name ? ' ' + name : '') + ',';
+  const einleitung = 'vielen Dank, Ihre Zahlung zur Bestellung ' + nr + ' ist angekommen. ' +
+    (eins ? 'Hier ist Ihr Foto' : 'Hier sind Ihre Fotos') + ' in voller Auflösung:';
+  const regeln = (eins ? 'Der Code gilt' : 'Jeder Code gilt') + ' bis ' + bis + ' und für ' +
+    (anzahl === 1 ? 'einen Download' : anzahl + ' Downloads') + '. Speichern Sie ' + (eins ? 'die Datei' : 'die Dateien') + ' am besten gleich auf Ihrem Rechner.';
+  const hilfe = 'Falls ein Link nicht funktioniert, öffnen Sie bitte ' + seite + ' und geben Sie dort den Code ein. Bei Fragen antworten Sie einfach auf diese E-Mail.';
+  const rechnung = 'Die Rechnung bekommen Sie in einer eigenen E-Mail.';
+  const zustimmung = 'Zu Ihrem Widerrufsrecht: Sie haben bei der Bestellung ausdrücklich zugestimmt, dass ich mit der Bereitstellung der Downloads vor Ablauf der Widerrufsfrist beginne, und bestätigt, dass Sie dadurch Ihr Widerrufsrecht für die Downloads verlieren.';
+
+  const text = anrede + '\n\n' + einleitung + '\n\n' +
+    bilder.map(b => b.titel + '\n' + seite + '#' + b.code + '\nCode: ' + b.code).join('\n\n') + '\n\n' +
+    regeln + '\n\n' + hilfe + '\n\n' + rechnung + '\n\n' +
+    'Viel Freude mit ' + (eins ? 'dem Bild' : 'den Bildern') + '!\n\nMit freundlichen Grüßen\n\nBenedict Gertz\nBG Naturfotografie\nbg-naturfotografie.de\n\n' + zustimmung;
+  const html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:560px">' +
+    '<p>' + esc(anrede) + '</p><p>' + esc(einleitung) + '</p>' +
+    bilder.map(b => '<div style="border:1px solid #ddd;border-radius:6px;padding:14px 16px;margin:0 0 12px"><strong>' + esc(b.titel) + '</strong><br>' +
+      '<a href="' + esc(seite + '#' + b.code) + '" style="display:inline-block;background:#b86a2e;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold;margin:10px 0 8px">Zum Download</a><br>' +
+      '<span style="font-size:13px;color:#555">Code: ' + esc(b.code) + '</span></div>').join('') +
+    '<p>' + esc(regeln) + '</p><p>' + esc(hilfe) + '</p><p>' + rechnung + '</p>' +
+    '<p>Viel Freude mit ' + (eins ? 'dem Bild' : 'den Bildern') + '!</p>' +
+    '<p>Mit freundlichen Grüßen</p><p>Benedict Gertz<br>BG Naturfotografie<br><a href="https://bg-naturfotografie.de">bg-naturfotografie.de</a></p>' +
+    '<p style="font-size:13px;color:#555">' + esc(zustimmung) + '</p></div>';
+
+  const mail = {
+    sender: { name: 'BG Naturfotografie', email: env.ABSENDER },
+    to: [name ? { email, name } : { email }],
+    replyTo: { email: env.ANTWORT_AN || env.ABSENDER, name: 'Benedict Gertz' },
+    subject: (eins ? 'Ihr Foto' : 'Ihre Fotos') + ' zum Herunterladen (Bestellung ' + nr + ')',
+    textContent: text,
+    htmlContent: html,
+    tags: ['download'],
+  };
+  if (env.KOPIE_AN) mail.bcc = [{ email: env.KOPIE_AN }];
+
+  const brevo = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': env.BREVO_API_KEY || '', 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(mail),
+  }).catch(() => null);
+  if (!brevo || !brevo.ok) {
+    const fehler = brevo ? (await brevo.text()).slice(0, 200) : 'keine Verbindung';
+    return antwort(502, { ok: false, grund: 'Brevo: ' + fehler });
+  }
+  return antwort(200, { ok: true });
 }
