@@ -18,6 +18,18 @@ BG.bereit(function () {
     return GALERIE_BILDER.filter(function (b) { return b.id === id; })[0];
   }
 
+  /* Handy: kleine Fassung (bilder/klein/), PC: großes Foto. Fehlt die
+     kleine Fassung noch (kurz nach einem Upload), fällt die <source>
+     weg und das große Foto wird geladen. */
+  var erstes = true;
+  function bildHtml(b, gross) {
+    var sofort = gross && erstes;
+    if (gross) erstes = false;
+    return '<picture><source media="(max-width:700px)" srcset="' + esc(encodeURI(decodeURI(BG.klein(b.bild)))) + '">' +
+      '<img' + (sofort ? '' : ' loading="lazy"') + ' src="' + esc(b.bild) + '" alt="' + esc(b.alt) + '"' +
+      ' onerror="this.onerror=null;var q=this.parentNode.querySelector(\'source\');if(q)q.remove();"></picture>';
+  }
+
   // Kurze Sprungleiste oben
   var html = '<div class="cat-nav">' + SERIEN.map(function (s) {
     return '<a href="#' + esc(s.id.toLowerCase()) + '">→ ' + esc(s.name) + '</a>';
@@ -39,7 +51,7 @@ BG.bereit(function () {
       '<div class="grid">' +
       bilder.slice(0, 3).map(function (b, i) {
         return '<div class="card ' + (i === 0 ? 'hero' : 'side') + '">' +
-          '<img' + (i === 0 ? '' : ' loading="lazy"') + ' src="' + esc(b.bild) + '" alt="' + esc(b.alt) + '">' +
+          bildHtml(b, i === 0) +
           '<span class="tag">' + b.beschriftung + '</span></div>';
       }).join('') +
       '</div>' +

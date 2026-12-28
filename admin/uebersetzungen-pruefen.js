@@ -26,6 +26,7 @@
   /* ---- Die Dateien und unter welchem Namen sie im Admin-Bereich stehen ---- */
   var DATEIEN = [
     { datei: 'termine',     titel: 'Termine' },
+    { datei: 'stimmen',     titel: 'Kundenstimmen' },
     { datei: 'motive',      titel: 'Motive & Serien' },
     { datei: 'geschichten', titel: 'Geschichten' },
     { datei: 'shop',        titel: 'Shop: Preise & Versand' },
@@ -51,7 +52,7 @@
     termineTitel: 'Termine: Überschrift', kontaktTitel: 'Kontakt: Überschrift', kontaktText: 'Kontakt: Text',
     intro: 'Einleitung', startseite: 'Startseite', shop: 'Shop', geschichten: 'Geschichten-Übersicht',
     brief: 'Versand Brief', grossbrief: 'Versand Großbrief', tracking: 'Sendungsverfolgung', versand: 'Versand',
-    termine: 'Termin', motive: 'Motiv', serien: 'Serie', zusatzbilder: 'Zusatzbild', sticker: 'Sticker'
+    termine: 'Termin', stimmen: 'Stimme', motive: 'Motiv', serien: 'Serie', zusatzbilder: 'Zusatzbild', sticker: 'Sticker'
   };
 
   /* Wie ein Listeneintrag in der Liste heißen soll (Motiv-ID, Datum …) */

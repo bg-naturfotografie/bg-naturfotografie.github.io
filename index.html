@@ -313,6 +313,27 @@
 
 
 <!-- ============================================================
+     KUNDENSTIMMEN — aus daten/stimmen.json (Admin → Kundenstimmen)
+     ============================================================
+     Bis zu fünf kurze Stimmen zum Wischen. Ohne Eintrag bleibt der
+     ganze Bereich unsichtbar (hidden). -->
+<section id="stimmen" class="stimmen" aria-labelledby="stimmen-titel" hidden>
+  <div class="wrap">
+    <div class="rubrik">
+      <h2 class="rubrik-label" id="stimmen-titel" data-en="What customers say">Das sagen Kunden</h2>
+    </div>
+    <div class="stimmen-bahn" id="stimmen-bahn" tabindex="0" role="group" aria-labelledby="stimmen-titel"></div>
+    <div class="stimmen-leiste" id="stimmen-leiste" hidden>
+      <button type="button" class="stimmen-pfeil" data-schritt="-1" aria-label="Vorherige Stimme" data-en-aria-label="Previous comment">←</button>
+      <span class="stimmen-punkte" id="stimmen-punkte"></span>
+      <button type="button" class="stimmen-pfeil" data-schritt="1" aria-label="Nächste Stimme" data-en-aria-label="Next comment">→</button>
+    </div>
+    <p class="stimmen-hinweis" id="stimmen-hinweis"></p>
+  </div>
+</section>
+
+
+<!-- ============================================================
      GALERIE
      ============================================================
      Vier Kategorieblöcke: links das hohe Bild, rechts die zwei
@@ -506,7 +527,7 @@
 <!-- daten.js lädt die Inhalte aus daten/*.json:
      motive (Fotos + Serien), startseite (Bühnenbilder),
      termine (Märkte) und shop (Preise). -->
-<script src="daten.js" data-brauche="motive startseite termine shop" defer></script>
+<script src="daten.js" data-brauche="motive startseite termine stimmen shop" defer></script>
 <script>
 /* ============================================================
    SERIEN-REIHE (je Serie ein Foto) + ALTE SPRUNGMARKEN
@@ -709,6 +730,59 @@ BG.bereit(function () {
       BG.t('Nächster Stand: ', 'Next market: ') + '<b>' + esc(BG.datumText(t.datum)) + '</b> · ' + esc(t.titel) + '</span>';
     oben.hidden = false;
   }
+});
+</script>
+
+<!-- KUNDENSTIMMEN: wischen, Pfeile oder Punkte. Wechselt alle acht
+     Sekunden von selbst, bis jemand selbst wischt oder klickt. -->
+<script>
+BG.bereit(function () {
+  var bereich = document.getElementById('stimmen');
+  if (!bereich || typeof STIMMEN === 'undefined' || !STIMMEN.liste.length) return;
+  var esc = BG.escapeHtml, liste = STIMMEN.liste;
+  var bahn = document.getElementById('stimmen-bahn');
+  var leiste = document.getElementById('stimmen-leiste');
+  var punkte = document.getElementById('stimmen-punkte');
+  bahn.innerHTML = liste.map(function (s) {
+    return '<figure class="stimme"><blockquote>' + BG.t('„', '“') + esc(s.text) + BG.t('“', '”') + '</blockquote>' +
+      '<figcaption><b>' + esc(s.name) + '</b>' + (s.zusatz ? ' · ' + esc(s.zusatz) : '') + '</figcaption></figure>';
+  }).join('');
+  document.getElementById('stimmen-hinweis').textContent = STIMMEN.hinweis || '';
+  bereich.hidden = false;
+  if (liste.length < 2) return;
+
+  leiste.hidden = false;
+  punkte.innerHTML = liste.map(function (s, i) {
+    return '<button type="button" aria-label="' + BG.t('Stimme ', 'Comment ') + (i + 1) + '"></button>';
+  }).join('');
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function aktuell() { return Math.round(bahn.scrollLeft / bahn.clientWidth); }
+  function zeige(i) {
+    bahn.scrollTo({ left: ((i + liste.length) % liste.length) * bahn.clientWidth, behavior: ruhig ? 'auto' : 'smooth' });
+  }
+  function markiere() {
+    var a = aktuell();
+    [].forEach.call(punkte.children, function (p, i) {
+      if (i === a) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
+    });
+  }
+  bahn.addEventListener('scroll', markiere, { passive: true });
+  markiere();
+
+  // Von selbst weiter, aber nie gegen den Besucher
+  var uhr = ruhig ? null : setInterval(function () {
+    if (!document.hidden && !bereich.matches(':hover')) zeige(aktuell() + 1);
+  }, 8000);
+  function halt() { clearInterval(uhr); }
+  ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(function (e) {
+    bereich.addEventListener(e, halt, { passive: true });
+  });
+  leiste.addEventListener('click', function (e) {
+    var k = e.target.closest('button');
+    if (!k) return;
+    if (k.dataset.schritt) zeige(aktuell() + Number(k.dataset.schritt));
+    else zeige([].indexOf.call(punkte.children, k));
+  });
 });
 </script>
 </body>

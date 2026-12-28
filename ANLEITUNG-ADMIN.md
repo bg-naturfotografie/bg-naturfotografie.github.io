@@ -133,7 +133,8 @@ Gegenüber dem Original lässt er **nur dein GitHub-Konto** herein.
 | **Termine** | `daten/termine.json` | Märkte mit Datum, Uhrzeit, Ort. Vergangene Termine verschwinden **automatisch** von der Seite. Der nächste Termin steht zusätzlich oben auf der Startseite. |
 | **Motive & Serien** | `daten/motive.json` | Alle Fotos: Bild, Name, Alt-Text, Lagerbestand (Postkarte/Poster/Lesezeichen), Aufnahmeort für die Karte. Darunter die Serien mit Namen, Beschreibung, Reihenfolge und den drei Startseiten-Bildern. |
 | **Geschichten** | `daten/geschichten.json` | Die Texte hinter den Fotos inkl. Infokasten und Zusatzbildern (ersetzt die Google-Tabelle, siehe unten). |
-| **Startseite: Bilder oben** | `daten/startseite.json` | Welche Motive in der Collage oben wechseln, Bildausschnitt, Wechseltempo. |
+| **Startseite: Startbild und Bildwechsel** | `daten/startseite.json` | Das große Foto oben, Bildausschnitt, Tempo der Galerie-Reihe. |
+| **Kundenstimmen** | `daten/stimmen.json` | Bis zu fünf kurze Stimmen zum Wischen auf der Startseite. Ohne Eintrag unsichtbar. Nur echte Rückmeldungen mit Einverständnis. |
 | **Shop: Preise & Versand** | `daten/shop.json` | Staffelpreise (auch Downloads), Versandkosten, Saal-Digital-Link, Sticker. Preise ändern sich automatisch überall (Shop, Startseite, Warenkorb). |
 | **Seitentexte** | `daten/texte.json` | Begrüßung, Über mich, Kontakt, Shop-Einleitung usw. |
 

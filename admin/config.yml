@@ -703,6 +703,70 @@ singletons:
     min: 3
     max: 20
     default: 7
+- name: stimmen
+  label: Kundenstimmen
+  icon: format_quote
+  file: daten/stimmen.json
+  fields:
+  - name: stimmen
+    label: Kundenstimmen (höchstens 5)
+    label_singular: Stimme
+    widget: list
+    max: 5
+    summary: '{{fields.name}}: {{fields.text.de}}'
+    collapsed: true
+    required: false
+    hint: Erscheinen auf der Startseite zum Durchwischen. Ohne Eintrag ist der Bereich unsichtbar. Bitte nur echte
+      Rückmeldungen eintragen und vorher fragen, ob du sie zeigen darfst.
+    fields:
+    - name: text
+      label: Was die Person sagt
+      widget: object
+      hint: Kurz halten, am besten ein bis zwei Sätze (bis etwa 200 Zeichen). Ohne Anführungszeichen, die setzt die Seite.
+      fields:
+      - name: de
+        label: Deutsch
+        widget: text
+        required: true
+      - name: en
+        label: English
+        widget: text
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite der deutsche Text.
+    - name: name
+      label: Name
+      widget: string
+      required: true
+      hint: Zum Beispiel „Anna aus Halstenbek“ oder „Anna K.“
+    - name: zusatz
+      label: Anlass (optional)
+      widget: object
+      required: false
+      hint: Zum Beispiel „Lesezeichen als Geschenk“ oder „Adventszauber Halstenbek“.
+      fields:
+      - name: de
+        label: Deutsch
+        widget: string
+        required: false
+      - name: en
+        label: English
+        widget: string
+        required: false
+        hint: Leer gelassen? Dann steht auf der englischen Seite der deutsche Text.
+  - name: hinweis
+    label: Kleiner Hinweis unter den Stimmen
+    widget: object
+    hint: Wer Kundenstimmen zeigt, muss sagen, ob und wie er ihre Echtheit prüft. Bitte nur ändern, wenn der Satz
+      nicht mehr stimmt.
+    fields:
+    - name: de
+      label: Deutsch
+      widget: text
+      required: true
+    - name: en
+      label: English
+      widget: text
+      required: false
 - name: shop
   label: 'Shop: Preise & Versand'
   icon: storefront

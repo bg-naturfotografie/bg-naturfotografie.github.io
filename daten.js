@@ -12,6 +12,7 @@
      daten/geschichten.json  Geschichten zu den Fotos (ersetzt die Google-Tabelle)
      daten/termine.json      Markttermine
      daten/startseite.json   Bühnenbilder oben auf der Startseite
+     daten/stimmen.json      Kundenstimmen auf der Startseite
      daten/shop.json         Preise, Staffeln, Versand
      daten/texte.json        Seitentexte (Begrüßung, Über mich, …)
 
@@ -348,6 +349,17 @@
     global.STARTSEITE_WECHSEL_SEKUNDEN = Number(json.wechselSekunden) || 7;
   }
 
+  /* KUNDENSTIMMEN: höchstens fünf, leere Einträge fallen weg. */
+  function stimmenUmwandeln(json) {
+    json = json || {};
+    global.STIMMEN = {
+      liste: (json.stimmen || []).map(function (s) {
+        return { text: tx(s && s.text).trim(), name: String((s && s.name) || '').trim(), zusatz: tx(s && s.zusatz).trim() };
+      }).filter(function (s) { return s.text; }).slice(0, 5),
+      hinweis: tx(json.hinweis)
+    };
+  }
+
   /* TERMINE: vergangene fliegen automatisch raus, der Rest wird nach
      Datum sortiert. Ein Termin gilt bis zum Ende seines (letzten) Tages. */
   function termineUmwandeln(json) {
@@ -437,6 +449,7 @@
     shop: shopUmwandeln,
     startseite: startseiteUmwandeln,
     termine: termineUmwandeln,
+    stimmen: stimmenUmwandeln,
     texte: null,           // wird erst nach dem DOM eingesetzt
     geschichten: null      // holt sich geschichten-tabelle.js selbst
   };

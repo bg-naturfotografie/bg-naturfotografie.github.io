@@ -944,6 +944,16 @@ textarea{min-height:120px; resize:vertical;}
    GESCHICHTEN-ÜBERSICHT (geschichten.html)
    ============================================================ */
 .geschichten-gruppe{ margin-bottom:3.2rem; }
+.geschichten-gruppe[hidden]{ display:none; }
+/* Auswahl nach Serie */
+.geschichten-filter{ display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 2rem; }
+.geschichten-filter button{
+  min-height:44px; padding:.35rem 1rem; cursor:pointer;
+  background:transparent; color:var(--text-muted);
+  border:1px solid var(--line); border-radius:99px; font:inherit; font-size:.9rem;
+}
+.geschichten-filter button:hover{ color:var(--text-light); border-color:var(--line-strong); }
+.geschichten-filter button[aria-pressed="true"]{ background:var(--text-light); color:var(--bg-deep); border-color:var(--text-light); }
 .geschichten-gruppe h2{
   font-family:'JetBrains Mono', monospace;
   font-size:.75rem; letter-spacing:.16em; text-transform:uppercase;
@@ -979,6 +989,18 @@ textarea{min-height:120px; resize:vertical;}
 .geschichten-card-link{
   font-family:'JetBrains Mono', monospace; font-size:.75rem;
   letter-spacing:.05em; text-transform:uppercase; color:var(--accent-soft);
+}
+/* Handy: kompakte Zeile, Foto links und Text rechts */
+@media (max-width:640px){
+  .geschichten-grid{ grid-template-columns:1fr; gap:.8rem; }
+  .geschichten-card{ flex-direction:row; }
+  .geschichten-card img{ width:112px; flex:none; height:auto; min-height:140px; object-fit:cover; }
+  .geschichten-card-body{ padding:.75rem .9rem; min-width:0; }
+  .geschichten-card-body h3{ margin-bottom:.3em; }
+  .geschichten-card-body p{
+    margin-bottom:.5em; line-height:1.5;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
 }
 .empty-note{ font-size:.9rem; color:var(--text-muted); font-style:italic; }
 
@@ -1625,5 +1647,48 @@ html.sprache-en .nur-en{ display:block; }
 }
 @media (max-width:899px){
   .buehne{ padding-top:4rem; }
-  .buehne-foto{ order:-1; height:46vh; min-height:280px; max-height:520px; margin:0 calc(50% - 50vw); }
+  .buehne-foto{ order:-1; height:40vh; min-height:250px; max-height:520px; margin:0 calc(50% - 50vw); }
 }
+/* Handy: Knöpfe direkt unter die Überschrift, damit man sie sieht,
+   ohne zu scrollen. Gruß und Versprechen folgen darunter. */
+@media (max-width:640px){
+  .buehne-text{ display:flex; flex-direction:column; align-items:flex-start; }
+  .buehne-text > *{ order:3; }
+  .buehne-text > .eyebrow, .buehne-text > h1{ order:1; }
+  .buehne-text > .buehne-aktionen{ order:2; margin:.4rem 0 1.6rem; }
+  .buehne-aktionen .btn{ padding-left:1rem; padding-right:1rem; }
+}
+
+/* ---- Galerie: <picture> soll das Layout nicht verändern ---- */
+.card picture{ display:contents; }
+/* Platz freihalten, sonst lädt das Handy alle Fotos auf einmal */
+@media (max-width:900px){ .card img{ min-height:190px; } }
+
+/* ---- Startseite: Kundenstimmen zum Wischen ---- */
+.stimmen-bahn{
+  display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+  scrollbar-width:none; overscroll-behavior-x:contain;
+}
+.stimmen-bahn::-webkit-scrollbar{ display:none; }
+.stimme{
+  flex:0 0 100%; scroll-snap-align:start; scroll-snap-stop:always;
+  margin:0; padding:.5rem 1rem; text-align:center;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.stimme blockquote{
+  margin:0 auto; max-width:34ch; font-family:'Fraunces', serif;
+  font-size:clamp(1.25rem, 2.6vw, 1.7rem); line-height:1.4; color:var(--text-light);
+  overflow-wrap:anywhere;
+}
+.stimme figcaption{ margin-top:1rem; font-size:.92rem; color:var(--text-muted); }
+.stimme figcaption b{ color:var(--accent-soft); font-weight:500; }
+.stimmen-leiste{ display:flex; justify-content:center; align-items:center; gap:.6rem; margin-top:1rem; }
+.stimmen-leiste[hidden]{ display:none; }
+.stimmen-leiste button{ background:none; border:0; color:var(--text-muted); cursor:pointer; font:inherit; }
+.stimmen-pfeil{ width:44px; height:44px; font-size:1.2rem; }
+.stimmen-pfeil:hover{ color:var(--accent-soft); }
+.stimmen-punkte{ display:flex; }
+.stimmen-punkte button{ width:28px; height:44px; padding:0; display:grid; place-items:center; }
+.stimmen-punkte button::before{ content:''; width:8px; height:8px; border-radius:50%; background:var(--line-strong); }
+.stimmen-punkte button[aria-current]::before{ background:var(--accent-soft); }
+.stimmen-hinweis{ margin:1rem auto 0; max-width:62ch; text-align:center; font-size:.8rem; color:var(--text-muted); }

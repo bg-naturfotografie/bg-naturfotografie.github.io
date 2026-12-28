@@ -53,12 +53,14 @@ BG.bereit(function () {
     if (!motive.length) { zeigeLeer(); return; }
 
     var html = '';
+    var gruppen = [];
 
     SERIEN_LISTE.forEach(function (serie) {
       var gruppe = motive.filter(function (e) { return e.motiv.kategorie === serie.id; });
       if (!gruppe.length) return;
 
-      html += '<div class="geschichten-gruppe">';
+      gruppen.push(serie);
+      html += '<div class="geschichten-gruppe" data-serie="' + escapeAttr(serie.id) + '">';
       html += '<h2>' + escapeAttr(serie.name) + '</h2>';
       html += '<div class="geschichten-grid">';
 
@@ -78,7 +80,44 @@ BG.bereit(function () {
       html += '</div></div>';
     });
 
-    container.innerHTML = html;
+    container.innerHTML = filterHtml(gruppen) + html;
+    filterStarten(gruppen);
+  }
+
+  /* AUSWAHL NACH SERIE: Knöpfe über der Liste. Die Wahl steht in der
+     Adresse (#waldleben), damit "Zurück" aus einer Geschichte wieder
+     bei derselben Serie landet. */
+  function filterHtml(gruppen) {
+    if (gruppen.length < 2) return '';
+    return '<div class="geschichten-filter" role="group" aria-label="' + BG.t('Nach Serie auswählen', 'Filter by series') + '">' +
+      '<button type="button" data-serie="" aria-pressed="true">' + BG.t('Alle', 'All') + '</button>' +
+      gruppen.map(function (s) {
+        return '<button type="button" data-serie="' + escapeAttr(s.id) + '" aria-pressed="false">' + escapeAttr(s.name) + '</button>';
+      }).join('') + '</div>';
+  }
+
+  function filterStarten(gruppen) {
+    var knoepfe = container.querySelectorAll('.geschichten-filter button');
+    if (!knoepfe.length) return;
+    function waehle(id) {
+      knoepfe.forEach(function (k) { k.setAttribute('aria-pressed', String(k.dataset.serie === id)); });
+      container.querySelectorAll('.geschichten-gruppe').forEach(function (g) {
+        g.hidden = id !== '' && g.dataset.serie !== id;
+      });
+    }
+    knoepfe.forEach(function (k) {
+      k.addEventListener('click', function () {
+        waehle(k.dataset.serie);
+        history.replaceState(null, '', k.dataset.serie ? '#' + k.dataset.serie.toLowerCase() : location.pathname + location.search);
+      });
+    });
+    function ausAdresse() {
+      var h = location.hash.slice(1).toLowerCase();
+      var treffer = gruppen.filter(function (s) { return s.id.toLowerCase() === h; })[0];
+      waehle(treffer ? treffer.id : '');
+    }
+    window.addEventListener('hashchange', ausAdresse);
+    ausAdresse();
   }
 
   if (!window.GeschichtenTabelle) {
