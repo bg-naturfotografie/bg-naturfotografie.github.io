@@ -202,7 +202,7 @@
     <!-- Das Versprechen in einem Satz: von hier, ohne Anlocken,
          direkt bei mir bestellbar. Steht absichtlich ganz oben,
          damit es auch sieht, wer nur kurz per Visitenkarte kommt. -->
-    <p class="buehne-versprechen" data-txt="startseite.versprechen">Alle Fotos sind von hier und mit Abstand sowie <b>ohne Anfüttern oder Anlocken</b> entstanden.<br>Ich biete die Fotos als Lesezeichen, Postkarten, Klappkarten oder Poster an. Ab 2,50 € direkt bei mir im Shop oder auf verschiedenen regionalen Märkten.</p>
+    <p class="buehne-versprechen" data-txt="startseite.versprechen">Fast alle Fotos sind von hier. Alle sind mit Abstand und <b>ohne Anfüttern oder Anlocken</b> entstanden.<br>Ich biete die Fotos als Lesezeichen, Postkarten, Klappkarten oder Poster an. Ab 2,50 € direkt bei mir im Shop oder auf verschiedenen regionalen Märkten.</p>
 
     <div class="buehne-aktionen">
       <a class="btn btn-fill" href="produkte-bestellen.html" data-txt="startseite.knopfShop">Karten &amp; Lesezeichen bestellen</a>
@@ -243,7 +243,7 @@
       </a>
 
       <a class="mn-karte" href="produkte-bestellen.html#poster">
-        <div class="mn-bild"><img loading="lazy" src="bilder/prints.jpg" alt="Gerahmter A4-Druck einer Naturaufnahme" data-en-alt="Framed A4 print of a nature photograph"></div>
+        <div class="mn-bild"><img loading="lazy" src="bilder/poster.jpg" alt="A4-Poster mit einem Tagpfauenauge" data-en-alt="A4 poster of a peacock butterfly"></div>
         <div class="mn-body">
           <span class="mn-format">A4</span>
           <h3 class="mn-name">Poster</h3>
@@ -282,15 +282,8 @@
       </a>
     </div>
 
-    <!-- Wer druckt was — die Namen kommen aus daten/shop.json
-         (Admin-Bereich → Shop → Druckpartner). Der Text hier ist
-         der Notfall-Stand. -->
-    <p id="druck-zeile" style="margin:1.4rem 0 0; font-size:.86rem; color:var(--text-muted); max-width:70ch;">
-      Gedruckt wird in Auflage bei <b style="color:var(--text-light); font-weight:500;">WIRmachenDRUCK</b> (Postkarten),
-      <b style="color:var(--text-light); font-weight:500;">Saal Digital</b> (A4-Poster) und
-      <b style="color:var(--text-light); font-weight:500;">Peterprint</b> (Lesezeichen) — verpackt und verschickt von mir aus Halstenbek.
-      Größer als A4, auf Acryl-Glas oder Alu-Dibond? <a href="produkte-bestellen.html#grossformate">Über meinen Saal-Digital-Shop →</a>
-    </p>
+    <!-- Die Namen der Druckereien stehen im Shop unter "Gut zu wissen". -->
+    <p style="margin:1.4rem 0 0; font-size:.9rem; color:var(--text-muted); max-width:70ch;" data-en="Printed in small runs, packed and shipped by me from Halstenbek. Larger than A4, on acrylic glass or aluminium? &lt;a href=&quot;produkte-bestellen.html#grossformate&quot;&gt;Via my Saal Digital shop →&lt;/a&gt;">Gedruckt in kleiner Auflage, verpackt und verschickt von mir aus Halstenbek. Größer als A4, auf Acryl-Glas oder Alu-Dibond? <a href="produkte-bestellen.html#grossformate">Über meinen Saal-Digital-Shop →</a></p>
 
     <p style="margin:1.8rem 0 0;">
       <a class="btn btn-fill" href="produkte-bestellen.html" data-txt="startseite.mitnehmenKnopf">Motiv aussuchen</a>
@@ -509,7 +502,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 BG Naturfotografie</span>
-    <span><a href="produkte-bestellen.html">Shop</a> &middot; <a href="geschichten.html" data-en="Stories">Geschichten</a> &middot; <a href="karte.html" data-en="Map">Karte</a> &middot; <a href="#termine" data-en="Dates">Termine</a> &middot; <a href="#kontakt" data-en="Contact">Kontakt</a> &middot; <a href="impressum.html" data-en="Legal notice">Impressum</a> &middot; <a href="datenschutz.html" data-en="Privacy">Datenschutz</a> &middot; <a href="agb.html" data-en="Terms &amp; cancellation">AGB &amp; Widerruf</a> &middot; <a href="widerruf.html" class="widerruf-knopf" data-en="Withdraw from contract">Vertrag widerrufen</a></span>
+    <span><a href="produkte-bestellen.html">Shop</a> &middot; <a href="geschichten.html" data-en="Stories">Geschichten</a> &middot; <a href="karte.html" data-en="Map">Karte</a> &middot; <span id="fuss-termine"><a href="#termine" data-en="Dates">Termine</a> &middot; </span><a href="#kontakt" data-en="Contact">Kontakt</a> &middot; <a href="impressum.html" data-en="Legal notice">Impressum</a> &middot; <a href="datenschutz.html" data-en="Privacy">Datenschutz</a> &middot; <a href="agb.html" data-en="Terms &amp; cancellation">AGB &amp; Widerruf</a> &middot; <a href="widerruf.html" class="widerruf-knopf" data-en="Withdraw from contract">Vertrag widerrufen</a></span>
   </div>
 </footer>
 
@@ -623,7 +616,7 @@ function serienReihe(formate) {
 }
 
 /* ============================================================
-   PREISE AN DEN MITNEHMEN-KACHELN + DRUCKPARTNER
+   PREISE AN DEN MITNEHMEN-KACHELN
    ============================================================
    Kommen aus daten/shop.json. Änderst du im Admin-Bereich einen
    Preis, stimmt er hier automatisch mit dem Shop überein. */
@@ -648,18 +641,6 @@ BG.bereit(function () {
     el.innerHTML = BG.euro(stufen[0].fuer) + (pakete.length ? '<small>' + esc(pakete.join(' · ')) + '</small>' : '');
   });
 
-  var zeile = document.getElementById('druck-zeile');
-  if (zeile && typeof DRUCKPARTNER !== 'undefined') {
-    var b = function (name) { return '<b style="color:var(--text-light); font-weight:500;">' + esc(name || '') + '</b>'; };
-    zeile.innerHTML = BG.t(
-      'Gedruckt wird in Auflage bei ' + b(DRUCKPARTNER.postkarte) + ' (Postkarten), ' + b(DRUCKPARTNER.poster) +
-        ' (' + esc(POSTER_FORMAT) + '-Poster), ' + b(DRUCKPARTNER.lesezeichen) + ' (Lesezeichen) und ' + b(DRUCKPARTNER.klappkarte || DRUCKPARTNER.postkarte) + ' (Klappkarten mit Umschlag) — verpackt und verschickt von mir aus Halstenbek.' +
-        (SAAL_SHOP_URL ? ' Größer als ' + esc(POSTER_FORMAT) + ', auf Acryl-Glas oder Alu-Dibond? <a href="produkte-bestellen.html#grossformate">Über meinen Saal-Digital-Shop →</a>' : ''),
-      'Printed in runs by ' + b(DRUCKPARTNER.postkarte) + ' (postcards), ' + b(DRUCKPARTNER.poster) +
-        ' (' + esc(POSTER_FORMAT) + ' posters), ' + b(DRUCKPARTNER.lesezeichen) + ' (bookmarks) and ' + b(DRUCKPARTNER.klappkarte || DRUCKPARTNER.postkarte) + ' (folded cards with envelope) — packed and shipped by me from Halstenbek.' +
-        (SAAL_SHOP_URL ? ' Larger than ' + esc(POSTER_FORMAT) + ', on acrylic glass or aluminium? <a href="produkte-bestellen.html#grossformate">Via my Saal Digital shop →</a>' : '')
-    );
-  }
 });
 
 /* ============================================================
@@ -674,6 +655,11 @@ BG.bereit(function () {
   var hinweis = document.getElementById('termin-hinweis');
   var badge = document.getElementById('termine-badge');
   var termine = TERMINE.liste;
+
+  /* Kein kommender Termin: der ganze Bereich (und der Link im Fuß)
+     verschwindet und kommt mit dem nächsten Termin von selbst wieder. */
+  document.getElementById('termine').hidden = !termine.length;
+  document.getElementById('fuss-termine').hidden = !termine.length;
 
   if (liste) {
     if (!termine.length) {
