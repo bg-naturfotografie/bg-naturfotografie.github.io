@@ -10,6 +10,8 @@
      ⬇ Downloads              → admin/downloads.html (Originale & Download-Codes;
                                 zeigt, wie vielen Motiven das Original fehlt)
 
+   Die Knöpfe erscheinen erst, wenn du mit GitHub angemeldet bist.
+
    Die Zahl „ohne Geschichte“ zählt Motive, die im Shop als Druck
    vorrätig sind (Lesezeichen, Postkarte, Klappkarte oder Poster mit
    Stückzahl über 0), aber noch keine Geschichte haben.
@@ -76,8 +78,18 @@
     }).catch(function () {});
   }
 
-  function start() {
-    document.body.appendChild(box);
+  /* Knöpfe erst nach der GitHub-Anmeldung zeigen (vorher verwirren sie
+     nur). Sveltia legt die Anmeldung in localStorage „sveltia-cms.user“
+     ab; wir schauen alle 2 Sekunden nach, ob sie da ist oder weg. */
+  function angemeldet() {
+    try {
+      var u = JSON.parse(localStorage.getItem('sveltia-cms.user') || 'null');
+      return !!(u && u.backendName === 'github' && u.token);
+    } catch (e) { return false; }
+  }
+  var gestartet = false;
+  function ersterStart() {
+    gestartet = true;
     zaehlen();
     if (window.BG_DOWNLOAD_DIENST) downloadsZaehlen();
     else {
@@ -86,7 +98,20 @@
       sk.onload = downloadsZaehlen;
       document.head.appendChild(sk);
     }
-    setInterval(zaehlen, 120000);
+    setInterval(function () { if (angemeldet()) zaehlen(); }, 120000);
+  }
+  function pruefen() {
+    var an = angemeldet();
+    if (an && !box.parentNode) {
+      document.body.appendChild(box);
+      if (!gestartet) ersterStart();
+    } else if (!an && box.parentNode) {
+      box.parentNode.removeChild(box);
+    }
+  }
+  function start() {
+    pruefen();
+    setInterval(pruefen, 2000);
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

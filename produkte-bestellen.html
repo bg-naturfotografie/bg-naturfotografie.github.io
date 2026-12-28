@@ -1822,6 +1822,19 @@ BG.bereit(function () {
     };
   }
 
+  /* Interne Nummer für DEINE Bestellmail (nicht für den Kunden):
+     Postkarte → M…, Lesezeichen → L…, Klappkarte → K…; bei Downloads
+     und Postern alle vorhandenen Nummern, sonst der alte Code (M-19). */
+  function interneNummer(pos) {
+    var teile = String(pos.key || '').split('|');
+    var m = (window.GALERIE_BILDER || []).filter(function (b) { return b.id === teile[0]; })[0];
+    if (!m || !m.nummern) return '';
+    var eigene = m.nummern[teile[1]];
+    if (eigene) return eigene;
+    var alle = ['postkarte', 'lesezeichen', 'klappkarte'].map(function (a) { return m.nummern[a]; }).filter(Boolean);
+    return alle.length ? alle.join('/') : (m.alterCode || '');
+  }
+
   function positionHinzufuegen(pos) {
     var vorhanden = findePosition(pos.key);
     if (vorhanden) {
@@ -2050,7 +2063,8 @@ BG.bereit(function () {
         ? (stufeGlatt(stufe) ? stufeKurz(stufe) : 'Staffel ' + stufeKurz(stufe))
         : 'je ' + euro(stueckPreis(pos.typ, pos.menge, pos));
       if (GUTSCHEIN && GUTSCHEIN.art === 'prozent') { satz += ' −' + String(GUTSCHEIN.prozent).replace('.', ',') + ' %'; }
-      return pos.menge + '× ' + pos.motiv + ' — ' + pos.bezeichnung + ' (' + satz + ' = ' + euro(zeilenSumme(pos)) + ')';
+      var intern = interneNummer(pos);
+      return pos.menge + '× ' + (intern ? '[' + intern + '] ' : '') + pos.motiv + ' — ' + pos.bezeichnung + ' (' + satz + ' = ' + euro(zeilenSumme(pos)) + ')';
     }).join('\n');
 
     if (gutscheinZeile.text) { text += '\n\n' + gutscheinZeile.text; }

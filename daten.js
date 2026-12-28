@@ -242,6 +242,10 @@
           bereitsKlappkarte: kk.vorraetig === true,
           bestandKlappkarte: zahl(kk.bestand),
           imShop: m.imShop !== false,
+          // Interne Nummern (Admin → Bestand & Nummern), nur für deine
+          // Bestellmail: zeigt, wie die Ware zu Hause sortiert ist.
+          nummern: { postkarte: pk.nummer || '', lesezeichen: lz.nummer || '', klappkarte: kk.nummer || '', poster: po.nummer || '' },
+          alterCode: m.code || '',
           geschichte: null,
           ort: null
         };

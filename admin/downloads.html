@@ -104,7 +104,7 @@
     <div class="gross" id="fertig-code"></div>
     <div class="klein">Notier ihn dir oder schick gleich die Mail: Später steht hier nur noch „endet auf …“, nicht der ganze Code.</div>
     <p><b>Link, der den Code gleich einträgt:</b><br><a id="fertig-link" href="#" target="_blank" rel="noopener"></a></p>
-    <b>Mailtext (nur noch Anrede prüfen):</b>
+    <b>Mailtext (Anrede ggf. mit Namen ergänzen):</b>
     <textarea id="fertig-text" style="min-height:220px"></textarea>
     <div class="reihe">
       <button type="button" class="knopf" id="text-kopieren">Text kopieren</button>
@@ -153,7 +153,7 @@
     <h2>Originale</h2>
     <p class="klein" style="margin-top:-6px">Lade die Datei in <b>voller Auflösung</b> hoch (JPG, PNG oder TIFF, höchstens 95 MB). Sie landet privat in deinem GitHub-Repository „bg-originale“, nicht auf der Webseite. Ein neues Original ersetzt das alte.</p>
     <div class="filterzeile">
-      <input type="search" id="o-suche" placeholder="Suchen: Tier, Tag …" aria-label="Motive durchsuchen">
+      <input type="search" id="o-suche" placeholder="Suchen: Tier, Tag, M19 …" aria-label="Motive durchsuchen">
       <label><input type="checkbox" id="o-fehlend"> nur ohne Original</label>
       <span class="klein" id="o-zaehler"></span>
     </div>
@@ -180,6 +180,12 @@
   function datum(iso) { return iso ? new Date(iso).toLocaleDateString('de-DE') : ''; }
   function datumZeit(iso) { var d = new Date(iso); return d.toLocaleDateString('de-DE') + ' ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
   function titel(m) { return ((m.art && m.art.de) || m.id) + (m.zusatz && m.zusatz.de ? ' – ' + m.zusatz.de : ''); }
+  /* Interne Nummern (wie zu Hause sortiert): M… Postkarte, L… Lesezeichen,
+     K… Klappkarte; ohne neue Nummer der alte Code (M-19). */
+  function nummern(m) {
+    var n = ['postkarte', 'lesezeichen', 'klappkarte', 'poster'].map(function (a) { return (m[a] && m[a].nummer) || ''; }).filter(Boolean);
+    return n.length ? n.join(' · ') : (m.code || '');
+  }
   function kleinPfad(p) {
     var s = String(p || '').replace(/^\//, '');
     if (s.indexOf('bilder/') !== 0 || s.indexOf('bilder/klein/') === 0) return '../' + s;
@@ -231,7 +237,7 @@
     var mit = zustand.motive.filter(function (m) { return originalVon(m.id); });
     var alt = $('c-motiv').value;
     $('c-motiv').innerHTML = mit.length
-      ? '<option value="">– bitte wählen –</option>' + mit.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(titel(m)) + ' (' + esc(m.id) + ')</option>'; }).join('')
+      ? '<option value="">– bitte wählen –</option>' + mit.map(function (m) { return '<option value="' + esc(m.id) + '">' + (nummern(m) ? '[' + esc(nummern(m)) + '] ' : '') + esc(titel(m)) + ' (' + esc(m.id) + ')</option>'; }).join('')
       : '<option value="">Noch kein Original hochgeladen</option>';
     if (alt) $('c-motiv').value = alt;
   }
@@ -244,7 +250,7 @@
         var status = c.gesperrt ? '<span class="marke rot">gesperrt</span>' : c.abgelaufen ? '<span class="marke">abgelaufen</span>'
           : c.downloads >= c.maxDownloads ? '<span class="marke">verbraucht</span>' : '<span class="marke gruen">aktiv</span>';
         return '<tr><td' + (aus ? ' class="aus"' : '') + '>' + esc(c.notiz || '–') + '<br><span class="klein">' + datum(c.erstellt) + '</span></td>' +
-          '<td' + (aus ? ' class="aus"' : '') + '>' + esc(c.titel) + '</td>' +
+          '<td' + (aus ? ' class="aus"' : '') + '>' + (function () { var m = zustand.motive.filter(function (x) { return x.id === c.motiv; })[0]; return m && nummern(m) ? '<span class="marke">' + esc(nummern(m)) + '</span> ' : ''; })() + esc(c.titel) + '</td>' +
           '<td><span class="klein">…' + esc(c.ende) + '</span><br>' + status + '</td>' +
           '<td>' + datumZeit(c.ablauf) + '</td>' +
           '<td title="' + esc((c.verlauf || []).map(datumZeit).join('\n')) + '">' + c.downloads + ' von ' + c.maxDownloads + '</td>' +
@@ -256,14 +262,14 @@
     var ziel = (location.hash.match(/motiv=([a-z0-9-]+)/) || [])[1];
     var liste = zustand.motive.filter(function (m) {
       if (nurFehlend && originalVon(m.id)) return false;
-      return !such || normal(titel(m) + ' ' + m.id).indexOf(such) !== -1;
+      return !such || normal(titel(m) + ' ' + m.id + ' ' + nummern(m) + ' ' + nummern(m).replace(/-/g, '')).indexOf(such) !== -1;
     });
     $('o-zaehler').textContent = liste.length + ' von ' + zustand.motive.length;
     $('originale').innerHTML = liste.map(function (m) {
       var o = originalVon(m.id), l = zustand.laeuft[m.id];
       return '<div class="orig' + (ziel === m.id ? ' ziel' : '') + '" id="o-' + esc(m.id) + '">' +
         '<img loading="lazy" src="' + esc(kleinPfad(m.bild)) + '" alt="">' +
-        '<div><b>' + esc(titel(m)) + '</b> <span class="klein">' + esc(m.id) + (m.versteckt ? ' · ausgeblendet' : '') + '</span><br>' +
+        '<div>' + (nummern(m) ? '<span class="marke">' + esc(nummern(m)) + '</span> ' : '') + '<b>' + esc(titel(m)) + '</b> <span class="klein">' + esc(m.id) + (m.versteckt ? ' · ausgeblendet' : '') + '</span><br>' +
           (!zustand.status ? '<span class="klein">Stand unbekannt (Dienst nicht verbunden)</span>'
              : o ? '<span class="marke gruen">✓ Original da</span> <span class="klein">' + mb(o.groesse) + ' · ' + datum(o.hochgeladen) + '</span>'
              : '<span class="marke rot">Original fehlt noch</span>') + '</div>' +
@@ -332,10 +338,10 @@
       var bis = new Date(j.gueltigBis).toLocaleDateString('de-DE');
       $('fertig-code').textContent = j.code;
       $('fertig-link').textContent = link; $('fertig-link').href = link;
-      $('fertig-text').value = 'Hallo,\n\nvielen Dank für deine Zahlung! Hier ist dein Foto „' + titel(m) + '“ in voller Auflösung.\n\n' +
-        'So lädst du es herunter:\n' + link + '\n\nFalls der Link nicht direkt funktioniert: auf ' + SEITE + '/download.html gehen und diesen Code eingeben:\n' + j.code + '\n\n' +
-        'Der Code gilt bis einschließlich ' + bis + ' und für ' + (j.maxDownloads === 1 ? 'einen Download' : j.maxDownloads + ' Downloads') + '. Speichere die Datei am besten gleich auf deinem Rechner.\n\n' +
-        'Viel Freude damit!\nBene\nBG Naturfotografie';
+      $('fertig-text').value = 'Guten Tag,\n\nvielen Dank für Ihre Zahlung! Hier ist Ihr Foto „' + titel(m) + '“ in voller Auflösung.\n\n' +
+        'So laden Sie es herunter:\n' + link + '\n\nFalls der Link nicht direkt funktioniert, gehen Sie bitte auf ' + SEITE + '/download.html und geben diesen Code ein:\n' + j.code + '\n\n' +
+        'Der Code gilt bis einschließlich ' + bis + ' und für ' + (j.maxDownloads === 1 ? 'einen Download' : j.maxDownloads + ' Downloads') + '. Speichern Sie die Datei am besten gleich auf Ihrem Rechner.\n\n' +
+        'Viel Freude mit dem Bild!\n\nMit freundlichen Grüßen\n\nBenedict Gertz\nBG Naturfotografie\nbg-naturfotografie.de';
       $('fertig').hidden = false; $('fertig').scrollIntoView({ block: 'start', behavior: 'smooth' });
       $('c-notiz').value = '';
       return neuLaden();
