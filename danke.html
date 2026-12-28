@@ -500,8 +500,8 @@
         T('Sobald das Geld da ist, bekommst du innerhalb der nächsten 3 Tage die Rechnung und wir machen Ort und Zeit für die Übergabe in Halstenbek aus.', 'As soon as the money arrives, you get the invoice within the next 3 days and we arrange place and time for the hand-over in Halstenbek.')));
     } else if (liefer === 'digital') {
       schritte.appendChild(schritt(T('Bezahlen.', 'Payment.'), T('Wie oben beschrieben.', 'As described above.')));
-      schritte.appendChild(schritt(T('Datei per E-Mail.', 'File by e-mail.'),
-        T('Nach dem Zahlungseingang bekommst du das Bild zum Herunterladen.', 'Once payment is received, you get the image to download.')));
+      schritte.appendChild(schritt(T('Download-Code per E-Mail.', 'Download code by e-mail.'),
+        T('Sobald ich den Zahlungseingang geprüft habe, bekommst du für jedes Bild einen Link mit Code.', 'Once I have checked that the payment arrived, you get a link with a code for each image.')));
     } else {
       schritte.appendChild(schritt(T('Bezahlen.', 'Payment.'), T('Wie oben beschrieben, innerhalb von 7 Tagen.', 'As described above, within 7 days.')));
       schritte.appendChild(schritt(T('Rechnung per Mail.', 'Invoice by e-mail.'), T('Sobald das Geld da ist, bekommst du innerhalb der nächsten 3 Tage die Rechnung per E-Mail.', 'As soon as the money arrives, you get the invoice by e-mail within the next 3 days.')));
@@ -742,11 +742,18 @@
   /* ---------- Widerruf ---------- */
 
   if (istBestellung) {
-    var w = setzeText('danke-widerruf', liefer === 'digital'
-      ? T('Bei digitalen Dateien erlischt das Widerrufsrecht, sobald ich mit deiner ausdrücklichen Zustimmung mit der Bereitstellung beginne. Diese Zustimmung hole ich vorher per E-Mail bei dir ein — vorher passiert nichts. ',
-          'For digital files, the right of withdrawal expires as soon as I begin providing them with your express consent. I will ask for this consent by e-mail beforehand — nothing happens before that. ')
-      : T('Für Postkarten, Poster und Lesezeichen hast du 14 Tage Widerrufsrecht ab Erhalt der Ware. Eine kurze E-Mail genügt, ein Grund ist nicht nötig. ',
-          'For postcards, posters and bookmarks you have a 14-day right of withdrawal from receipt of the goods. A short e-mail is enough; no reason is needed. '));
+    /* Downloads: Zugestimmt wurde schon mit dem Häkchen an der Kasse */
+    var hatDownload = liefer === 'digital' || /~Download~/.test(posRoh || '');
+    var wText = '';
+    if (liefer !== 'digital') {
+      wText += T('Für Postkarten, Klappkarten, Poster und Lesezeichen hast du 14 Tage Widerrufsrecht ab Erhalt der Ware. Eine kurze E-Mail genügt, ein Grund ist nicht nötig. ',
+        'For postcards, folded cards, posters and bookmarks you have a 14-day right of withdrawal from receipt of the goods. A short e-mail is enough; no reason is needed. ');
+    }
+    if (hatDownload) {
+      wText += T('Bei Downloads erlischt dein Widerrufsrecht, sobald ich dir den Download-Code schicke. Dem hast du an der Kasse zugestimmt. ',
+        'For downloads, your right of withdrawal expires as soon as I send you the download code. You agreed to this at checkout. ');
+    }
+    var w = setzeText('danke-widerruf', wText);
     var a = document.createElement('a');
     a.href = 'agb.html';
     a.textContent = T('Die vollständige Widerrufsbelehrung steht in den AGB.', 'The full cancellation policy is in the terms (German).');

@@ -116,7 +116,7 @@
     <p><b>Link, der den Code gleich einträgt:</b><br><a id="fertig-link" href="#" target="_blank" rel="noopener"></a></p>
     <b>Mailtext (Anrede ggf. mit Namen ergänzen):</b>
     <textarea id="fertig-text" style="min-height:220px"></textarea>
-    <p class="klein">Bei Privatkunden erst schicken, wenn sie per Mail zugestimmt haben: „Ich stimme ausdrücklich zu, dass Sie mit der Bereitstellung des Downloads vor Ablauf der Widerrufsfrist beginnen. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere.“ (Im Shop erledigt das ein Häkchen an der Kasse.)</p>
+    <p class="klein">Bei Privatkunden erst schicken, wenn sie per Mail zugestimmt haben: „Ich stimme ausdrücklich zu, dass Benedict Gertz mit der Bereitstellung des Downloads vor Ablauf der Widerrufsfrist beginnt. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere.“ (Im Shop erledigt das ein Häkchen an der Kasse.)</p>
     <div class="reihe">
       <button type="button" class="knopf" id="text-kopieren">Text kopieren</button>
       <button type="button" class="knopf leise" id="link-kopieren">Nur Link kopieren</button>
@@ -147,6 +147,13 @@
         <label><input type="radio" name="downloads" value="3" checked> 3-mal</label>
       </div>
       <small>1-mal ist am strengsten. Bricht der Download beim Kunden ab, ist der Code dann aber verbraucht und du musst einen neuen schicken. 3-mal ist ein guter Puffer.</small>
+    </div>
+    <div class="feld">
+      <span>Anrede im Mailtext</span>
+      <div class="wahl">
+        <label><input type="radio" name="anrede" value="du" checked> Du</label>
+        <label><input type="radio" name="anrede" value="sie"> Sie</label>
+      </div>
     </div>
     <div class="feld">
       <span>Für wen? (nur für dich)</span>
@@ -350,10 +357,17 @@
       var bis = datumZeit(j.gueltigBis) + ' Uhr';
       $('fertig-code').textContent = j.code;
       $('fertig-link').textContent = link; $('fertig-link').href = link;
-      $('fertig-text').value = 'Guten Tag,\n\nvielen Dank für Ihre Zahlung! Hier ist Ihr Foto „' + titel(m) + '“ in voller Auflösung.\n\n' +
-        'So laden Sie es herunter:\n' + link + '\n\nFalls der Link nicht direkt funktioniert, gehen Sie bitte auf ' + SEITE + '/download.html und geben diesen Code ein:\n' + j.code + '\n\n' +
-        'Der Code gilt bis ' + bis + ' und für ' + (j.maxDownloads === 1 ? 'einen Download' : j.maxDownloads + ' Downloads') + '. Speichern Sie die Datei am besten gleich auf Ihrem Rechner.\n\n' +
-        'Viel Freude mit dem Bild!\n\nMit freundlichen Grüßen\n\nBenedict Gertz\nBG Naturfotografie\nbg-naturfotografie.de';
+      var sie = wert('anrede') === 'sie';
+      var anzahl = j.maxDownloads === 1 ? 'einen Download' : j.maxDownloads + ' Downloads';
+      $('fertig-text').value = sie
+        ? 'Guten Tag,\n\nvielen Dank für Ihre Zahlung! Hier ist Ihr Foto „' + titel(m) + '“ in voller Auflösung.\n\n' +
+          'So laden Sie es herunter:\n' + link + '\n\nFalls der Link nicht direkt funktioniert, gehen Sie bitte auf ' + SEITE + '/download.html und geben diesen Code ein:\n' + j.code + '\n\n' +
+          'Der Code gilt bis ' + bis + ' und für ' + anzahl + '. Speichern Sie die Datei am besten gleich auf Ihrem Rechner.\n\n' +
+          'Viel Freude mit dem Bild!\n\nMit freundlichen Grüßen\n\nBenedict Gertz\nBG Naturfotografie\nbg-naturfotografie.de'
+        : 'Hallo,\n\nvielen Dank für deine Zahlung! Hier ist dein Foto „' + titel(m) + '“ in voller Auflösung.\n\n' +
+          'So lädst du es herunter:\n' + link + '\n\nFalls der Link nicht direkt funktioniert, geh bitte auf ' + SEITE + '/download.html und gib diesen Code ein:\n' + j.code + '\n\n' +
+          'Der Code gilt bis ' + bis + ' und für ' + anzahl + '. Speichere die Datei am besten gleich auf deinem Rechner.\n\n' +
+          'Viel Freude mit dem Bild!\n\nHerzliche Grüße\n\nBenedict Gertz\nBG Naturfotografie\nbg-naturfotografie.de';
       $('fertig').hidden = false; $('fertig').scrollIntoView({ block: 'start', behavior: 'smooth' });
       $('c-notiz').value = '';
       return neuLaden();
@@ -373,6 +387,11 @@
      wird erst mit deinem Klick und deiner Anmeldung. */
   var MAILDIENST = String(window.BG_BESTELLMAIL_DIENST || '');
   var FREIGABE_TAGE = 10, FREIGABE_DOWNLOADS = 3;
+  var ANREDE_TEXT = { du: 'mit „Du“', sie: 'mit „Sie“', en: 'auf Englisch' };
+  function titelIn(m, anrede) {
+    if (anrede !== 'en' || !m.art || !m.art.en) return titel(m);
+    return m.art.en + (m.zusatz && m.zusatz.en ? ' – ' + m.zusatz.en : '');
+  }
   var preis = 0, erzeugt = {}, fLaeuft = false, fFertig = false;
   var freigabe = freigabeLesen();
   function freigabeLesen() {
@@ -383,7 +402,7 @@
       var d = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, function (z) { return z.charCodeAt(0); })));
       var motive = d.motive.filter(function (id, i, a) { return /^[a-z0-9-]{1,60}$/.test(id) && a.indexOf(id) === i; });
       if (!/^BG-\d{4,6}$/.test(d.nr) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) || !motive.length || motive.length > 40) return { kaputt: true };
-      return { nr: d.nr, name: String(d.name || '').slice(0, 80), email: d.email, motive: motive, gesamt: Number(d.gesamt) || 0, zustimmung: d.zustimmung === true };
+      return { nr: d.nr, name: String(d.name || '').slice(0, 80), email: d.email, motive: motive, gesamt: Number(d.gesamt) || 0, anrede: d.anrede === 'sie' || d.anrede === 'en' ? d.anrede : 'du', zustimmung: d.zustimmung === true };
     } catch (e) { return { kaputt: true }; }
   }
   function motivVon(id) { return zustand.motive.filter(function (m) { return m.id === id; })[0] || null; }
@@ -402,7 +421,7 @@
     var html = '<p style="margin:0 0 10px">Ist die Zahlung da? <b>' + euro(f.gesamt) + '</b> mit Verwendungszweck <b>' + esc(f.nr) + '</b>.<br>' +
       '<span class="klein">Betrag für die ganze Bestellung, bitte mit deiner Bestellmail vergleichen. Darin ' + f.motive.length + (f.motive.length === 1 ? ' Download' : ' Downloads') +
       (preis ? ', regulär je ' + euro(preis) : '') + '.</span></p>' +
-      '<p style="margin:0 0 10px">Mail geht an: <b>' + esc(f.name) + '</b> · ' + esc(f.email) + '</p>';
+      '<p style="margin:0 0 10px">Mail geht an: <b>' + esc(f.name) + '</b> · ' + esc(f.email) + ' · ' + ANREDE_TEXT[f.anrede] + '</p>';
     html += '<div class="zeilen">' + f.motive.map(function (id) {
       var m = motivVon(id), o = originalVon(id);
       if (zustand.motive.length && !m) bereit = false;
@@ -446,14 +465,14 @@
           if (erzeugt[id]) return;
           var m = motivVon(id);
           return dienst('/admin/code', { method: 'POST', body: JSON.stringify({
-            motiv: id, titel: titel(m), vorschau: m.bild || '', tage: FREIGABE_TAGE, downloads: FREIGABE_DOWNLOADS, notiz: f.nr
-          }) }).then(function (j) { erzeugt[id] = { titel: titel(m), code: j.code, bis: j.gueltigBis }; });
+            motiv: id, titel: titelIn(m, f.anrede), vorschau: m.bild || '', tage: FREIGABE_TAGE, downloads: FREIGABE_DOWNLOADS, notiz: f.nr
+          }) }).then(function (j) { erzeugt[id] = { titel: titelIn(m, f.anrede), code: j.code, bis: j.gueltigBis }; });
         });
       }, Promise.resolve());
     }).then(function () {
       var bilder = f.motive.map(function (id) { return erzeugt[id]; });
       return maildienst({
-        typ: 'download', nr: f.nr, name: f.name, email: f.email, zustimmung: f.zustimmung, maxDownloads: FREIGABE_DOWNLOADS,
+        typ: 'download', nr: f.nr, name: f.name, email: f.email, anrede: f.anrede, zustimmung: f.zustimmung, maxDownloads: FREIGABE_DOWNLOADS,
         gueltigBis: bilder.map(function (b) { return b.bis; }).sort()[0],
         bilder: bilder.map(function (b) { return { titel: b.titel, code: b.code }; })
       });
@@ -461,7 +480,7 @@
       fFertig = true;
       $('f-titel').textContent = '✓ ' + f.nr + ' ist freigegeben';
       $('f-inhalt').innerHTML = '<p>Die Mail mit ' + (f.motive.length === 1 ? 'dem Code' : f.motive.length + ' Codes') + ' ist an <b>' + esc(f.email) + '</b> raus, eine Kopie geht an dich. Gültig 10 Tage, je 3 Downloads.</p>' +
-        '<p>Jetzt fehlt nur noch deine Rechnung per Mail.</p>';
+        '<p>Jetzt fehlt nur noch deine Rechnung per Mail (' + ANREDE_TEXT[f.anrede] + ').</p>';
       $('f-knoepfe').hidden = true;
       melden($('f-meldung'), '');
       neuLaden().catch(function () {});

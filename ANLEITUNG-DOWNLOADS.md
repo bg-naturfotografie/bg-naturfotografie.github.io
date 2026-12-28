@@ -97,6 +97,10 @@ freigegeben, warnt dich die Seite. Der Link allein gibt nichts frei, dafür brau
 An der Kasse bestätigt der Kunde bei Downloads ein eigenes Häkchen zum Widerrufsrecht (AGB 7.3).
 Die Mail mit dem Code wiederholt diese Zustimmung.
 
+**Du oder Sie:** Das wählt der Kunde an der Kasse (voreingestellt: Du). Bestellmail und Download-Mail
+richten sich danach. In deiner Formspree-Mail steht die Wahl unter „Anrede in Mails“, damit deine
+Rechnungsmail dazu passt. Englische Bestellungen bekommen beide Mails auf Englisch.
+
 ## Von Hand: Download außerhalb des Shops verkaufen
 
 Bei Privatkunden vorher die Zustimmung zum Widerrufsrecht per Mail holen (Text steht auf der Seite).
