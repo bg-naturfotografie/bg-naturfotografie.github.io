@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ============================================================
+     DOWNLOAD — bg-naturfotografie.de/download.html
+     ============================================================
+     Hier lösen Kunden ihren Download-Code ein (Form BG-XXXX-XXXX-XXXX).
+     Der Link aus der Mail hängt den Code hinter ein # an
+     (download.html#BG-…). Alles hinter # bleibt im Browser und
+     wird an keinen Server geschickt.
+     Die Datei selbst kommt vom Download-Dienst (Cloudflare Worker),
+     Adresse in download-dienst.js. Anleitung: ANLEITUNG-DOWNLOADS.md
+     Bewusst noindex: Die Seite gehört nicht in Suchmaschinen.
+     ============================================================ -->
+<title>Download | BG Naturfotografie</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#11140F">
+<link rel="icon" href="bilder/logo.png" type="image/png">
+<link rel="preload" href="schriften/worksans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schriften/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="download-dienst.js"></script>
+<style>
+  .dl-box{ background:var(--bg-panel); border:1px solid var(--line); padding:1.6rem; margin:0 0 1.6rem; }
+  .dl-zeile{ display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+  .dl-zeile input{ flex:1 1 16rem; max-width:22rem; padding:.75rem .9rem; background:var(--bg-deep); color:var(--text-light);
+    border:1px solid var(--line-strong); border-radius:var(--radius); font:600 1.05rem/1.2 ui-monospace,Menlo,Consolas,monospace;
+    letter-spacing:.08em; text-transform:uppercase; }
+  .dl-meldung{ margin:1rem 0 0; font-size:.94rem; }
+  .dl-meldung.warn{ color:#ff9b8f; }
+  .dl-meldung.ok{ color:var(--accent-soft); }
+  .dl-treffer{ display:flex; gap:1.2rem; flex-wrap:wrap; align-items:flex-start; }
+  .dl-treffer img{ width:180px; max-width:100%; height:auto; display:block; }
+  .dl-treffer dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:.3rem 1rem; font-size:.94rem; }
+  .dl-treffer dt{ color:var(--text-muted); }
+  .dl-treffer dd{ margin:0; color:var(--text-light); }
+  .dl-treffer h2{ margin-top:0; }
+</style>
+</head>
+<body>
+
+<a class="sprunglink" href="#inhalt" data-en="Skip to content">Direkt zum Inhalt</a>
+<nav class="nav" aria-label="Hauptmenü" data-en-aria-label="Main menu">
+  <div class="wrap">
+    <a class="brand" href="index.html#top"><img src="bilder/logo.png" alt="BG Naturfotografie Logo" class="brand-logo">
+      <b>BG</b> Naturfotografie</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menü öffnen und schließen" data-en-aria-label="Open and close menu">
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+    <ul class="nav-links">
+      <li><a href="fotogalerie.html" data-en="Gallery">Galerie</a></li>
+      <li><a href="produkte-bestellen.html">Shop</a></li>
+      <li><a href="geschichten.html" data-en="Stories">Geschichten</a></li>
+      <li><a href="karte.html" data-en="Map">Karte</a></li>
+      <li><a href="index.html#ueber-mich" data-en="About me">Über mich</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="legal" id="inhalt" tabindex="-1">
+  <h1>Bild herunterladen</h1>
+  <p>Du hast ein Foto in voller Auflösung gekauft? Gib hier den Code aus deiner Mail ein.
+     Wenn du den Link aus der Mail geöffnet hast, steht er schon drin.</p>
+
+  <div class="dl-box">
+    <form id="pruef-form" autocomplete="off">
+      <label for="code" style="display:block;font-weight:600;margin-bottom:.5rem;color:var(--text-light)">Download-Code</label>
+      <div class="dl-zeile">
+        <input id="code" name="code" type="text" maxlength="24" spellcheck="false" placeholder="BG-XXXX-XXXX-XXXX" inputmode="text" autocapitalize="characters">
+        <button class="btn btn-fill" type="submit" id="pruefen">Code prüfen</button>
+      </div>
+    </form>
+    <p class="dl-meldung" id="meldung" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="dl-box" id="treffer" hidden>
+    <div class="dl-treffer">
+      <img id="t-bild" alt="" hidden>
+      <div>
+        <h2 id="t-titel"></h2>
+        <dl>
+          <dt>Datei</dt><dd id="t-datei"></dd>
+          <dt>Größe</dt><dd id="t-groesse"></dd>
+          <dt>Gültig bis</dt><dd id="t-bis"></dd>
+          <dt>Downloads übrig</dt><dd id="t-uebrig"></dd>
+        </dl>
+        <form id="lade-form" method="post" style="margin-top:1.2rem">
+          <input type="hidden" name="code" id="lade-code">
+          <button class="btn btn-fill" type="submit" id="laden">Jetzt herunterladen</button>
+        </form>
+        <p class="dl-meldung" id="lade-meldung" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Gut zu wissen</h2>
+  <ul>
+    <li>Jeder Klick auf „Jetzt herunterladen“ zählt als ein Download. Speichere die Datei am besten gleich auf deinem Rechner.</li>
+    <li>Die Datei ist groß (oft 20–50 MB). Mit WLAN geht es schneller als mit dem Handy unterwegs.</li>
+    <li>Die Nutzung ist so erlaubt, wie wir es vereinbart haben (siehe Mail bzw. Rechnung).</li>
+    <li>Etwas klappt nicht oder der Code ist abgelaufen? Schreib mir über das <a href="index.html#kontakt">Kontaktformular</a>, dann bekommst du einen neuen.</li>
+  </ul>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 BG Naturfotografie</span>
+    <span><a href="produkte-bestellen.html">Shop</a> &middot; <a href="impressum.html" data-en="Legal notice">Impressum</a> &middot; <a href="datenschutz.html" data-en="Privacy">Datenschutz</a> &middot; <a href="agb.html" data-en="Terms &amp; cancellation">AGB &amp; Widerruf</a> &middot; <a href="widerruf.html" class="widerruf-knopf" data-en="Withdraw from contract">Vertrag widerrufen</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var DIENST = String(window.BG_DOWNLOAD_DIENST || '').replace(/\/$/, '');
+  function $(id) { return document.getElementById(id); }
+  function melden(el, text, art) { el.textContent = text || ''; el.className = 'dl-meldung' + (art ? ' ' + art : ''); }
+  function mb(b) { return (b / 1048576).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB'; }
+  function datum(iso) { var d = new Date(iso); return d.toLocaleDateString('de-DE') + ', ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr'; }
+  function normal(c) {
+    var s = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^BG/, '').slice(0, 12);
+    return s.length === 12 ? 'BG-' + s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8) : String(c || '').trim().toUpperCase();
+  }
+
+  if (!DIENST) {
+    melden($('meldung'), 'Der Downloadbereich ist gerade nicht erreichbar. Bitte schreib mir kurz, dann schicke ich dir die Datei anders.', 'warn');
+    $('pruefen').disabled = true;
+    return;
+  }
+  $('lade-form').action = DIENST + '/laden';
+
+  var ausLink = decodeURIComponent((location.hash || '').slice(1));
+  if (ausLink) {
+    $('code').value = normal(ausLink);
+    // Code aus der Adresszeile entfernen (Verlauf, Lesezeichen, Screenshots)
+    history.replaceState(null, '', location.pathname);
+  }
+
+  var stand = null;
+  function pruefen() {
+    var code = normal($('code').value);
+    $('code').value = code;
+    if (!code) { melden($('meldung'), 'Bitte gib deinen Code ein.', 'warn'); return; }
+    $('pruefen').disabled = true;
+    $('treffer').hidden = true;
+    melden($('meldung'), 'Prüfe …');
+    fetch(DIENST + '/pruefen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) { melden($('meldung'), j.grund || 'Der Code passt nicht.', 'warn'); return; }
+        stand = j;
+        melden($('meldung'), '✓ Code gültig.', 'ok');
+        $('t-titel').textContent = j.titel || 'Dein Foto';
+        $('t-datei').textContent = j.dateiname;
+        $('t-groesse').textContent = mb(j.groesse);
+        $('t-bis').textContent = datum(j.gueltigBis);
+        $('t-uebrig').textContent = j.uebrig;
+        if (j.vorschau && /^\/bilder\//.test(j.vorschau)) { $('t-bild').src = j.vorschau; $('t-bild').alt = 'Vorschau: ' + (j.titel || ''); $('t-bild').hidden = false; }
+        else $('t-bild').hidden = true;
+        $('lade-code').value = code;
+        $('treffer').hidden = false;
+        $('laden').disabled = false;
+        melden($('lade-meldung'), '');
+      })
+      .catch(function () { melden($('meldung'), 'Keine Verbindung zum Downloadbereich. Bitte gleich nochmal versuchen.', 'warn'); })
+      .then(function () { $('pruefen').disabled = false; });
+  }
+  $('pruef-form').addEventListener('submit', function (e) { e.preventDefault(); pruefen(); });
+  $('lade-form').addEventListener('submit', function () {
+    // Formular geht direkt an den Dienst; der Browser speichert die Datei.
+    var rest = Math.max(0, (stand ? stand.uebrig : 1) - 1);
+    if (stand) stand.uebrig = rest;
+    $('t-uebrig').textContent = rest;
+    setTimeout(function () { $('laden').disabled = rest < 1; }, 50);
+    melden($('lade-meldung'), 'Download startet … Je nach Verbindung kann das bei ' + (stand ? mb(stand.groesse) : 'großen Dateien') +
+      ' etwas dauern. Bitte die Seite offen lassen, bis die Datei fertig ist.', 'ok');
+  });
+  if (ausLink) pruefen();
+})();
+</script>
+</body>
+</html>

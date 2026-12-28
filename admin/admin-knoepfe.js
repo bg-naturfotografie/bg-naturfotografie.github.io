@@ -7,6 +7,8 @@
      📋 Bestand & Nummern      → admin/uebersicht.html
      📖 3 ohne Geschichte      → admin/uebersicht.html#geschichten
      🎟 Gutscheine             → admin/gutscheine.html (Codes anlegen)
+     ⬇ Downloads              → admin/downloads.html (Originale & Download-Codes;
+                                zeigt, wie vielen Motiven das Original fehlt)
 
    Die Zahl „ohne Geschichte“ zählt Motive, die im Shop als Druck
    vorrätig sind (Lesezeichen, Postkarte, Klappkarte oder Poster mit
@@ -34,6 +36,7 @@
     '<a href="bilder.html#neu">＋ Neues Foto (Codes automatisch)</a>' +
     '<a href="uebersicht.html#bestand">📋 Bestand &amp; Nummern</a>' +
     '<a href="gutscheine.html">🎟 Gutscheine</a>' +
+    '<a href="downloads.html" class="downloads">⬇ Downloads</a>' +
     '<a href="uebersicht.html#geschichten" class="geschichten">📖 Geschichten prüfen …</a>';
   var link = box.querySelector('.geschichten');
 
@@ -54,9 +57,35 @@
     }).catch(function () { link.textContent = '📖 Fotos ohne Geschichte'; });
   }
 
+  /* Wie vielen sichtbaren Motiven fehlt das Original im Downloadbereich? */
+  var dlLink = box.querySelector('.downloads');
+  function downloadsZaehlen() {
+    var dienst = String(window.BG_DOWNLOAD_DIENST || '').replace(/\/$/, '');
+    var token = null;
+    try { var u = JSON.parse(localStorage.getItem('sveltia-cms.user') || 'null'); token = u && u.token; } catch (e) {}
+    if (!dienst || !token) return;
+    Promise.all([
+      fetch('../daten/motive.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),
+      fetch(dienst + '/admin/status', { headers: { 'Authorization': 'token ' + token }, cache: 'no-store' }).then(function (r) { return r.json(); }),
+    ]).then(function (r) {
+      if (!r[1] || !r[1].ok) return;
+      var da = {}; r[1].originale.forEach(function (o) { da[o.motiv] = true; });
+      var n = (r[0].motive || []).filter(function (m) { return m.versteckt !== true && !da[m.id]; }).length;
+      dlLink.className = 'downloads' + (n ? ' warn' : '');
+      dlLink.textContent = n ? '⬇ Downloads · ' + n + (n === 1 ? ' Original fehlt' : ' Originale fehlen') : '⬇ Downloads · alle Originale da';
+    }).catch(function () {});
+  }
+
   function start() {
     document.body.appendChild(box);
     zaehlen();
+    if (window.BG_DOWNLOAD_DIENST) downloadsZaehlen();
+    else {
+      var sk = document.createElement('script');
+      sk.src = '../download-dienst.js';
+      sk.onload = downloadsZaehlen;
+      document.head.appendChild(sk);
+    }
     setInterval(zaehlen, 120000);
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);

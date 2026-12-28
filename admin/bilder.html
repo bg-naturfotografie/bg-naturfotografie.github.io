@@ -34,6 +34,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Bilder-Übersicht · Admin</title>
 <link rel="icon" href="../bilder/logo.png" type="image/png">
+<script src="../download-dienst.js"></script>
 <link rel="stylesheet" href="../styles.css">
 <style>
   body{padding-bottom:110px;}
@@ -239,6 +240,8 @@
         <textarea id="n-notiz" rows="2"></textarea>
       </label>
       <label><input type="checkbox" id="n-versteckt"> Erst mal ausblenden (noch nicht auf der Webseite zeigen)</label>
+      <label id="n-original-zeile"><input type="checkbox" id="n-original" checked> Diese Datei auch als <b>Original für Downloads</b> ablegen (privat, nicht auf der Webseite)
+        <small style="display:block">Dann bitte oben die Datei in <b>voller Auflösung</b> wählen (JPG, höchstens 95 MB). Ohne Haken kannst du das Original später unter <a href="downloads.html">⬇ Downloads</a> hochladen.</small></label>
       <div><button type="submit" class="knopf voll" id="n-los">Foto anlegen &amp; speichern</button></div>
       <p class="meldung" id="n-meldung"></p>
     </form>
@@ -578,7 +581,9 @@
         '<div class="codes"><span class="tag" title="Tag / ID (steht in QR-Codes)">' + esc(m.id) + '</span>' +
           nummern(m).map(function (n) { return '<span class="kz">' + esc(n) + '</span>'; }).join('') +
           (m.code ? '<span title="alter Inventar-Code">alt ' + esc(m.code) + '</span>' : '') +
-          (m.versteckt ? '<span>· ausgeblendet</span>' : '') + '</div>' +
+          (m.versteckt ? '<span>· ausgeblendet</span>' : '') +
+          (zustand.originale ? (zustand.originale[m.id] ? '<span title="Original im Downloadbereich">⬇ Original ✓</span>'
+            : '<a href="downloads.html#motiv=' + encodeURIComponent(m.id) + '" style="color:var(--accent-soft)" title="Noch kein Original im Downloadbereich">⬇ Original fehlt</a>') : '') + '</div>' +
         '<div class="chips">' + chipsHtml(m) + '</div>' +
         (e.notiz ? '<p class="notiz">' + esc(e.notiz) + '</p>' : '') +
         '<div class="karte-fuss"><span class="datum">' + (e.hinzugefuegt ? 'seit ' + datumDe(e.hinzugefuegt) : '') + '</span>' +
@@ -787,8 +792,20 @@
       blobSha = b.sha;
       return eintragen(1);
     }).then(function (neu) {
-      meldenNeu('✓ Angelegt: ' + neu.id + (neu.nummern.length ? ' (' + neu.nummern.join(', ') + ')' : '') +
-        '. In 1–2 Minuten ist es auf der Webseite. Englisch, Ort und Karte ergänzt du im Admin unter Motive.', 'ok');
+      var text = '✓ Angelegt: ' + neu.id + (neu.nummern.length ? ' (' + neu.nummern.join(', ') + ')' : '') +
+        '. In 1–2 Minuten ist es auf der Webseite. Englisch, Ort und Karte ergänzt du im Admin unter Motive.';
+      meldenNeu(text, 'ok');
+      if (DOWNLOAD_DIENST && $('n-original').checked) {
+        return originalHochladen(neu.id, datei, function (p) { meldenNeu(text + ' Original für Downloads: ' + p, 'ok'); }).then(function () {
+          meldenNeu(text + ' ✓ Original liegt im Downloadbereich.', 'ok');
+        }, function (e) {
+          meldenNeu(text + ' ⚠ Original NICHT abgelegt (' + e.message + '). Bitte unter ⬇ Downloads nachholen.', 'warn');
+        }).then(function () { return neu; });
+      } else if (DOWNLOAD_DIENST) {
+        meldenNeu(text + ' Hinweis: Das Original fehlt noch im Downloadbereich (⬇ Downloads).', 'ok');
+      }
+      return neu;
+    }).then(function (neu) {
       $('neu-form').reset(); $('n-vorschau').hidden = true;
       return laden().then(function () { codesAnzeigen(); naechsteZeigen(); });
     }).catch(function (e) {
@@ -884,6 +901,38 @@
   });
 
   /* ============ LADEN ============ */
+  /* ---- Downloadbereich (Originale, siehe downloads.html) ---- */
+  var DOWNLOAD_DIENST = String(window.BG_DOWNLOAD_DIENST || '').replace(/\/$/, '');
+  function originaleLaden() {
+    if (!DOWNLOAD_DIENST || !zustand.token) return Promise.resolve();
+    return fetch(DOWNLOAD_DIENST + '/admin/status', { headers: { 'Authorization': 'token ' + zustand.token }, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.ok) return;
+        zustand.originale = {};
+        j.originale.forEach(function (o) { zustand.originale[o.motiv] = o; });
+        neuZeichnen();
+      }).catch(function () {});
+  }
+  function originalHochladen(id, datei, fortschritt) {
+    return new Promise(function (ok, fehler) {
+      if (!/^image\/(jpeg|png|tiff)$/.test(datei.type)) return fehler(new Error('nur JPG, PNG oder TIFF'));
+      if (datei.size > 95 * 1048576) return fehler(new Error('Datei über 95 MB'));
+      var x = new XMLHttpRequest();
+      x.open('PUT', DOWNLOAD_DIENST + '/admin/original/' + encodeURIComponent(id));
+      x.setRequestHeader('Authorization', 'token ' + zustand.token);
+      x.setRequestHeader('Content-Type', datei.type);
+      x.setRequestHeader('X-Dateiname', datei.name.replace(/[^\w.\- ]/g, '_'));
+      x.upload.onprogress = function (e) { if (e.lengthComputable) fortschritt(Math.round(e.loaded / e.total * 100) + ' %'); };
+      x.onload = function () {
+        var j = {}; try { j = JSON.parse(x.responseText); } catch (e) {}
+        if (x.status === 200 && j.ok) { ok(); originaleLaden(); } else fehler(new Error(j.grund || ('Fehler ' + x.status)));
+      };
+      x.onerror = function () { fehler(new Error('keine Verbindung zum Download-Dienst')); };
+      x.send(datei);
+    });
+  }
+
   function laden() {
     return Promise.all([dateiLesen(DATEI_MOTIVE), dateiLesen(DATEI_INTERN, true), dateiLesen(DATEI_GESCHICHTEN, true)]).then(function (r) {
       zustand.motive = r[0].daten.motive || [];
@@ -911,9 +960,11 @@
   }
   filterLaden();
   if (location.hash === '#neu') reiterZeigen('neu');
+  if (!DOWNLOAD_DIENST) $('n-original-zeile').hidden = true;
   laden().then(function () {
     formularVorbereiten();
     datenNachtragen();
+    originaleLaden();
   }).catch(function (e) {
     $('galerie').innerHTML = '<p class="leer">' + (e.message === 'anmeldung'
       ? 'Anmeldung abgelaufen. Bitte im Admin neu anmelden, dann diese Seite neu laden.'
