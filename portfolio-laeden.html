@@ -23,7 +23,6 @@
      WAS SICH VON SELBST AKTUELL HÄLT
        - Verkaufspreise      → daten/shop.json   (Admin → Shop: Preise)
        - Motive & Bestand    → daten/motive.json (Admin → Motive)
-       - Druckereien         → daten/shop.json
        - Texte (Überschrift, Einleitung, Konditionen, Region)
                              → daten/texte.json  (Admin → Seitentexte
                                → „Seite für Läden“)
@@ -277,14 +276,14 @@
 </section>
 
 <!-- ============ SORTIMENT ============
-     Preise und Druckereien setzt das Skript unten aus
+     Preise setzt das Skript unten aus
      daten/shop.json ein. Was hier im HTML steht, ist nur der
      Notfall-Stand, falls die Datei einmal nicht lädt. -->
 <section id="sortiment" style="background:var(--bg-panel);">
   <div class="wrap">
     <div class="sec-head">
       <h2>Sortiment und Preise</h2>
-      <p>Alle Artikel lasse ich bei Druckereien in guter Qualität drucken, sie liegen bei mir bereit. Die Preise
+      <p>Alle Artikel lasse ich bei verschiedenen Druckereien in guter Qualität drucken, sie liegen bei mir bereit. Die Preise
         sind feste Verkaufspreise pro Stück, ohne Mengenrabatt. So sind sie für Ihre Kundinnen und Kunden leicht zu überblicken.</p>
     </div>
 
@@ -296,7 +295,6 @@
             <dt>Format</dt><dd>5 × 18 cm, abgerundete Ecken</dd>
             <dt>Karton</dt><dd>400 g, matt kaschiert</dd>
             <dt>Besonderheit</dt><dd>QR-Code zur Geschichte hinter dem Foto</dd>
-            <dt>Druck</dt><dd data-druckpartner="lesezeichen">Peterprint</dd>
           </dl>
         <div class="pl-preisblock" data-preise="lesezeichen">
           <span class="pl-preis">2,50 €</span>
@@ -312,7 +310,6 @@
             <dt>Format</dt><dd>10 × 15 cm (A6)</dd>
             <dt>Papier</dt><dd>350 g, matt</dd>
             <dt>Rückseite</dt><dd>Artname und Fundort</dd>
-            <dt>Druck</dt><dd data-druckpartner="postkarte">WIRmachenDRUCK</dd>
           </dl>
         <div class="pl-preisblock" data-preise="postkarte">
           <span class="pl-preis">2,50 €</span>
@@ -331,7 +328,6 @@
             <dt>Umschlag</dt><dd>Jede Karte kommt mit eigenem Versandumschlag</dd>
             <dt>Motive</dt><dd>aus meinen Serien</dd>
             <dt>Rückseite</dt><dd>Artname, Fundort und QR-Code zur Geschichte hinter dem Foto</dd>
-            <dt>Druck</dt><dd data-druckpartner="klappkarte">WIRmachenDRUCK</dd>
           </dl>
         <div class="pl-preisblock" data-preise="klappkarte">
           <span class="pl-preis">3,00 €</span>
@@ -467,13 +463,7 @@ BG.bereit(function () {
     if (preis > 0) block.querySelector('.pl-preis').textContent = BG.euro(preis);
   });
 
-  /* ---------- 2. Druckereien aus daten/shop.json ---------- */
-  document.querySelectorAll('[data-druckpartner]').forEach(function (el) {
-    var name = (typeof DRUCKPARTNER !== 'undefined') ? DRUCKPARTNER[el.getAttribute('data-druckpartner')] : '';
-    if (name) el.textContent = name;
-  });
-
-  /* ---------- 3. Motive, die gerade vorrätig sind ----------
+  /* ---------- 2. Motive, die gerade vorrätig sind ----------
      Ein Motiv erscheint, wenn mindestens eine Form (Postkarte,
      Lesezeichen, Klappkarte) als "liegt gedruckt bei mir" markiert ist UND
      eine Stückzahl über 0 hat — dieselbe Regel wie im Shop. */

@@ -200,23 +200,11 @@ Details stehen in `bilder/lesezeichen/LIESMICH.md`.
 **Direktlink** auf ein einzelnes Lesezeichen (z. B. für einen QR-Code):
 `produkte-bestellen.html#lz-teichleben1`.
 
-## Druckereien & Saal-Digital-Shop → `produkte-daten.js`
+## Druckereien & Saal-Digital-Shop
 
-**Wer druckt was** steht offen im Shop-Kopf (Kasten „Wer druckt was?“)
-und auf jeder Produktkarte („Gedruckt bei … · aus Halstenbek
-versendet“):
-
-- Postkarten → WIRmachenDRUCK
-- Poster A4 → Saal Digital (Fotoabzug)
-- Lesezeichen → Peterprint
-
-Die Namen auf den **Produktkarten** kommen aus `DRUCKPARTNER` in
-`produkte-daten.js`. An diesen Stellen stehen sie zusätzlich als
-fester Text und müssen bei einem Druckereiwechsel von Hand mit:
-Shop-Kopf in `produkte-bestellen.html` (inkl. FAQ-Schema oben im
-`<head>`), Zeile unter den Mitnehmen-Kacheln in `index.html`,
-`agb.html` Punkt 3, `datenschutz.html` (Abschnitt Bestellanfragen),
-`portfolio-veranstalter.html`.
+Die Namen der Druckereien stehen seit 28.12.2026 nur noch in `agb.html`
+(Punkt 3, auch im PDF) und `datenschutz.html`. Überall sonst heißt es
+„verschiedene Druckereien“. Bei einem Wechsel diese beiden Seiten anpassen.
 
 **Saal-Digital-Shop (größer als A4):** Den Link trägst du einmal in
 `SAAL_SHOP_URL` ein. Dann erscheint automatisch

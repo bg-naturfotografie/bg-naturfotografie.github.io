@@ -657,7 +657,7 @@ singletons:
     widget: list
     summary: '{{fields.id}}'
     required: false
-    hint: 'Das große Foto ganz oben auf der Startseite. Hochformat passt am besten.'
+    hint: 'Das große Foto ganz oben auf der Startseite. Zum Tauschen den Eintrag aufklappen, anderes Motiv wählen und speichern. Hochformat passt am besten.'
     fields:
     - name: id
       label: Motiv
@@ -910,24 +910,6 @@ singletons:
       required: false
       hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
         „⚠ Übersetzung fehlt“.
-  - name: druckpartner
-    label: Druckpartner
-    widget: object
-    hint: 'Steht im Shop, auf der Startseite und an jeder Produktkarte. ACHTUNG: In agb.html und datenschutz.html
-      stehen die Namen zusätzlich als fester Rechtstext — bei einem Wechsel Bescheid geben.'
-    fields:
-    - name: postkarte
-      label: Postkarten
-      widget: string
-    - name: poster
-      label: Poster
-      widget: string
-    - name: lesezeichen
-      label: Lesezeichen
-      widget: string
-    - name: klappkarte
-      label: Klappkarten
-      widget: string
   - name: ladenpreise
     label: Preise für Läden (Kommission)
     widget: object
@@ -2108,7 +2090,7 @@ singletons:
           required: false
           hint: Leer gelassen? Dann steht auf der englischen Seite vorerst der deutsche Text — und unten links erscheint
             „⚠ Übersetzung fehlt“.
-        hint: '{druckereien} wird automatisch durch die Druckereien aus „Shop: Preise & Versand“ ersetzt. Formatierung:
+        hint: 'Formatierung:
           **fett**, *kursiv*, [Linktext](adresse). Kein HTML.'
     - name: produkteTitel
       label: '„Meine Produkte“: Überschrift'

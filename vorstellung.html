@@ -28,7 +28,7 @@
      Was im HTML steht, ist nur der Notfall-Stand.
 
      Was sich von selbst aktuell hält:
-       - Druckereien und Shop-Preise → daten/shop.json
+       - Shop-Preise → daten/shop.json
        - Motivauswahl und Serien     → daten/motive.json
      ============================================================ -->
 <meta name="robots" content="noindex, nofollow">
@@ -289,7 +289,7 @@
       <li><span class="vs-wer">selbst</span><b>Bearbeiten</b><p>Auswahl, Farbe, Licht und Zuschnitt bearbeite ich jedes Bild einzeln.</p></li>
       <li><span class="vs-wer">selbst</span><b>Gestalten</b><p>Ich bringe jedes Motiv in Form, von der Postkarte bis zum Lesezeichen.</p></li>
       <li><span class="vs-wer">selbst</span><b>Texten</b><p>Artname, Fundort und die Geschichte zum Foto schreibe ich selbst.</p></li>
-      <li class="vs-extern"><span class="vs-wer">Druckpartner</span><b>Drucken</b><p id="vs-druck-text">Gedruckt wird bei WIRmachenDRUCK, Saal Digital und Peterprint.</p></li>
+      <li class="vs-extern"><span class="vs-wer">Druckpartner</span><b>Drucken</b><p>Gedruckt wird bei verschiedenen Druckereien.</p></li>
       <li><span class="vs-wer">selbst</span><b>Verpacken und Versenden</b><p>Ich prüfe, verpacke und verschicke jede Bestellung selbst aus Halstenbek.</p></li>
     </ol>
     <p class="vs-legende" aria-hidden="true"><span>von mir selbst</span><span class="vs-l-extern">ausgelagert</span></p>
@@ -297,7 +297,7 @@
 </section>
 
 <!-- ============ PRODUKTE ============
-     Druckereien und „im Shop ab …“ setzt das Skript unten aus
+     „im Shop ab …“ setzt das Skript unten aus
      daten/shop.json ein. -->
 <section id="produkte" style="background:var(--bg-panel);">
   <div class="wrap">
@@ -414,18 +414,6 @@
 BG.bereit(function () {
   var esc = BG.escapeHtml;
 
-  /* ---------- Druckereien aus daten/shop.json ----------
-     Ergibt z. B. "WIRmachenDRUCK, Saal Digital und Peterprint".
-     Im Admin-Text eines Schritts steht dafür {druckereien}. */
-  var druckereien = 'WIRmachenDRUCK, Saal Digital und Peterprint';
-  if (typeof DRUCKPARTNER !== 'undefined') {
-    var namen = [DRUCKPARTNER.postkarte, DRUCKPARTNER.poster, DRUCKPARTNER.lesezeichen, DRUCKPARTNER.klappkarte]
-      .filter(function (n, i, alle) { return n && alle.indexOf(n) === i; });
-    if (namen.length) {
-      druckereien = namen.length > 1 ? namen.slice(0, -1).join(', ') + ' und ' + namen[namen.length - 1] : namen[0];
-    }
-  }
-
   /* ---------- Listen aus dem Admin-Bereich ----------
      Die Punkte neben „Über mich“ und die Schritte „Vom Foto zum
      Produkt“ sind Listen (beliebig viele Einträge). Fehlen sie in
@@ -450,13 +438,10 @@ BG.bereit(function () {
       return '<li' + (extern ? ' class="vs-extern"' : '') + '>' +
         '<span class="vs-wer">' + (extern ? BG.t('Druckpartner', 'Print partner') : BG.t('selbst', 'myself')) + '</span>' +
         '<b>' + esc(tx(st.titel)) + '</b>' +
-        '<p>' + BG.md(tx(st.text)).replace(/\{druckereien\}/g, esc(druckereien)) + '</p></li>';
+        '<p>' + BG.md(tx(st.text)) + '</p></li>';
     }).join('');
     /* Spaltenzahl folgt der Anzahl der Schritte (am PC) */
     weg.style.setProperty('--schritte', T.schritte.length);
-  } else {
-    var dt = document.getElementById('vs-druck-text');
-    if (dt) dt.textContent = 'Gedruckt wird bei ' + druckereien + '.';
   }
 
   /* ---------- „Im Shop ab …“: günstigster Stückpreis der Staffel ---------- */

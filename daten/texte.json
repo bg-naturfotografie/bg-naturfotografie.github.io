@@ -344,8 +344,8 @@
         },
         "extern": true,
         "text": {
-          "de": "Gedruckt wird bei {druckereien}.",
-          "en": "Printing is done by {druckereien}."
+          "de": "Gedruckt wird bei verschiedenen Druckereien.",
+          "en": "Printing is done by various print shops."
         }
       },
       {

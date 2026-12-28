@@ -12,7 +12,7 @@
      daten/geschichten.json  Geschichten zu den Fotos (ersetzt die Google-Tabelle)
      daten/termine.json      Markttermine
      daten/startseite.json   Bühnenbilder oben auf der Startseite
-     daten/shop.json         Preise, Staffeln, Versand, Druckpartner
+     daten/shop.json         Preise, Staffeln, Versand
      daten/texte.json        Seitentexte (Begrüßung, Über mich, …)
 
    Diese Dateien bearbeitest du bequem im Admin-Bereich
@@ -291,7 +291,6 @@
 
   function shopUmwandeln(json) {
     if (!json) return;
-    global.DRUCKPARTNER = json.druckpartner || {};
     global.SAAL_SHOP_URL = json.saalShopUrl || '';
     global.POSTER_FORMAT = json.posterFormat || 'A4';
     // Staffeln: Zahlen sicherstellen und nach Menge sortieren —
