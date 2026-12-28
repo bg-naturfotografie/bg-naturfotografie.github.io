@@ -7,7 +7,6 @@
   },
   "saalShopUrl": "https://photo-portal.shop/share/ktL7QZy/",
   "posterFormat": "A4",
-  "preisDownload": 4,
   "staffel": {
     "postkarte": [
       {
@@ -55,6 +54,16 @@
       {
         "abMenge": 2,
         "fuer": 5
+      }
+    ],
+    "download": [
+      {
+        "abMenge": 1,
+        "fuer": 9
+      },
+      {
+        "abMenge": 3,
+        "fuer": 22.5
       }
     ]
   },

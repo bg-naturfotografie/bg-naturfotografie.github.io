@@ -294,7 +294,6 @@
     global.DRUCKPARTNER = json.druckpartner || {};
     global.SAAL_SHOP_URL = json.saalShopUrl || '';
     global.POSTER_FORMAT = json.posterFormat || 'A4';
-    global.PREISE = { download: Number(json.preisDownload) || 0 };
     // Staffeln: Zahlen sicherstellen und nach Menge sortieren —
     // falls im Admin-Bereich mal eine Stufe in der falschen
     // Reihenfolge eingetragen wurde, rechnet der Shop trotzdem richtig.

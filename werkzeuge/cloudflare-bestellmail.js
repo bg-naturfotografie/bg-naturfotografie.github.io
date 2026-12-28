@@ -377,6 +377,10 @@ async function downloadCodesSchicken(d, request, env, antwort) {
   const rechnung = T('Die Rechnung bekommst du in einer eigenen E-Mail.', 'Die Rechnung bekommen Sie in einer eigenen E-Mail.', 'You will get the invoice in a separate e-mail.');
   const freude = en ? 'Enjoy your ' + (eins ? 'photo' : 'photos') + '!' : 'Viel Freude mit ' + (eins ? 'dem Bild' : 'den Bildern') + '!';
   const gruss = T('Herzliche Grüße', 'Mit freundlichen Grüßen', 'Kind regards');
+  const nutzung = T(
+    (eins ? 'Das Bild ist' : 'Die Bilder sind') + ' für deine private Nutzung: Du darfst ' + (eins ? 'es' : 'sie') + ' ausdrucken, aufhängen und als Hintergrundbild verwenden. Möchtest du ' + (eins ? 'es' : 'sie') + ' veröffentlichen oder geschäftlich nutzen, schreib mir bitte vorher.',
+    (eins ? 'Das Bild ist' : 'Die Bilder sind') + ' für Ihre private Nutzung: Sie dürfen ' + (eins ? 'es' : 'sie') + ' ausdrucken, aufhängen und als Hintergrundbild verwenden. Möchten Sie ' + (eins ? 'es' : 'sie') + ' veröffentlichen oder geschäftlich nutzen, schreiben Sie mir bitte vorher.',
+    (eins ? 'The image is' : 'The images are') + ' for your private use: you may print ' + (eins ? 'it, hang it' : 'them, hang them') + ' up and use ' + (eins ? 'it' : 'them') + ' as a wallpaper. If you would like to publish ' + (eins ? 'it or use it' : 'them or use them') + ' commercially, please write to me first.');
   const zustimmung = T(
     'Zu deinem Widerrufsrecht: Du hast bei der Bestellung ausdrücklich zugestimmt, dass ich mit der Bereitstellung der Downloads vor Ablauf der Widerrufsfrist beginne, und bestätigt, dass du dadurch dein Widerrufsrecht für die Downloads verlierst.',
     'Zu Ihrem Widerrufsrecht: Sie haben bei der Bestellung ausdrücklich zugestimmt, dass ich mit der Bereitstellung der Downloads vor Ablauf der Widerrufsfrist beginne, und bestätigt, dass Sie dadurch Ihr Widerrufsrecht für die Downloads verlieren.',
@@ -384,14 +388,14 @@ async function downloadCodesSchicken(d, request, env, antwort) {
 
   const text = anrede + '\n\n' + einleitung + '\n\n' +
     bilder.map(b => b.titel + '\n' + seite + '#' + b.code + '\nCode: ' + b.code).join('\n\n') + '\n\n' +
-    regeln + '\n\n' + hilfe + '\n\n' + rechnung + '\n\n' + freude +
+    regeln + '\n\n' + nutzung + '\n\n' + hilfe + '\n\n' + rechnung + '\n\n' + freude +
     '\n\n' + gruss + '\n\nBenedict Gertz\nBG Naturfotografie\nbg-naturfotografie.de\n\n' + zustimmung;
   const html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:560px">' +
     '<p>' + esc(anrede) + '</p><p>' + esc(einleitung) + '</p>' +
     bilder.map(b => '<div style="border:1px solid #ddd;border-radius:6px;padding:14px 16px;margin:0 0 12px"><strong>' + esc(b.titel) + '</strong><br>' +
       '<a href="' + esc(seite + '#' + b.code) + '" style="display:inline-block;background:#b86a2e;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold;margin:10px 0 8px">' + (en ? 'Go to download' : 'Zum Download') + '</a><br>' +
       '<span style="font-size:13px;color:#555">Code: ' + esc(b.code) + '</span></div>').join('') +
-    '<p>' + esc(regeln) + '</p><p>' + esc(hilfe) + '</p><p>' + rechnung + '</p><p>' + freude + '</p>' +
+    '<p>' + esc(regeln) + '</p><p>' + esc(nutzung) + '</p><p>' + esc(hilfe) + '</p><p>' + rechnung + '</p><p>' + freude + '</p>' +
     '<p>' + gruss + '</p><p>Benedict Gertz<br>BG Naturfotografie<br><a href="https://bg-naturfotografie.de">bg-naturfotografie.de</a></p>' +
     '<p style="font-size:13px;color:#555">' + esc(zustimmung) + '</p></div>';
 

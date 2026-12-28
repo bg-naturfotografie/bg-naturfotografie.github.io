@@ -134,7 +134,7 @@ Gegenüber dem Original lässt er **nur dein GitHub-Konto** herein.
 | **Motive & Serien** | `daten/motive.json` | Alle Fotos: Bild, Name, Alt-Text, Lagerbestand (Postkarte/Poster/Lesezeichen), Aufnahmeort für die Karte. Darunter die Serien mit Namen, Beschreibung, Reihenfolge und den drei Startseiten-Bildern. |
 | **Geschichten** | `daten/geschichten.json` | Die Texte hinter den Fotos inkl. Infokasten und Zusatzbildern (ersetzt die Google-Tabelle, siehe unten). |
 | **Startseite: Bilder oben** | `daten/startseite.json` | Welche Motive in der Collage oben wechseln, Bildausschnitt, Wechseltempo. |
-| **Shop: Preise & Versand** | `daten/shop.json` | Staffelpreise, Download-Preis, Versandkosten, Druckpartner, Saal-Digital-Link, Sticker. Preise ändern sich automatisch überall (Shop, Startseite, Warenkorb). |
+| **Shop: Preise & Versand** | `daten/shop.json` | Staffelpreise (auch Downloads), Versandkosten, Druckpartner, Saal-Digital-Link, Sticker. Preise ändern sich automatisch überall (Shop, Startseite, Warenkorb). |
 | **Seitentexte** | `daten/texte.json` | Begrüßung, Über mich, Kontakt, Shop-Einleitung usw. |
 
 Bei jedem Text gibt es ein Feld **Deutsch** und eins **English**.

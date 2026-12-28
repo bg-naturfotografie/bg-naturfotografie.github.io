@@ -362,11 +362,11 @@
       $('fertig-text').value = sie
         ? 'Guten Tag,\n\nvielen Dank für Ihre Zahlung! Hier ist Ihr Foto „' + titel(m) + '“ in voller Auflösung.\n\n' +
           'So laden Sie es herunter:\n' + link + '\n\nFalls der Link nicht direkt funktioniert, gehen Sie bitte auf ' + SEITE + '/download.html und geben diesen Code ein:\n' + j.code + '\n\n' +
-          'Der Code gilt bis ' + bis + ' und für ' + anzahl + '. Speichern Sie die Datei am besten gleich auf Ihrem Rechner.\n\n' +
+          'Der Code gilt bis ' + bis + ' und für ' + anzahl + '. Speichern Sie die Datei am besten gleich auf Ihrem Rechner. Wenn wir nichts anderes vereinbart haben, ist das Bild für Ihre private Nutzung.\n\n' +
           'Viel Freude mit dem Bild!\n\nMit freundlichen Grüßen\n\nBenedict Gertz\nBG Naturfotografie\nbg-naturfotografie.de'
         : 'Hallo,\n\nvielen Dank für deine Zahlung! Hier ist dein Foto „' + titel(m) + '“ in voller Auflösung.\n\n' +
           'So lädst du es herunter:\n' + link + '\n\nFalls der Link nicht direkt funktioniert, geh bitte auf ' + SEITE + '/download.html und gib diesen Code ein:\n' + j.code + '\n\n' +
-          'Der Code gilt bis ' + bis + ' und für ' + anzahl + '. Speichere die Datei am besten gleich auf deinem Rechner.\n\n' +
+          'Der Code gilt bis ' + bis + ' und für ' + anzahl + '. Speichere die Datei am besten gleich auf deinem Rechner. Wenn wir nichts anderes vereinbart haben, ist das Bild für deine private Nutzung.\n\n' +
           'Viel Freude mit dem Bild!\n\nHerzliche Grüße\n\nBenedict Gertz\nBG Naturfotografie\nbg-naturfotografie.de';
       $('fertig').hidden = false; $('fertig').scrollIntoView({ block: 'start', behavior: 'smooth' });
       $('c-notiz').value = '';
@@ -392,7 +392,7 @@
     if (anrede !== 'en' || !m.art || !m.art.en) return titel(m);
     return m.art.en + (m.zusatz && m.zusatz.en ? ' – ' + m.zusatz.en : '');
   }
-  var preis = 0, erzeugt = {}, fLaeuft = false, fFertig = false;
+  var preis = '', erzeugt = {}, fLaeuft = false, fFertig = false;
   var freigabe = freigabeLesen();
   function freigabeLesen() {
     var t = location.hash.match(/^#freigabe=([A-Za-z0-9_-]+)$/);
@@ -420,7 +420,7 @@
     $('f-titel').textContent = 'Bestellung ' + f.nr + ' freigeben';
     var html = '<p style="margin:0 0 10px">Ist die Zahlung da? <b>' + euro(f.gesamt) + '</b> mit Verwendungszweck <b>' + esc(f.nr) + '</b>.<br>' +
       '<span class="klein">Betrag für die ganze Bestellung, bitte mit deiner Bestellmail vergleichen. Darin ' + f.motive.length + (f.motive.length === 1 ? ' Download' : ' Downloads') +
-      (preis ? ', regulär je ' + euro(preis) : '') + '.</span></p>' +
+      (preis ? ', regulär ' + preis : '') + '.</span></p>' +
       '<p style="margin:0 0 10px">Mail geht an: <b>' + esc(f.name) + '</b> · ' + esc(f.email) + ' · ' + ANREDE_TEXT[f.anrede] + '</p>';
     html += '<div class="zeilen">' + f.motive.map(function (id) {
       var m = motivVon(id), o = originalVon(id);
@@ -508,7 +508,9 @@
     if (zustand.status) allesZeigen(); else { originaleZeigen(); freigabeZeigen(); }
   });
   fetch('../daten/shop.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (s) {
-    preis = Number(s.preisDownload) || 0; freigabeZeigen();
+    preis = ((s.staffel || {}).download || []).map(function (st, i) {
+      return (i ? 'ab ' + st.abMenge + ' Bildern ' : '') + 'je ' + euro(st.fuer / st.abMenge);
+    }).join(', '); freigabeZeigen();
   }).catch(function () {});
   freigabeZeigen();
   if (!DIENST) {

@@ -168,6 +168,7 @@
   }
   .sk-chip:hover:not(:disabled){ color:var(--text-light); border-color:var(--line-strong); }
   .sk-chip[aria-pressed="true"]{ color:var(--bg-deep); background:var(--text-light); border-color:var(--text-light); }
+  .sk-menge button:disabled, .stepper button:disabled{ opacity:.35; cursor:default; }
   .sk-chip:disabled{ opacity:.35; cursor:default; }
   .sk-zahl{ font-family:'JetBrains Mono', monospace; font-size:.68rem; opacity:.7; }
   .sk-chip[aria-pressed="true"] .sk-zahl{ opacity:.65; }
@@ -1109,7 +1110,7 @@
       <details class="info-fold">
         <summary data-en="Prices, quantity discount &amp; shipping">Preise, Staffelrabatt &amp; Versand</summary>
         <div class="fold-body">
-          <p id="staffel-erklaerung" data-en="For postcards, bookmarks, folded cards and posters: the more you take, the cheaper each piece. Quantities count across &lt;b&gt;all motifs together&lt;/b&gt;. &lt;b&gt;Postcards and bookmarks can be mixed freely&lt;/b&gt;. Folded cards and posters each count separately.">Bei Postkarten, Lesezeichen, Klappkarten und Postern gilt: Je mehr du nimmst, desto günstiger wird das einzelne Stück. Gezählt wird über <b>alle Motive zusammen</b>. <b>Postkarten und Lesezeichen sind frei mischbar</b> — 2 Karten und 1 Lesezeichen sind also schon „3 für 6 €“. Klappkarten und Poster zählen jeweils für sich.</p>
+          <p id="staffel-erklaerung" data-en="For postcards, bookmarks, folded cards, posters and downloads: the more you take, the cheaper each piece. Quantities count across &lt;b&gt;all motifs together&lt;/b&gt;. &lt;b&gt;Postcards and bookmarks can be mixed freely&lt;/b&gt;. Folded cards, posters and downloads each count separately.">Bei Postkarten, Lesezeichen, Klappkarten, Postern und Downloads gilt: Je mehr du nimmst, desto günstiger wird das einzelne Stück. Gezählt wird über <b>alle Motive zusammen</b>. <b>Postkarten und Lesezeichen sind frei mischbar</b> — 2 Karten und 1 Lesezeichen sind also schon „3 für 6 €“. Klappkarten, Poster und Downloads zählen jeweils für sich.</p>
           <!-- Die Staffel-Tabelle baut das Script aus daten/shop.json
                (Admin-Bereich → Shop → Staffelpreise). Was hier steht,
                ist nur der Notfall-Stand. -->
@@ -1362,6 +1363,7 @@
            Nur sichtbar und Pflicht, wenn ein Download im Korb liegt.
            Muss zu den AGB (Punkt 7.3) passen. Nie vorab ankreuzen. -->
       <div id="download-check-block" hidden>
+        <p class="fold-note" data-en="Downloads are for &lt;b&gt;private use only&lt;/b&gt; (terms, section 3.2). For businesses, clubs or publications, please &lt;a href=&quot;#kontakt-anfrage&quot; data-lizenz-anfragen&gt;ask for an image licence&lt;/a&gt; first.">Downloads sind <b>nur für private Nutzung</b> (AGB, Punkt 3.2). Für Firmen, Vereine oder Veröffentlichungen bitte vorher eine <a href="#kontakt-anfrage" data-lizenz-anfragen>Bildlizenz anfragen</a>.</p>
         <div class="feld-check" data-feld>
           <input type="checkbox" id="af-downloadzustimmung" name="Zustimmung Download" value="sofortige Bereitstellung gewünscht, Verlust des Widerrufsrechts bekannt">
           <label for="af-downloadzustimmung"><span data-en="I expressly agree that you start providing the downloads before the withdrawal period ends. I know that I thereby lose my right of withdrawal for the downloads.">Ich stimme ausdrücklich zu, dass du mit der Bereitstellung der Downloads vor Ablauf der Widerrufsfrist beginnst. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht für die Downloads verliere.</span> <abbr class="pflicht" title="Pflichtangabe" data-en-title="Required">*</abbr></label>
@@ -1631,7 +1633,7 @@ BG.bereit(function () {
   }
 
   /* Welche Stufe gilt bei dieser Gesamtmenge? Rückgabe ist das
-     Stufen-Objekt aus STAFFEL (oder null bei Downloads/Stickern).
+     Stufen-Objekt aus STAFFEL (oder null bei Stickern).
      Innerhalb einer Gruppe gilt immer die Staffel des ersten Typs,
      damit Postkarten und Lesezeichen garantiert gleich rechnen.
      "menge" ist die ZÄHLMENGE, also normalerweise staffelMenge(typ). */
@@ -1657,7 +1659,6 @@ BG.bereit(function () {
      Anzeige bei glatten Stufen — NIE direkt × Menge rechnen,
      dafür gibt es typSumme/zeilenSumme. */
   function stueckPreis(typ, menge, pos) {
-    if (typ === 'download') { return PREISE.download; }
     if (typ === 'sticker') { return (pos && pos.festpreis) || 0; }
     var stufe = aktiveStufe(typ, menge);
     return stufe ? stufe.fuer / stufe.abMenge : 0;
@@ -1711,7 +1712,6 @@ BG.bereit(function () {
     }, 0);
   }
   function zeilenSummeOhneRabatt(pos) {
-    if (pos.typ === 'download') { return PREISE.download * pos.menge; }
     if (pos.typ === 'sticker') { return (pos.festpreis || 0) * pos.menge; }
     var gruppe = gruppeVon(pos.typ);
     var stufe = aktiveStufe(pos.typ, staffelMenge(pos.typ));
@@ -1882,11 +1882,14 @@ BG.bereit(function () {
     auswahlGeaendert();
   }
 
+  /* Downloads: jedes Bild nur einmal (es gibt einen Code je Bild).
+     Der Mengenpreis zählt verschiedene Bilder. */
+  function maxMenge(typ) { return typ === 'download' ? 1 : MAX_MENGE; }
   function positionMenge(key, menge) {
     var pos = findePosition(key);
     if (!pos) { return; }
     if (menge < 1) { positionEntfernen(key); return; }
-    pos.menge = Math.min(menge, MAX_MENGE);
+    pos.menge = Math.min(menge, maxMenge(pos.typ));
     auswahlGeaendert();
   }
 
@@ -1947,8 +1950,8 @@ BG.bereit(function () {
         '<span class="pos-rechts">' +
           '<span class="stepper" data-key="' + escapeHtml(pos.key) + '">' +
             '<button type="button" data-schritt="-1" aria-label="' + BG.t('Weniger', 'Fewer') + '">−</button>' +
-            '<input type="number" value="' + pos.menge + '" min="1" max="' + MAX_MENGE + '" aria-label="' + BG.t('Menge', 'Quantity') + '">' +
-            '<button type="button" data-schritt="1" aria-label="' + BG.t('Mehr', 'More') + '">+</button>' +
+            '<input type="number" value="' + pos.menge + '" min="1" max="' + maxMenge(pos.typ) + '" aria-label="' + BG.t('Menge', 'Quantity') + '">' +
+            '<button type="button" data-schritt="1"' + (pos.menge >= maxMenge(pos.typ) ? ' disabled' : '') + ' aria-label="' + BG.t('Mehr', 'More') + '">+</button>' +
           '</span>' +
           '<span class="pos-preis">' + euro(betrag) + '</span>' +
           '<button type="button" class="pos-weg" data-key="' + escapeHtml(pos.key) + '" aria-label="' + BG.t('Entfernen', 'Remove') + '">&times;</button>' +
@@ -1986,8 +1989,6 @@ BG.bereit(function () {
       var label;
       if (typ === 'sticker') {
         label = menge + ' × ' + name;
-      } else if (typ === 'download') {
-        label = menge + ' × ' + name + ' · ' + BG.t('je ' + euro(PREISE.download), euro(PREISE.download) + ' each');
       } else {
         /* Staffel-Typen: bei glattem Stückpreis "je 1,50 €", bei
            krummem der Paketpreis "3 für 5,00 €" — "je 1,67 €"
@@ -2008,9 +2009,10 @@ BG.bereit(function () {
       postkarte:   [BG.t('Postkarte', 'postcard'), BG.t('Postkarten', 'postcards')],
       poster:      [BG.t('Poster', 'poster'), BG.t('Poster', 'posters')],
       lesezeichen: [BG.t('Lesezeichen', 'bookmark'), BG.t('Lesezeichen', 'bookmarks')],
-      klappkarte:  [BG.t('Klappkarte', 'folded card'), BG.t('Klappkarten', 'folded cards')]
+      klappkarte:  [BG.t('Klappkarte', 'folded card'), BG.t('Klappkarten', 'folded cards')],
+      download:    [BG.t('Download', 'download'), BG.t('Downloads', 'downloads')]
     };
-    ['postkarte', 'poster', 'lesezeichen', 'klappkarte'].forEach(function (typ) {
+    ['postkarte', 'poster', 'lesezeichen', 'klappkarte', 'download'].forEach(function (typ) {
       /* Pro Gruppe nur EIN Hinweis (vom ersten Typ der Gruppe). */
       if (staffelTyp(typ) !== typ) { return; }
       var menge = staffelMenge(typ);
@@ -2088,7 +2090,7 @@ BG.bereit(function () {
     var text = auswahl.map(function (pos) {
       /* Preisangabe je Zeile: bei Staffel-Typen die gerade gültige
          Stufe ("je 1,50 €" bzw. "Staffel 3 für 5,00 €"), bei
-         Downloads/Stickern der feste Stückpreis. Der Betrag ist
+         Stickern der feste Stückpreis. Der Betrag ist
          derselbe wie im Warenkorb (zeilenSumme). */
       var stufe = aktiveStufe(pos.typ, staffelMenge(pos.typ));
       var satz = stufe
@@ -2171,7 +2173,8 @@ BG.bereit(function () {
       postkarte: [BG.t('Postkarte', 'postcard'), BG.t('Postkarten', 'postcards')],
       poster: [BG.t('Poster', 'poster'), BG.t('Poster', 'posters')],
       lesezeichen: [BG.t('Lesezeichen', 'bookmark'), BG.t('Lesezeichen', 'bookmarks')],
-      klappkarte: [BG.t('Klappkarte', 'folded card'), BG.t('Klappkarten', 'folded cards')]
+      klappkarte: [BG.t('Klappkarte', 'folded card'), BG.t('Klappkarten', 'folded cards')],
+      download: [BG.t('Download', 'download'), BG.t('Downloads', 'downloads')]
     };
     function gruppenWort(typ, einzahl) {
       return gruppeVon(typ).filter(function (t) { return NAME[t]; })
@@ -2488,7 +2491,6 @@ BG.bereit(function () {
      Stufen (3 für 5 €) werden als Paket gezeigt, nie als „1,67 €“.
      Wird nach jeder Änderung am Warenkorb neu gezeichnet. */
   function aktuellerPreisHtml(typ) {
-    if (typ === 'download') { return euro(PREISE.download); }
     var stufen = STAFFEL[staffelTyp(typ)] || [];
     if (!stufen.length) { return ''; }
     var erste = stufen[0];
@@ -2631,14 +2633,13 @@ BG.bereit(function () {
   /* Preisspanne als Fließtext, direkt aus STAFFEL erzeugt — so kann
      die Anzeige nicht mehr von daten/shop.json abweichen. */
   function staffelText(typ) {
-    if (typ === 'download') { return euro(PREISE.download) + BG.t(' pro Bild', ' per image'); }
     var stufen = STAFFEL[typ] || [];
     if (!stufen.length) { return ''; }
     /* Erste Stufe = Einzelpreis. Weitere Stufen: glatt als
        "ab 5 je 1,50 €", krumm als Paket "3 für 5,00 €".
        Ergebnis z. B.: "2,00 € pro Stück · 3 für 5,00 € · ab 5 je 1,50 €" */
     return stufen.map(function (st, i) {
-      if (i === 0) { return euro(st.fuer / st.abMenge) + BG.t(' pro Stück', ' each'); }
+      if (i === 0) { return euro(st.fuer / st.abMenge) + (typ === 'download' ? BG.t(' pro Bild', ' per image') : BG.t(' pro Stück', ' each')); }
       return stufeGlatt(st)
         ? BG.t('ab ' + st.abMenge + ' je ' + euro(st.fuer / st.abMenge), 'from ' + st.abMenge + ': ' + euro(st.fuer / st.abMenge) + ' each')
         : st.abMenge + BG.t(' für ', ' for ') + euro(st.fuer);
@@ -2670,7 +2671,7 @@ BG.bereit(function () {
       '<button type="button" data-aktion="weniger" aria-label="' + BG.t('Eins weniger', 'One fewer') + '">' +
         (pos.menge === 1 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>' : '−') + '</button>' +
       '<output aria-live="polite">' + pos.menge + '</output>' +
-      '<button type="button" data-aktion="mehr" aria-label="' + BG.t('Eins mehr', 'One more') + '">+</button>' +
+      '<button type="button" data-aktion="mehr"' + (pos.menge >= maxMenge(pos.typ) ? ' disabled' : '') + ' aria-label="' + BG.t('Eins mehr', 'One more') + '">+</button>' +
       '</span>';
   }
 
@@ -2713,7 +2714,7 @@ BG.bereit(function () {
       return '<button type="button" class="sk-format" data-produkt="' + art.id + '"' +
         ' aria-pressed="' + aktiv + '"' + (anzahl === 0 ? ' disabled' : '') + '>' +
         '<span class="sk-format-name">' + escapeHtml(art.label) + '</span>' +
-        '<span class="sk-format-preis">' + (art.id === 'download' ? '' : BG.t('ab ', 'from ')) + euro(art.id === 'download' ? PREISE.download : niedrigsterPreis(art.id)) + '</span>' +
+        '<span class="sk-format-preis">' + BG.t('ab ', 'from ') + euro(niedrigsterPreis(art.id)) + '</span>' +
         '</button>';
     }).join('');
 
@@ -2845,6 +2846,12 @@ BG.bereit(function () {
     var band = '';
     if (art.id === 'poster') {
       band = '<div class="shop-band"><span>' + BG.t('Du möchtest es größer, auf Leinwand oder Alu-Dibond?', 'Want it bigger, on canvas or aluminium?') + '</span><a href="#grossformate">' + BG.t('Große Formate über Saal Digital', 'Large formats via Saal Digital') + '</a></div>';
+    }
+    /* … und bei Downloads, was erlaubt ist (muss zu AGB 3.2 passen). */
+    if (art.id === 'download') {
+      band = '<div class="shop-band"><span>' + BG.t('Downloads sind nur für private Nutzung: ausdrucken, aufhängen, als Hintergrundbild. Für Firmen, Vereine und Veröffentlichungen mache ich dir gern ein Angebot.',
+        'Downloads are for private use only: print them, hang them up, use them as a wallpaper. For businesses, clubs and publications I am happy to make you an offer.') +
+        '</span><a href="#kontakt-anfrage" data-lizenz-anfragen>' + BG.t('Bildlizenz anfragen', 'Ask for an image licence') + '</a></div>';
     }
     document.getElementById('shop-band').innerHTML = band;
 
@@ -3295,6 +3302,7 @@ BG.bereit(function () {
   document.addEventListener('click', function (e) {
     var kasseLink = e.target.closest('[data-kasse-oeffnen]');
     if (kasseLink) { e.preventDefault(); kasseOeffnen(); return; }
+    if (e.target.closest('[data-lizenz-anfragen]')) { e.preventDefault(); frageOeffnen('lizenz'); return; }
     if (e.target.closest('[data-vormerken-leer]')) { e.preventDefault(); frageOeffnen('motivwunsch', true); return; }
     if (e.target.closest('[data-frage-oeffnen], a[href="#kontakt-anfrage"]')) { e.preventDefault(); frageOeffnen(); }
   });
@@ -3688,10 +3696,10 @@ BG.bereit(function () {
   function preisInfosAusDaten() {
     var cols = document.getElementById('staffel-cols');
     if (cols) {
-      cols.innerHTML = ['postkarte', 'poster', 'lesezeichen', 'klappkarte'].map(function (typ) {
+      cols.innerHTML = ['postkarte', 'poster', 'lesezeichen', 'klappkarte', 'download'].map(function (typ) {
         var stufen = STAFFEL[typ] || [];
         if (!stufen.length) return '';
-        var name = { postkarte: BG.t('Postkarten', 'Postcards'), poster: 'Poster ' + POSTER_FORMAT, lesezeichen: BG.t('Lesezeichen', 'Bookmarks'), klappkarte: BG.t('Klappkarten', 'Folded cards') }[typ];
+        var name = { postkarte: BG.t('Postkarten', 'Postcards'), poster: 'Poster ' + POSTER_FORMAT, lesezeichen: BG.t('Lesezeichen', 'Bookmarks'), klappkarte: BG.t('Klappkarten', 'Folded cards'), download: 'Downloads' }[typ];
         return '<div><span class="staffel-titel">' + name + '</span><ul>' +
           stufen.map(function (st, i) {
             var letzte = (i === stufen.length - 1);

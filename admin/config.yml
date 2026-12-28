@@ -781,17 +781,28 @@ singletons:
         value_type: float
         min: 0
         step: 0.01
+    - name: download
+      label: Downloads (je Bild, zählen für sich)
+      widget: list
+      label_singular: Stufe
+      summary: '{{fields.abMenge}} Stück für {{fields.fuer}} €'
+      fields:
+      - name: abMenge
+        label: Stück
+        widget: number
+        value_type: int
+        min: 1
+      - name: fuer
+        label: zusammen für (€)
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
   - name: kartenMischbar
     label: Postkarten und Lesezeichen zählen für die Staffel zusammen
     widget: boolean
     default: true
     required: false
-  - name: preisDownload
-    label: Preis Download (€ pro Bild)
-    widget: number
-    value_type: float
-    min: 0
-    step: 0.01
   - name: versand
     label: Versandkosten
     widget: object
