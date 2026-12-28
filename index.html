@@ -54,9 +54,9 @@
      deshalb ohne defer. Siehe sprache.js. -->
 <script src="sprache.js"></script>
 
-<!-- Das erste Bühnenbild vorladen: es ist das Erste, was jemand
+<!-- Das Startbild vorladen: es ist das Erste, was jemand
      sieht, und soll nicht erst nach dem Text erscheinen. -->
-<link rel="preload" as="image" href="bilder/waldleben-01.jpg">
+<link rel="preload" as="image" href="bilder/waldleben/sleepy_squirrel.jpg">
 
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f4f909bb-06ff-41f6-933c-db0c0deac7b4"></script>
 <script defer src="klick-tracking.js"></script>
@@ -166,17 +166,10 @@
 <!-- ============================================================
      BÜHNE
      ============================================================
-     Drei Felder nebeneinander, in denen die Motive langsam
-     durchwechseln. Bewusst ohne Beschriftung: Die Bilder sollen
-     für sich stehen, Serie und Ort stehen ohnehin in der Galerie
-     und in den Geschichten.
-
-     WELCHE BILDER HIER LAUFEN, STEHT IN daten/startseite.json.
-     Dort trägst du die Motiv-IDs ein und kannst pro Bild auch den
-     Bildausschnitt festlegen.
-
-     Das Bild unten im HTML ist der Notfall-Stand für den Fall,
-     dass JavaScript aus ist — dann bleibt es einfach stehen.
+     Ein großes Foto, am PC rechts neben dem Text, am Handy darüber.
+     Welches Motiv: Admin → "Startseite: Startbild und Bildwechsel"
+     (daten/startseite.json, erster Eintrag). Das Bild im HTML ist
+     der Notfall-Stand, falls JavaScript aus ist.
      ============================================================ -->
 <header class="buehne" id="top">
   <div class="wrap buehne-inner">
@@ -213,6 +206,10 @@
          Ohne kommenden Termin bleibt der Hinweis unsichtbar (hidden). -->
     <a class="buehne-termin" id="buehne-termin" href="#termine" hidden></a>
    </div>
+
+   <a class="buehne-foto" id="buehne-foto" href="geschichte.html?id=waldleben3">
+     <img src="bilder/waldleben/sleepy_squirrel.jpg" alt="Rotes Eichhörnchen sitzt mit geschlossenen Augen auf einem Ast" data-en-alt="Red squirrel sitting on a branch with its eyes closed" fetchpriority="high">
+   </a>
 
   </div>
 </header>
@@ -614,6 +611,24 @@ function serienReihe(formate) {
     }
   }, Math.max(2500, takt / 2.5));
 }
+
+/* ============================================================
+   STARTBILD: im Admin gewähltes Motiv einsetzen
+   ============================================================ */
+BG.bereit(function () {
+  var wahl = (typeof STARTSEITE_BILDER !== 'undefined' && STARTSEITE_BILDER[0]) || null;
+  var motiv = wahl && GALERIE_BILDER.filter(function (b) { return b.id === wahl.id; })[0];
+  if (!motiv) return;
+  var link = document.getElementById('buehne-foto');
+  var bild = link.querySelector('img');
+  var ziel = 'geschichte.html?id=' + encodeURIComponent(motiv.id);
+  if (link.getAttribute('href') !== ziel) {
+    link.href = ziel;
+    bild.src = motiv.bild;
+    bild.alt = motiv.alt || '';
+  }
+  if (wahl.ausschnitt) { bild.style.objectPosition = wahl.ausschnitt; }
+});
 
 /* ============================================================
    PREISE AN DEN MITNEHMEN-KACHELN

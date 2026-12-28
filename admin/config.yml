@@ -646,17 +646,18 @@ singletons:
             „⚠ Übersetzung fehlt“.
         required: false
 - name: startseite
-  label: 'Startseite: Bildwechsel'
+  label: 'Startseite: Startbild und Bildwechsel'
   icon: home
   file: daten/startseite.json
   fields:
   - name: buehne
-    label: 'Motive in der Collage oben (zurzeit nicht angezeigt)'
+    label: 'Startbild oben'
+    max: 1
     label_singular: Motiv
     widget: list
     summary: '{{fields.id}}'
     required: false
-    hint: 'Die Collage oben ist seit 06.12.2026 ausgeblendet. Stattdessen wechseln die Fotos der Galerie-Reihe auf der Startseite von selbst, nur mit Motiven, die im Shop vorrätig sind. Diese Liste kannst du ignorieren.'
+    hint: 'Das große Foto ganz oben auf der Startseite. Hochformat passt am besten.'
     fields:
     - name: id
       label: Motiv
