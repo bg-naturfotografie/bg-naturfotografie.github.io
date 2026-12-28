@@ -496,6 +496,15 @@
     $('anmelde-hinweis').textContent = 'Der Downloadbereich ist ausgeschaltet (download-dienst.js ist leer).';
     $('anmelde-hinweis').hidden = false; return;
   }
+  /* Freigabe-Link ohne Anmeldung: Bestellung im Tab merken, zur
+     Anmeldung gehen. admin-knoepfe.js kommt danach von selbst zurück. */
+  function anmeldenUndZurueck() {
+    sessionStorage.setItem('bg-freigabe', JSON.stringify({ hash: location.hash, zeit: Date.now() }));
+    location.replace('./');
+  }
+  if (!zustand.token && freigabe && !freigabe.kaputt) {
+    try { anmeldenUndZurueck(); return; } catch (e) { /* Speicher gesperrt: normaler Hinweis */ }
+  }
   if (!zustand.token) {
     $('anmelde-hinweis').innerHTML = 'Du bist im Admin-Bereich nicht angemeldet. <a href="./">Zum Admin-Bereich</a>, dort mit GitHub anmelden, dann ' +
       (freigabe ? 'den Freigabe-Link in der Bestellmail nochmal anklicken.' : 'diese Seite neu laden.');
@@ -503,6 +512,13 @@
   }
   neuLaden().catch(function (e) {
     $('anmelde-hinweis').textContent = fehlerText(e);
+    if (e.message === 'anmeldung' && freigabe && !freigabe.kaputt) {
+      $('anmelde-hinweis').textContent = 'Deine Anmeldung ist abgelaufen oder nicht erlaubt. ';
+      var neu = document.createElement('button');
+      neu.type = 'button'; neu.className = 'knopf'; neu.textContent = 'Neu anmelden und weiter zur Freigabe';
+      neu.addEventListener('click', function () { localStorage.removeItem('sveltia-cms.user'); anmeldenUndZurueck(); });
+      $('anmelde-hinweis').appendChild(neu);
+    }
     $('anmelde-hinweis').hidden = false;
     $('codes').innerHTML = ''; $('c-motiv').innerHTML = '<option value="">–</option>';
   });

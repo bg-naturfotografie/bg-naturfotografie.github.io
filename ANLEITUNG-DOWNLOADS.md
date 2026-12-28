@@ -85,7 +85,8 @@ Cloudflare → **Workers & Pages** → `bestellmail` → **Edit code** → alles
 ## Im Alltag: Bestellung aus dem Shop
 
 1. In der Formspree-Bestellmail steht bei Downloads die Zeile **„Download freigeben“** mit einem Link.
-2. Zahlung auf dem Konto? Dann den Link anklicken (im Browser, in dem du im Admin angemeldet bist).
+2. Zahlung auf dem Konto? Dann den Link anklicken. Bist du nicht angemeldet, kommt erst die GitHub-Anmeldung, danach geht es
+   von selbst zur Freigabe.
 3. Betrag und Motive kurz vergleichen → **Bezahlt: Code jetzt schicken**.
 4. Der Kunde bekommt die Mail mit Link und Code (10 Tage, 3 Downloads), du eine Kopie. Rechnung wie
    immer selbst schicken.

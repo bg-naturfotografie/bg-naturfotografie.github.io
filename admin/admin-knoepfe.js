@@ -100,8 +100,31 @@
     }
     setInterval(function () { if (angemeldet()) zaehlen(); }, 120000);
   }
+  /* FREIGABE-LINK aus der Bestellmail: Wer beim Anklicken nicht
+     angemeldet war, landet hier und geht nach der Anmeldung von
+     selbst zurück zur Freigabe (gemerkt nur in diesem Tab, 15 Min.) */
+  var hinweis = null;
+  function freigabeOffen() {
+    try {
+      var f = JSON.parse(sessionStorage.getItem('bg-freigabe') || 'null');
+      if (f && /^#freigabe=[A-Za-z0-9_-]+$/.test(f.hash) && Date.now() - f.zeit < 15 * 60000) return f.hash;
+      if (f) sessionStorage.removeItem('bg-freigabe');
+    } catch (e) {}
+    return null;
+  }
   function pruefen() {
-    var an = angemeldet();
+    var an = angemeldet(), hash = freigabeOffen();
+    if (hash && an) {
+      sessionStorage.removeItem('bg-freigabe');
+      location.replace('downloads.html' + hash);
+      return;
+    }
+    if (hash && !hinweis) {
+      hinweis = document.createElement('div');
+      hinweis.textContent = 'Bitte mit GitHub anmelden. Danach geht es automatisch zur Download-Freigabe.';
+      hinweis.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483000;background:#C97C3D;color:#fff;padding:12px 16px;text-align:center;font:600 15px/1.4 system-ui,sans-serif;';
+      document.body.appendChild(hinweis);
+    } else if (!hash && hinweis) { hinweis.remove(); hinweis = null; }
     if (an && !box.parentNode) {
       document.body.appendChild(box);
       if (!gestartet) ersterStart();
